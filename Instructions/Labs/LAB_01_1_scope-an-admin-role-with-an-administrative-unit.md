@@ -28,7 +28,15 @@ lab:
 
    In production the members usually come from a dynamic rule, for example `user.department -eq "Sales"` (**Membership type: Dynamic User** when you create the AU). Static members keep the lab independent of the department values in your tenant.
 
-3. In `AU-Sales` → **Roles and administrators** → **Helpdesk Administrator** → **+ Add assignments** – assign Bianca Pisani.
+3. In `AU-Sales` → **Roles and administrators** → **Helpdesk Administrator** → **+ Add assignments** – select Bianca Pisani → **Next**. On the **Setting** page set:
+
+   | Setting | Value |
+   |---|---|
+   | Assignment type | **Active** |
+   | Permanently assigned | **Yes** (or an end date after the course) |
+   | Justification | `Lab 1.1` |
+
+   The lab tenant has Entra ID P2, so the assignment runs through Privileged Identity Management and the default is **Eligible**. An eligible role does nothing until Bianca activates it – step 5 would fail and step 7 would return no result. PIM and eligible assignments are the topic of Lab 4.1 on day 4.
 
 4. Check the scope from the user side: **Entra ID → Users →** Bianca Pisani **→ Assigned roles**. The assignment shows the scope `AU-Sales`, not `Directory`.
 
@@ -36,7 +44,9 @@ lab:
 
 6. Still as Bianca Pisani, open Alex Wilber and try **Reset password**.
 
-7. Back as admin, method **GET** in Graph Explorer – list the role assignments of Bianca Pisani (object ID from **Users →** Bianca Pisani **→ Overview**):
+7. Back as admin, open Graph Explorer (`https://aka.ms/ge`) and sign in with your admin account. Graph Explorer has no permission to read role assignments yet: select **Modify permissions** (or the profile menu → **Consent to permissions**), search `RoleManagement.Read.Directory` and select **Consent**. Without it the query fails with **403 Forbidden**.
+
+   Method **GET** – list the role assignments of Bianca Pisani (object ID from **Users →** Bianca Pisani **→ Overview**):
 
    ```text
    https://graph.microsoft.com/v1.0/roleManagement/directory/roleAssignments?$filter=principalId eq '{object ID of Bianca Pisani}'&$expand=roleDefinition($select=displayName)&$select=directoryScopeId
@@ -44,8 +54,11 @@ lab:
 
    `directoryScopeId` is `/administrativeUnits/{id}` for a scoped assignment and `/` for a tenant-wide one. Filtering on `directoryScopeId ne '/'` would be shorter, but Graph rejects `ne` and `startswith` on this property.
 
+   `roleAssignments` lists **active** assignments only. An eligible assignment appears under `roleManagement/directory/roleEligibilitySchedules` instead – one more reason for **Active** in step 3.
+
 ### Checkpoint
 
+- [ ] Bianca Pisani holds **Helpdesk Administrator** as an **active** assignment scoped to `AU-Sales`
 - [ ] Bianca Pisani can reset the password of Delia Dennis (member of `AU-Sales`)
 - [ ] Bianca Pisani cannot reset the password of Alex Wilber (the button is missing or the action fails)
 - [ ] Graph shows the assignment with `directoryScopeId` `/administrativeUnits/...`

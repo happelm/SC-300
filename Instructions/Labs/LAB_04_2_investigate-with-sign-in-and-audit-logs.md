@@ -15,7 +15,15 @@ lab:
 
 **Why:** Every lab of this course left traces. Reading them back is the skill you need on the first day of a real incident: who did what, which policy decided, which app got which permission. The admin center answers one question at a time; Graph answers it in a form you can save, filter and turn into a report.
 
-Use your admin account. In Graph Explorer consent to `AuditLog.Read.All` once (**Modify permissions**).
+Use your admin account. In Graph Explorer consent once to these permissions (**Modify permissions → Consent**):
+
+| Permission | Needed for |
+|---|---|
+| `AuditLog.Read.All` | Sign-in and audit logs (questions 1–3) |
+| `Application.Read.All` | Service principals and their app role assignments (question 4) |
+| `RoleManagement.Read.Directory` | PIM activations (question 5) – already consented if you did Lab 1.1, step 7 |
+
+A query without the matching permission fails with **403 Forbidden**.
 
 ### The questions
 

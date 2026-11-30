@@ -44,7 +44,7 @@ Requires Lab 2.1 (Bianca Pisani has a passkey).
 
 ### Part B – Protect the action
 
-3. **Entra ID → Roles & admins → Roles & admins → Conditional Access Administrator → + Add assignments** – assign Bianca Pisani.
+3. **Entra ID → Roles & admins → Roles & admins → Conditional Access Administrator → + Add assignments** – assign Bianca Pisani, assignment type **Active**, permanently assigned (PIM defaults to **Eligible** – see Lab 1.1, step 3).
 
 4. **Roles & admins → Protected actions → Add protected actions**. Context **`Phishing-resistant step-up`**, permissions:
    - `microsoft.directory/conditionalAccessPolicies/delete`
@@ -52,7 +52,7 @@ Requires Lab 2.1 (Bianca Pisani has a passkey).
 
    **Add** → **Save**.
 
-5. Method **GET** in Graph Explorer (beta) – check the assignment:
+5. Method **GET** in Graph Explorer (beta) – check the assignment. Graph Explorer needs `RoleManagement.Read.Directory` (**Modify permissions → Consent**, see Lab 1.1, step 7):
 
    ```text
    https://graph.microsoft.com/beta/roleManagement/directory/resourceNamespaces/microsoft.directory/resourceActions/microsoft.directory-conditionalAccessPolicies-delete-delete?$select=name,authenticationContextId,isAuthenticationContextSettable

@@ -32,7 +32,7 @@ An application management policy works on a different axis: not *who* may change
    | Name | `App Credential Manager` |
    | Permissions | `microsoft.directory/applications/credentials/update` |
 
-2. **App registrations → Employee Sync → Roles and administrators → App Credential Manager → + Add assignments** – assign Alex Wilber. Assigning here, inside the app, scopes the role to this one object.
+2. **App registrations → Employee Sync → Roles and administrators → App Credential Manager → + Add assignments** – assign Alex Wilber, assignment type **Active**, permanently assigned (PIM defaults to **Eligible** – see Lab 1.1, step 3). Assigning here, inside the app, scopes the role to this one object.
 
 3. Test as Alex Wilber at `https://entra.microsoft.com` (wait a few minutes after the assignment):
 
@@ -43,7 +43,7 @@ An application management policy works on a different axis: not *who* may change
    | **Employee API → Certificates & secrets → + New client secret** | Not allowed |
    | **App registrations → + New registration** | Depends on **User settings → Users can register applications**, not on this role |
 
-4. As admin, check the scope in Graph Explorer, method **GET** (object ID of Alex Wilber from **Users**):
+4. As admin, check the scope in Graph Explorer, method **GET** (object ID of Alex Wilber from **Users**). Graph Explorer needs `RoleManagement.Read.Directory` – consented in Lab 1.1, step 7; if not, **Modify permissions → Consent**:
 
    ```text
    https://graph.microsoft.com/v1.0/roleManagement/directory/roleAssignments?$filter=principalId eq '{object ID of Alex Wilber}'&$expand=roleDefinition($select=displayName)&$select=directoryScopeId
