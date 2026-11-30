@@ -4,7 +4,7 @@
     and shows the claims of the access token.
 
 .DESCRIPTION
-    Used in SC-300 Labs 2.2 and 3.4. No module needed - every request is visible.
+    Used in SC-300 Lab 3.4 and the device code phishing trainer demo. No module needed - every request is visible.
     The app registration must have "Allow public client flows" set to Yes,
     otherwise the token request fails with AADSTS7000218.
 
