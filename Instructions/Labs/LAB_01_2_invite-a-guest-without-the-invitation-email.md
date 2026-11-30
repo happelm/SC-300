@@ -7,7 +7,7 @@ lab:
 
 # Lab 1.2 – Invite a guest without the invitation email
 
-**Estimated time:** 30 minutes
+**Estimated time:** 25 minutes
 
 > **Draft:** This lab is new and has not been run in this environment yet. If a step behaves differently, tell the trainer.
 
@@ -43,24 +43,15 @@ You need a personal mailbox you can sign in to – an `outlook.com` account or a
    https://graph.microsoft.com/v1.0/users?$filter=userType eq 'Guest'&$select=displayName,mail,userPrincipalName,externalUserState,externalUserStateChangeDateTime,creationType
    ```
 
-### Part B – Redeem again
+### Part B – Who decided
 
-6. Run the script from step 2 **again** with the same address. Compare `GuestObjectId` with the first run.
+6. **Entra ID → External Identities → Cross-tenant access settings → Default settings → Edit inbound defaults** – read the three tabs **B2B collaboration**, **B2B direct connect** and **Trust settings**. Do not change them.
 
-7. **Entra ID → Users →** the guest → **Reset redemption status** → **Yes**. This is the portal way to the same result: the next sign-in redeems again, the user object stays.
-
-### Part C – Who decided
-
-8. **Entra ID → External Identities → Cross-tenant access settings → Default settings → Edit inbound defaults** – read the three tabs **B2B collaboration**, **B2B direct connect** and **Trust settings**. Do not change them.
-
-9. On **Trust settings**, look at **Trust multifactor authentication from Microsoft Entra tenants**. Default is off: a guest from a partner tenant who already did MFA at home is asked again in your tenant if your Conditional Access requires MFA.
+7. On **Trust settings**, look at **Trust multifactor authentication from Microsoft Entra tenants**. Default is off: a guest from a partner tenant who already did MFA at home is asked again in your tenant if your Conditional Access requires MFA.
 
 ### Checkpoint
 
 - [ ] The guest exists and shows **Accepted** without an invitation email being sent
-- [ ] The second invitation returned the **same** `GuestObjectId` and a new redeem URL
 - [ ] You can name the setting that controls whether MFA from a partner tenant counts in your tenant
 
 **Note:** A personal Microsoft account (`outlook.com`) redeems with that account. An address that has neither a Microsoft account nor an Entra account redeems with **Email one-time passcode**: a code is mailed to the address – that mail comes from Microsoft and usually arrives even when the invitation mail does not.
-
-**Why the same object ID:** The invitation manager matches the email address. For an existing guest it resets the redemption state and returns a new URL instead of creating a duplicate. Group memberships and app assignments of the guest stay.
