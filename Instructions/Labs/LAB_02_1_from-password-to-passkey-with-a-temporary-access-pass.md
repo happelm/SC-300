@@ -78,6 +78,18 @@ You need your phone with Microsoft Authenticator (Android 14 or later, iOS 17 or
 - [ ] A password sign-in of Bianca Pisani is not enough – the user is asked for a stronger method
 - [ ] The passkey sign-in succeeds; the sign-in log shows the passkey and `LAB201` as **Success**
 
-**Note:** Order matters. If you turn on `LAB201` before the user has a passkey, the user can no longer reach the registration page: the TAP itself is not phishing-resistant. In production, combine the TAP with a policy for the user action **Register security information** that accepts a TAP.
+**Note – order matters:** If `LAB201` is on before the user has a passkey, the user can no longer register one. The TAP is not phishing-resistant, and the Security info page is itself a resource – `LAB201` targets **All resources**, so it applies there too.
+
+A separate policy for the user action **Register security information** does **not** help: it is evaluated *in addition to* every policy that targets All resources, not instead of them. The user must satisfy both.
+
+What works in production:
+
+| Option | How | Trade-off |
+|---|---|---|
+| **Custom authentication strength** | **Authentication methods → Authentication strengths → + New**: all phishing-resistant combinations **plus Temporary Access Pass (one-time use)**. Use this strength in the policy instead of the built-in one. | Simple. A TAP is short-lived and issued by the helpdesk, so accepting it is a deliberate, controlled exception. |
+| **Split by platform** | Desktop policy: passkey only. Mobile policy (Android, iOS): TAP or passkey. The user signs in to Authenticator on the phone with the TAP and registers the passkey there. | Microsoft's documented pattern for passkeys in Authenticator. Two policies to maintain. |
+| **Onboarding group** | New users start in a group that is excluded from the policy and are moved into it after registration – manually or with a Lifecycle Workflow. | Works with any method, but the exclusion is a gap and must be watched. |
+
+Lab tip: to see the lock-out, issue Bianca Pisani a second TAP while `LAB201` is on and try to open Security info. Then switch `LAB201` to the custom strength and try again.
 
 **Why not SMS or Authenticator push:** Both can be relayed by an adversary-in-the-middle phishing page. A passkey is bound to the real sign-in domain – the phishing page cannot get a valid signature for `login.microsoftonline.com`.
