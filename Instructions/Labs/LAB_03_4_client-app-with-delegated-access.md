@@ -11,7 +11,7 @@ lab:
 
 > **Draft:** This lab is new and has not been run in this environment yet. If a step behaves differently, tell the trainer.
 
-**Goal:** A second app **Employee Client** gets the scope `Employees.Read` on your API, test user B gets a token for it, and the token proves it: `aud` is your API, `scp` is your scope.
+**Goal:** A second app **Employee Client** gets the scope `Employees.Read` on your API, Alex Wilber gets a token for it, and the token proves it: `aud` is your API, `scp` is your scope.
 
 **Why:** Lab 3.3 only defined what could be granted. Here the first real permission is created, for the most common case: an app acting on behalf of a person. And you see the one artifact where every configuration decision ends up – the access token. When something fails in production, a decoded token tells you in seconds whether the configuration or the application is wrong.
 
@@ -31,7 +31,7 @@ The lab uses device code flow because it needs no redirect URI, no web server an
 
    Look at the column **Admin consent required**: *No* for `Employees.Read`. That comes from *Who can consent* in Lab 3.3.
 
-4. Do **not** grant admin consent. Test user B will consent personally.
+4. Do **not** grant admin consent. Alex Wilber will consent personally.
 
 5. In PowerShell, from the lab files folder:
 
@@ -41,7 +41,7 @@ The lab uses device code flow because it needs no redirect URI, no web server an
        -Scope "api://<client-id of Employee API>/Employees.Read"
    ```
 
-   Sign in as test user B in the test user browser, accept the consent page. Watch the `authorization_pending` lines while the script polls.
+   Sign in as Alex Wilber in the user browser, accept the consent page. Watch the `authorization_pending` lines while the script polls.
 
 6. Read the claims the script prints.
 
@@ -50,9 +50,9 @@ The lab uses device code flow because it needs no redirect URI, no web server an
 ### Checkpoint
 
 - [ ] `aud` is `api://<client-id of Employee API>` – not Microsoft Graph
-- [ ] `appid` is the client ID of `Employee Client`, `scp` is `Employees.Read`, `upn` is test user B
-- [ ] The request for `Employees.Write.All` ends in an approval-required page or `AADSTS65001` – test user B cannot consent to an admin-only scope
+- [ ] `appid` is the client ID of `Employee Client`, `scp` is `Employees.Read`, `upn` is Alex Wilber
+- [ ] The request for `Employees.Write.All` ends in an approval-required page or `AADSTS65001` – Alex Wilber cannot consent to an admin-only scope
 
-**Note:** Device code flow is used here because it needs no redirect URI, no web server and no library. For a real app it is the wrong choice – the user-facing flow is authorization code with PKCE (Lab 3.2). If you blocked device code flow in Lab 2.2, add test user B to `SC300-DeviceCode-Exception` for this lab.
+**Note:** Device code flow is used here because it needs no redirect URI, no web server and no library. For a real app it is the wrong choice – the user-facing flow is authorization code with PKCE (Lab 3.2). If you blocked device code flow in Lab 2.2, add Alex Wilber to `SC300-DeviceCode-Exception` for this lab.
 
 **Why the token goes to the API and not to Graph:** A token is only valid for the resource in `aud`. Your API would reject a Graph token, and Graph rejects this one. The client must request a token per resource.

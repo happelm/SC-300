@@ -55,7 +55,7 @@ lab:
    serve -l 3000
    ```
 
-6. Open `http://localhost:3000` in the test user browser, **Sign in** as test user B, accept the consent page.
+6. Open `http://localhost:3000` in the user browser, **Sign in** as Alex Wilber, accept the consent page.
 
 7. **Load profile**, change the mobile phone, **Save** (expect 204). Then **Try PATCH jobTitle** (expect 403).
 

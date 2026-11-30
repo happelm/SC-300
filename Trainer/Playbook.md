@@ -192,7 +192,7 @@ Then the client type question: *can this app keep a secret from the person runni
 - `AADSTS9002326` (*cross-origin token redemption is permitted only for the Single-Page Application client type*) – the redirect URI is under **Web** instead of **SPA**. Shows up the moment someone publishes the SPA behind Application Proxy and adds the new URL to the wrong platform.
 - `npx serve` fails with *could not determine executable to run* on fresh Node installs – install `serve` globally.
 - The SPA demo shows a clear message for the usual setup errors (placeholder IDs, `file://`, MSAL not loaded). If a participant reports "nothing happens on sign-in", open the browser console.
-- `Update-MgUser` with the application permission `User.ReadWrite.All` fails with 403 for users that hold admin roles – make sure test user B has no role assignment left (Lab 3.5, Part D).
+- `Update-MgUser` with the application permission `User.ReadWrite.All` fails with 403 for users that hold admin roles – make sure Alex Wilber has no role assignment left (Lab 3.5, Part D).
 - The application management policy in Lab 3.6 also blocks admins. It is scoped to `Employee Sync` on purpose; a tenant-wide *Block password addition* would break Lab 3.5 Part B for everyone who runs it later.
 - Admin consent workflow takes up to an hour to become active after enabling it – enable it before lunch, use it after.
 

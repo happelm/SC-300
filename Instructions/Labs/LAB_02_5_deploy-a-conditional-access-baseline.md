@@ -79,9 +79,9 @@ The exported policies contain the object IDs of the author's tenant. The script 
 
 ### Part D – What would have happened
 
-7. Generate sign-ins: in the test user browser, sign in as test user B at `https://myapplications.microsoft.com` and open Outlook on the web. Then sign in as test user A.
+7. Generate sign-ins: in the user browser, sign in as Alex Wilber at `https://myapplications.microsoft.com` and open Outlook on the web. Then sign in as Bianca Pisani.
 
-8. As admin: **Monitoring & health → Sign-in logs** → open the sign-in of test user B → tab **Report-only**. Every baseline policy is listed with its result:
+8. As admin: **Monitoring & health → Sign-in logs** → open the sign-in of Alex Wilber → tab **Report-only**. Every baseline policy is listed with its result:
 
    | Result | Meaning |
    |---|---|
@@ -92,13 +92,13 @@ The exported policies contain the object IDs of the author's tenant. The script 
 
 9. Find at least one **Failure**. `CA205` (Windows device must be compliant or hybrid joined) is the typical one: the lab VM is not managed by Intune.
 
-10. **Conditional Access → Policies → What If** – user test user B, any cloud app, platform **Windows**, country **Spain**. Which baseline policies would apply, and with which result?
+10. **Conditional Access → Policies → What If** – user Alex Wilber, any cloud app, platform **Windows**, country **Spain**. Which baseline policies would apply, and with which result?
 
 ### Checkpoint
 
 - [ ] `breakglass01` exists, is Global Administrator and is a member of `CA-BreakGlassAccounts - Exclude`
 - [ ] 31 baseline policies exist, all in report-only
-- [ ] You found a **Report-only: Failure** for test user B and can name the policy and the reason
+- [ ] You found a **Report-only: Failure** for Alex Wilber and can name the policy and the reason
 - [ ] You can explain the difference between `CA004` and `LAB202`
 
 **Do not switch the baseline on in the lab tenant.** `CA205` alone would block every participant on an unmanaged lab VM. In production, switch on in waves – usually CA002 (legacy authentication), the admin policies, then the user MFA policies – and only after report-only showed no unexpected failures for at least a week.

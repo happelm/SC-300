@@ -6,8 +6,8 @@ title: 'Appendix – Conventions, objects, error codes'
 
 ## Conventions
 
-- **Test user A** and **test user B** are the two users you chose in [Lab 0.1](Labs/LAB_00_1_set-up-your-lab.html). Test user A becomes the passwordless, privileged test user; test user B stays a standard user.
-- **Admin browser** – your normal browser, signed in as `admin@WWLx…`. **Test user browser** – a separate Edge profile or an InPrivate window.
+- **Bianca Pisani** and **Alex Wilber** are the built-in users of the own labs ([Lab 0.1](Labs/LAB_00_1_set-up-your-lab.html)). Bianca becomes passwordless and later privileged; Alex stays a standard user.
+- **Admin browser** – your normal browser, signed in as `admin@WWLx…`. **User browser** – a separate Edge profile or an InPrivate window for Bianca or Alex.
 - In Graph Explorer, set the method in the drop-down left of the URL box, clear the URL box and paste only the URL from the lab. Values in `{braces}` or `<angle brackets>` are placeholders.
 
 ## Objects created in the own labs
@@ -15,7 +15,7 @@ title: 'Appendix – Conventions, objects, error codes'
 | Object | Type | Lab | Used again in |
 |---|---|---|---|
 | `AU-Sales` | Administrative unit | 1.1 | – |
-| `SC300-Passwordless` | Security group (test user A) | 2.1 | 2.3, 2.4, 4.1 |
+| `SC300-Passwordless` | Security group (Bianca Pisani) | 2.1 | 2.3, 2.4, 4.1 |
 | `SC300-DeviceCode-Exception` | Security group, empty by default | 2.2 | 3.4, 4.1 |
 | `LAB201 – Phishing-resistant MFA – SC300-Passwordless` | Conditional Access policy | 2.1 | 2.3 |
 | `LAB202 – Block device code flow` | Conditional Access policy | 2.2 | 3.4, 4.1 |
@@ -34,10 +34,10 @@ title: 'Appendix – Conventions, objects, error codes'
 
 ## Order dependencies
 
-- Lab 2.3 and 2.4 need the passkey of test user A from Lab 2.1.
+- Lab 2.3 and 2.4 need the passkey of Bianca Pisani from Lab 2.1.
 - **Before the Microsoft terms of use lab (Day 4):** remove the protected actions from Lab 2.3. Creating a terms of use page counts as a Conditional Access change and fails otherwise.
 - Keep the baseline from Lab 2.5 in **report-only**. Switched on, `CA205` blocks every unmanaged lab VM and `CA004` blocks the device code flow of Labs 3.4 and 4.1.
-- If `LAB202` is on, device code flow for test user B needs the exception group (Lab 3.4) – or the just-in-time activation from Lab 4.1.
+- If `LAB202` is on, device code flow for Alex Wilber needs the exception group (Lab 3.4) – or the just-in-time activation from Lab 4.1.
 
 ## Error codes you will meet
 

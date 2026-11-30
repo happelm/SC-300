@@ -11,7 +11,7 @@ lab:
 
 > **Draft:** This lab is new and has not been run in this environment yet. If a step behaves differently, tell the trainer.
 
-**Goal:** Test user A gets a Temporary Access Pass (TAP), registers a passkey in Microsoft Authenticator with it, and from then on a Conditional Access policy accepts only phishing-resistant sign-ins for this user.
+**Goal:** Bianca Pisani gets a Temporary Access Pass (TAP), registers a passkey in Microsoft Authenticator with it, and from then on a Conditional Access policy accepts only phishing-resistant sign-ins for this user.
 
 **Why:** The Microsoft lab 08 still teaches per-user MFA – the model Microsoft recommends switching away from. Modern onboarding has no password and no SMS in it: the helpdesk issues a short-lived TAP, the user registers a phishing-resistant method, and Conditional Access requires exactly that strength. This lab builds that chain end to end.
 
@@ -25,7 +25,7 @@ You need your phone with Microsoft Authenticator (Android 14 or later, iOS 17 or
 
 ### Part B – Enable the methods
 
-3. **Entra ID → Groups → New group** – security group `SC300-Passwordless`, member: test user A.
+3. **Entra ID → Groups → New group** – security group `SC300-Passwordless`, member: Bianca Pisani.
 
 4. **Authentication methods → Policies → Temporary Access Pass** → **Enable**, target `SC300-Passwordless`. **Configure**:
 
@@ -48,9 +48,9 @@ You need your phone with Microsoft Authenticator (Android 14 or later, iOS 17 or
 
 ### Part C – Onboard the user
 
-6. **Entra ID → Users →** test user A **→ Authentication methods → + Add authentication method → Temporary Access Pass** – one-time use, 1 hour. Copy the pass – it is shown only once.
+6. **Entra ID → Users →** Bianca Pisani **→ Authentication methods → + Add authentication method → Temporary Access Pass** – one-time use, 1 hour. Copy the pass – it is shown only once.
 
-7. In the test user browser (sign out first), go to `https://aka.ms/mysecurityinfo` and sign in as test user A. Choose **Use a Temporary Access Pass** instead of the password.
+7. In the user browser (sign out first), go to `https://aka.ms/mysecurityinfo` and sign in as Bianca Pisani. Choose **Use a Temporary Access Pass** instead of the password.
 
 8. **+ Add sign-in method → Passkey** → **Microsoft Authenticator** and follow the prompts on the phone. With a one-time TAP you have 10 minutes for this registration.
 
@@ -66,16 +66,16 @@ You need your phone with Microsoft Authenticator (Android 14 or later, iOS 17 or
    | Grant | **Require authentication strength → Phishing-resistant MFA** |
    | Enable policy | **On** |
 
-10. In a fresh InPrivate window, sign in as test user A at `https://myapplications.microsoft.com` – first with **password** only (use **Other ways to sign in** if the passkey is offered).
+10. In a fresh InPrivate window, sign in as Bianca Pisani at `https://myapplications.microsoft.com` – first with **password** only (use **Other ways to sign in** if the passkey is offered).
 
 11. Sign in again, this time with the **passkey**.
 
-12. As admin: **Entra ID → Monitoring & health → Sign-in logs** – open both sign-ins of test user A. Check **Authentication Details** and the **Conditional Access** tab.
+12. As admin: **Entra ID → Monitoring & health → Sign-in logs** – open both sign-ins of Bianca Pisani. Check **Authentication Details** and the **Conditional Access** tab.
 
 ### Checkpoint
 
-- [ ] Test user A signed in with a TAP and registered a passkey in Authenticator
-- [ ] A password sign-in of test user A is not enough – the user is asked for a stronger method
+- [ ] Bianca Pisani signed in with a TAP and registered a passkey in Authenticator
+- [ ] A password sign-in of Bianca Pisani is not enough – the user is asked for a stronger method
 - [ ] The passkey sign-in succeeds; the sign-in log shows the passkey and `LAB201` as **Success**
 
 **Note:** Order matters. If you turn on `LAB201` before the user has a passkey, the user can no longer reach the registration page: the TAP itself is not phishing-resistant. In production, combine the TAP with a policy for the user action **Register security information** that accepts a TAP.

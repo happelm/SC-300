@@ -15,7 +15,7 @@ lab:
 
 **Why:** Consent phishing ("illicit consent grant") does not steal a password: the victim approves a malicious multitenant app, and its grant survives every password reset. Turning user consent off completely stops that, but also every legitimate request – users then look for workarounds. The admin consent workflow is the middle ground. Microsoft lab 21 only shows the admin side of consent; this lab shows the whole loop.
 
-Requires Lab 3.2 (or any app that test user B has not consented to yet).
+Requires Lab 3.2 (or any app that Alex Wilber has not consented to yet).
 
 ### Part A – Settings
 
@@ -33,7 +33,7 @@ Requires Lab 3.2 (or any app that test user B has not consented to yet).
 
 ### Part B – Request
 
-3. Test user B already consented to `SC300 SPA Demo` in Lab 3.2 – an existing grant stays valid when the settings change. Create a fresh app registration instead:
+3. Alex Wilber already consented to `SC300 SPA Demo` in Lab 3.2 – an existing grant stays valid when the settings change. Create a fresh app registration instead:
 
    | Setting | Value |
    |---|---|
@@ -43,22 +43,22 @@ Requires Lab 3.2 (or any app that test user B has not consented to yet).
 
    Put its client ID into `clientId` in `app.js` and restart `serve -l 3000`.
 
-4. As test user B, open `http://localhost:3000` and sign in. The page says **Approval required**. Enter a justification → **Request approval**.
+4. As Alex Wilber, open `http://localhost:3000` and sign in. The page says **Approval required**. Enter a justification → **Request approval**.
 
 ### Part C – Review
 
 5. As admin: **Enterprise apps → Activity → Admin consent requests → My pending** – open the request → **Review permissions and consent** → **Accept**.
 
-6. As test user B, sign in again – no prompt.
+6. As Alex Wilber, sign in again – no prompt.
 
 7. **Enterprise apps →** the app **→ Permissions → Admin consent** – the grant is listed. **Audit logs** → filter **Activity: Consent to application** – the entry shows who consented and to what.
 
 ### Checkpoint
 
-- [ ] Test user B could not consent but could request approval
+- [ ] Alex Wilber could not consent but could request approval
 - [ ] The request appeared under **My pending** and was accepted
 - [ ] The audit log shows the consent with your admin account as actor
 
-**Note:** *Verified publishers* only helps if the publisher is verified: a Microsoft partner links its partner ID to a multitenant app. Your lab apps are unverified, so test user B lands in the workflow – which is the point here.
+**Note:** *Verified publishers* only helps if the publisher is verified: a Microsoft partner links its partner ID to a multitenant app. Your lab apps are unverified, so Alex Wilber lands in the workflow – which is the point here.
 
 **Why reviewers are not enough:** Being a reviewer does not grant the right to consent. To approve a request for Microsoft Graph **application** permissions the reviewer needs a role that may grant them; others can only deny or block.

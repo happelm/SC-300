@@ -17,7 +17,7 @@ lab:
 
 ### Part A – See the flow and its traces
 
-1. In PowerShell, sign in as **test user B** with device code:
+1. In PowerShell, sign in as **Alex Wilber** with device code:
 
    ```powershell
    Disconnect-MgGraph -ErrorAction SilentlyContinue
@@ -25,9 +25,9 @@ lab:
    Get-MgContext | Select-Object Account, AuthType
    ```
 
-   Open `https://microsoft.com/devicelogin` in the test user browser, enter the code, sign in as test user B. If a consent page appears, accept it.
+   Open `https://microsoft.com/devicelogin` in the user browser, enter the code, sign in as Alex Wilber. If a consent page appears, accept it.
 
-2. As admin: **Sign-in logs** → **Add filters → Authentication protocol → Device code**. The sign-in of test user B is listed with application **Microsoft Graph Command Line Tools**.
+2. As admin: **Sign-in logs** → **Add filters → Authentication protocol → Device code**. The sign-in of Alex Wilber is listed with application **Microsoft Graph Command Line Tools**.
 
 ### Part B – Report-only
 
@@ -44,7 +44,7 @@ lab:
    | Grant | **Block access** |
    | Enable policy | **Report-only** |
 
-5. Repeat step 1 (disconnect, connect with device code as test user B). It still works.
+5. Repeat step 1 (disconnect, connect with device code as Alex Wilber). It still works.
 
 6. Open the new sign-in in the log → tab **Report-only**. `LAB202` shows **Report-only: Failure** – this is the evidence you take to the change board before enforcing.
 
@@ -52,15 +52,15 @@ lab:
 
 7. Set `LAB202` to **On**. Repeat step 1. The sign-in is blocked – note the error code in the browser (`AADSTS53003`).
 
-8. Add test user B to `SC300-DeviceCode-Exception`. Wait a minute, repeat step 1. It works again.
+8. Add Alex Wilber to `SC300-DeviceCode-Exception`. Wait a minute, repeat step 1. It works again.
 
-9. Remove test user B from the group again.
+9. Remove Alex Wilber from the group again.
 
 ### Checkpoint
 
 - [ ] The sign-in log filter **Authentication protocol = Device code** shows the test sign-ins
 - [ ] Report-only showed **Failure** for `LAB202` before you enforced it
-- [ ] With `LAB202` on, device code sign-in of test user B is blocked; as a member of the exception group it works
+- [ ] With `LAB202` on, device code sign-in of Alex Wilber is blocked; as a member of the exception group it works
 
 **Note:** An exception is per account, not per tool. A user in the exception group can use device code flow for anything. Keep the group empty by default and grant membership just in time – Lab 4.1 does that with PIM for Groups.
 

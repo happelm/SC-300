@@ -2,11 +2,11 @@
 
 Lab instructions for the four-day SC-300 course. The labs combine the official Microsoft labs (marked *Microsoft*) with own labs that replace weak ones and cover topics the official set leaves out. Use the copy button on every code block.
 
-**Lab environment:** one hosted Microsoft 365 E5 tenant per participant (`WWLx…onmicrosoft.com`). Test user A and test user B are two users you pick in Lab 0.1. Lab files: [Labfiles](https://github.com/happelm/SC-300/tree/main/Labfiles).
+**Lab environment:** one hosted Microsoft 365 E5 tenant per participant (`WWLx…onmicrosoft.com`). The own labs use two built-in users of that tenant: **Bianca Pisani** and **Alex Wilber** (Lab 0.1). Lab files: [Labfiles](https://github.com/happelm/SC-300/tree/main/Labfiles).
 
 ## Day 0 – Setup
 
-Hosted tenant, test users, two browser identities, Graph Explorer and Graph PowerShell.
+Hosted tenant, the two lab users, two browser identities, Graph Explorer and Graph PowerShell.
 
 | Lab | Title | Time |
 |---|---|---|

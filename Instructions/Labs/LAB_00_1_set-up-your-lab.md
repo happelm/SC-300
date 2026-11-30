@@ -11,7 +11,7 @@ lab:
 
 > **Draft:** This lab is new and has not been run in this environment yet. If a step behaves differently, tell the trainer.
 
-**Goal:** Your hosted tenant is ready: you know your admin account and test users, you can sign in as two people at the same time, and Graph Explorer and Microsoft Graph PowerShell work.
+**Goal:** Your hosted tenant is ready: you know your admin account and the two users you test with, you can sign in as two people at the same time, and Graph Explorer and Microsoft Graph PowerShell work.
 
 **Why:** Almost every lab in this course has two sides – the admin who configures and the user who feels the effect. If you test with the same browser session you configured in, you test nothing: cached tokens and an existing MFA claim hide what the user really sees.
 
@@ -27,18 +27,22 @@ lab:
 
 3. **Entra ID → Overview → Licenses** – check that **Microsoft Entra ID P2** is listed. P2 is required for ID Protection (Lab 2.4), PIM (Lab 4.1) and access reviews.
 
-4. **Entra ID → Users → All users** – the tenant comes with test users such as Adele Vance, Delia Dennis and Miriam Graham. Reset the password of **two** of them and note the temporary passwords. These are your test users for the whole course:
+4. **Entra ID → Users → All users** – the tenant comes with built-in users. Two of them are used in the own labs of this course; find both and note their user names (UPN):
 
-   | Role in the labs | User |
+   | User | Role in the own labs |
    |---|---|
-   | Test user A | (your choice) |
-   | Test user B | (your choice) |
+   | **Bianca Pisani** | Becomes passwordless (Lab 2.1) and later gets admin roles just in time (Lab 4.1) |
+   | **Alex Wilber** | Stays a standard user – the person policies and permissions are tested against |
 
-5. Set up a second browser identity for the test user. Pick one:
+   Use the user password provided by your lab environment. If you do not have it, select the user → **Reset password** and note the temporary password.
+
+   The Microsoft labs use other built-in users (Delia Dennis, Adele Vance, Debra Berger, Grady Archie, Pradeep Gupta, Miriam Graham, Allan Deyoung). Bianca and Alex were chosen because no Microsoft lab puts them in a Conditional Access, MFA or PIM scenario – the two lab sets do not get in each other's way.
+
+5. Set up a second browser identity – the **user browser** – for signing in as Bianca or Alex. Pick one:
    - Microsoft Edge: **Profile → Add profile → Continue without signing in** – a separate profile keeps its own cookies.
    - An InPrivate window (`Ctrl+Shift+N`) – simpler, but closes all its sessions when you close the last InPrivate window.
 
-   Sign in as test user A at `https://myaccount.microsoft.com` and change the temporary password.
+   Sign in as Bianca Pisani at `https://myaccount.microsoft.com` (change the password if asked), then sign out and do the same as Alex Wilber.
 
 6. Open Graph Explorer (`https://aka.ms/ge`) in the **admin** browser and sign in as admin. Method **GET** – run:
 
@@ -60,7 +64,7 @@ lab:
 ### Checkpoint
 
 - [ ] Tenant ID noted
-- [ ] Two test users with known passwords, one of them signed in in a separate browser profile or InPrivate window
+- [ ] You can sign in as Bianca Pisani and as Alex Wilber in the user browser
 - [ ] Graph Explorer returns your organization
 - [ ] `Get-MgContext` shows `Microsoft Graph Command Line Tools` as `AppName` and your tenant ID
 

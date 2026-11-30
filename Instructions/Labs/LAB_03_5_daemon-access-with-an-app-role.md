@@ -11,7 +11,7 @@ lab:
 
 > **Draft:** This lab is new and has not been run in this environment yet. If a step behaves differently, tell the trainer.
 
-**Goal:** A service **Employee Sync** gets an app-only token for your API with the client credentials flow – first with a secret, then with a certificate. The token has `roles` instead of `scp` and no user in it, and the service can change what test user B could not change in Lab 3.1.
+**Goal:** A service **Employee Sync** gets an app-only token for your API with the client credentials flow – first with a secret, then with a certificate. The token has `roles` instead of `scp` and no user in it, and the service can change what Alex Wilber could not change in Lab 3.1.
 
 **Why:** Nightly syncs, backup scripts, HR interfaces: nobody is at the keyboard. The old answer was a service account with a password; the right answer is an app identity that authenticates itself. Application permissions are not limited by any user's rights – a service with `Employees.Read.All` reads everything. That is why they always need admin consent, and why least privilege matters even more here.
 
@@ -58,7 +58,7 @@ The credential is the whole security of a daemon. A secret is sent with every re
 - [ ] Without admin consent the token has **no** `roles` claim – Entra still issues it; your API would reject the call
 - [ ] With admin consent, `roles` contains `Employees.Read.All`
 - [ ] `scp` and `upn` are missing – there is no user in this token
-- [ ] With the certificate, `Employee Sync` changed `jobTitle` of test user B – the same change that returned 403 for test user B in Lab 3.1
+- [ ] With the certificate, `Employee Sync` changed `jobTitle` of Alex Wilber – the same change that returned 403 for Alex Wilber in Lab 3.1
 - [ ] The service principal sign-in log shows the secret and the certificate sign-ins with different credential types
 
 ### Part D – Certificate instead of secret
@@ -91,11 +91,11 @@ A secret is a password: whoever copies it is the app. With a certificate only th
 
     `AuthType` is `AppOnly`; `Scopes` lists the application permissions from the token's `roles` claim.
 
-12. Change the job title of test user B – the call that failed in Lab 3.1:
+12. Change the job title of Alex Wilber – the call that failed in Lab 3.1:
 
     ```powershell
-    Update-MgUser -UserId <UPN of test user B> -JobTitle "Chief Demo Officer"
-    Get-MgUser -UserId <UPN of test user B> -Property displayName,jobTitle | Select-Object DisplayName, JobTitle
+    Update-MgUser -UserId <UPN of Alex Wilber> -JobTitle "Chief Demo Officer"
+    Get-MgUser -UserId <UPN of Alex Wilber> -Property displayName,jobTitle | Select-Object DisplayName, JobTitle
     Disconnect-MgGraph
     ```
 
@@ -105,6 +105,6 @@ A secret is a password: whoever copies it is the app. With a certificate only th
 
 **Compare with Lab 3.4 and 3.1:** Same API, same `aud`. Delegated: `scp` + user, rights = scope ∩ user rights. App-only: `roles`, no user, rights = scope. That is why `User.ReadWrite.All` as an application permission is one of the most powerful permissions in a tenant – treat the certificate like an admin password.
 
-**Note:** `User.ReadWrite.All` as an application permission cannot change users who hold privileged admin roles. If step 12 fails with 403, check that test user B has no role assignment left from an earlier lab.
+**Note:** `User.ReadWrite.All` as an application permission cannot change users who hold privileged admin roles. If step 12 fails with 403, check that Alex Wilber has no role assignment left from an earlier lab.
 
 **Remove the Graph permission** at the end of the course (Appendix → Cleanup).

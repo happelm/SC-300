@@ -11,7 +11,7 @@ lab:
 
 > **Draft:** This lab is new and has not been run in this environment yet. If a step behaves differently, tell the trainer.
 
-**Goal:** Test user A activates *User Administrator* only after a fresh passkey sign-in, and test user B gets the device code exception from Lab 2.2 for one hour – both just in time.
+**Goal:** Bianca Pisani activates *User Administrator* only after a fresh passkey sign-in, and Alex Wilber gets the device code exception from Lab 2.2 for one hour – both just in time.
 
 **Why:** Microsoft lab 26 configures PIM with *Require MFA on activation*. That setting accepts an MFA claim the session already has – a token stolen from a signed-in admin activates the role without any new proof. An authentication context on activation brings the full Conditional Access toolbox to that moment: authentication strength, sign-in frequency, device, location. Part B applies the same just-in-time idea to an exception group – the pattern from Lab 2.2 that keeps a risky exception closed by default.
 
@@ -29,13 +29,13 @@ Requires Lab 2.2 and Lab 2.3. Run Microsoft lab 26 first if you have not used PI
 
    **Update.**
 
-2. **Microsoft Entra roles → Assignments → + Add assignments** – role **User Administrator**, member test user A, assignment type **Eligible**.
+2. **Microsoft Entra roles → Assignments → + Add assignments** – role **User Administrator**, member Bianca Pisani, assignment type **Eligible**.
 
-3. As test user A (test user browser): `https://myaccess.microsoft.com` or **ID Governance → Privileged Identity Management → My roles** → **User Administrator → Activate**. Enter a justification.
+3. As Bianca Pisani (user browser): `https://myaccess.microsoft.com` or **ID Governance → Privileged Identity Management → My roles** → **User Administrator → Activate**. Enter a justification.
 
 4. Complete the step-up with the passkey. Wait until the role shows as **Active**, then sign out and in again.
 
-5. As test user A, change the job title of test user B in **Users**. This is the call that failed in Lab 3.1.
+5. As Bianca Pisani, change the job title of Alex Wilber in **Users**. This is the call that failed in Lab 3.1.
 
 ### Part B – An exception group just in time
 
@@ -43,19 +43,19 @@ Requires Lab 2.2 and Lab 2.3. Run Microsoft lab 26 first if you have not used PI
 
 7. Open the group in PIM → **Settings → Member → Edit** – activation maximum duration **1 hour**, require justification **Yes** → **Update**.
 
-8. **Assignments → + Add assignments** – role **Member**, test user B, **Eligible**.
+8. **Assignments → + Add assignments** – role **Member**, Alex Wilber, **Eligible**.
 
-9. As test user B: **My roles → Groups** → activate the membership with justification `Install Tunnel Gateway`.
+9. As Alex Wilber: **My roles → Groups** → activate the membership with justification `Install Tunnel Gateway`.
 
 10. Repeat the device code sign-in from Lab 2.2, step 1. It works.
 
-11. **Groups → SC300-DeviceCode-Exception → Members** – test user B is a member; the PIM assignment shows the end time.
+11. **Groups → SC300-DeviceCode-Exception → Members** – Alex Wilber is a member; the PIM assignment shows the end time.
 
 ### Checkpoint
 
-- [ ] Activation of User Administrator required a fresh passkey sign-in, although test user A was already signed in
-- [ ] Test user A, with the active role, could change `jobTitle` of test user B
-- [ ] Test user B is a member of `SC300-DeviceCode-Exception` only while the activation runs
+- [ ] Activation of User Administrator required a fresh passkey sign-in, although Bianca Pisani was already signed in
+- [ ] Bianca Pisani, with the active role, could change `jobTitle` of Alex Wilber
+- [ ] Alex Wilber is a member of `SC300-DeviceCode-Exception` only while the activation runs
 
 **Note:** **PIM → Audit history** and **Entra ID → Audit logs** show activation, justification and the automatic removal at the end – the evidence an auditor wants for every exception.
 

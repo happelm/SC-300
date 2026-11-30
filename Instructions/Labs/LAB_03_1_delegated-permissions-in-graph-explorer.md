@@ -11,15 +11,15 @@ lab:
 
 > **Draft:** This lab is new and has not been run in this environment yet. If a step behaves differently, tell the trainer.
 
-**Goal:** As test user B, change your own mobile phone number through Microsoft Graph, fail to change your own job title – and explain why the second call fails although the app has the permission.
+**Goal:** As Alex Wilber, change your own mobile phone number through Microsoft Graph, fail to change your own job title – and explain why the second call fails although the app has the permission.
 
 **Why:** This is the permission model without any code and without your own app registration. Graph Explorer is a Microsoft multitenant app; its first use only creates a service principal in your tenant. Everything you see here – scopes, consent, the token, the 403 – applies one to one to every app your users sign in to.
 
-Use the **test user** browser, signed in as test user B.
+Use the **user browser**, signed in as Alex Wilber.
 
 ### Part A – Read
 
-1. Open `https://aka.ms/ge` and sign in as test user B. Method **GET**, version **v1.0**:
+1. Open `https://aka.ms/ge` and sign in as Alex Wilber. Method **GET**, version **v1.0**:
 
    ```text
    https://graph.microsoft.com/v1.0/me?$select=displayName,jobTitle,department,mobilePhone
@@ -58,7 +58,7 @@ Use the **test user** browser, signed in as test user B.
 ### Checkpoint
 
 - [ ] `PATCH mobilePhone` returned **204**, `PATCH jobTitle` returned **403**
-- [ ] You can explain why a bigger scope does not fix the 403 for test user B
+- [ ] You can explain why a bigger scope does not fix the 403 for Alex Wilber
 - [ ] In the token, `appid` is the Graph Explorer, not an app of your tenant
 
 **Why the 403:** With delegated permissions the app acts *as the user*. The effective right is the **intersection** of the app's scope and what the user may do in the directory. A standard user may edit `mobilePhone` on their own account, but not `jobTitle` – that is an organizational attribute. The scope can be as big as you like; the user side of the intersection stays empty. With an admin role such as User Administrator the same call succeeds. With application permissions (Lab 3.5) there is no user at all, so only the scope counts.
