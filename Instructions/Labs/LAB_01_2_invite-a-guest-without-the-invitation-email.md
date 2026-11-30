@@ -33,7 +33,11 @@ You need a personal mailbox you can sign in to – an `outlook.com` account or a
 
 4. Open the redeem URL in an InPrivate window and sign in with your personal account. Accept the consent page.
 
-5. As admin, refresh the guest: **Invitation state** is now **Accepted**. Method **GET** in Graph Explorer:
+5. As admin, refresh the guest: **Invitation state** is now **Accepted**.
+
+   Open Graph Explorer (`https://aka.ms/ge`), signed in with your admin account. Listing other users needs `User.Read.All` – Graph Explorer only has `User.Read` (your own profile) by default. Select **Modify permissions**, search `User.Read.All` and select **Consent**. Without it the query fails with **403 Forbidden**.
+
+   Method **GET**:
 
    ```text
    https://graph.microsoft.com/v1.0/users?$filter=userType eq 'Guest'&$select=displayName,mail,userPrincipalName,externalUserState,externalUserStateChangeDateTime,creationType
