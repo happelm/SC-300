@@ -17,7 +17,19 @@ How this course is run: what each day covers, which Microsoft labs we keep or re
 | 3 | Plan and implement workload identities | 20–25 % | Every app is an identity. Delegated = scope ∩ user rights, app-only = scope |
 | 4 | Plan and automate identity governance | 20–25 % | Standing access is the risk – grant just in time, review, log |
 
-Weights as of the April 2026 skills outline. The study guide lists *Implement authentication and access management* with two different ranges in two places – 25–30 % in the overview is the number to quote.
+Weights as of the skills outline of **October 28, 2026** (unchanged from April 2026; minor wording changes only: OAuth 2.0 tokens dropped from the authentication methods bullet, *Internet Access for Microsoft 365* is now *Microsoft traffic profile for Microsoft 365*, *break-glass accounts* are now *emergency access accounts*).
+
+**Course deck SC-300T00A (November 2026)** has five learning paths, mapped to the days like this:
+
+| Learning path | Deck | Day |
+|---|---|---|
+| 1 Explore identity in Microsoft Entra ID (Zero Trust, tokens, Security Copilot) | 01 | 1 (short) |
+| 2 Implement an identity management solution (users, groups, devices, roles, AUs, external identities, hybrid) | 02 | 1 |
+| 3 Implement an authentication and access management solution (MFA, SSPR, methods, Conditional Access, ID Protection, Azure roles, managed identities, Global Secure Access) | 03 | 2 |
+| 4 Implement access management for apps (MDCA, enterprise apps, consent, App Proxy, app registrations, app roles) | 04 | 3 |
+| 5 Plan and implement an identity governance strategy (entitlement management, access reviews, PIM, emergency access, monitoring) | 05 | 4 |
+
+The deck mentions exercises that have no Microsoft lab – *add app roles and receive them in the token* is covered by Labs 3.3–3.5. Global Secure Access gets eight slides in LP 3, MDCA lives in LP 4: the course is Entra ID first, which is why both stay demos here.
 
 ## Lab environment and licensing reality
 
@@ -67,6 +79,24 @@ Each participant gets a hosted Microsoft 365 E5 tenant (`WWLx…onmicrosoft.com`
 | 28 Identity Secure Score | Keep | Short closing lab |
 
 Not covered by any Microsoft lab although in the skills outline: Temporary Access Pass, passkeys, authentication flows (device code), authentication context, protected actions, admin consent workflow, cross-tenant access settings, Global Secure Access, Lifecycle Workflows, Microsoft Entra Kerberos.
+
+## What changed in Entra since the labs were written (Nov 2026)
+
+Mention these where they fit – none of them breaks a lab.
+
+| Change | Status | Where in the course |
+|---|---|---|
+| Microsoft-provided SMS and voice delivery for MFA retires **February 1, 2027**; organizations need their own telephony provider (Soprano, Telesign, Infobip) or must move users off SMS/voice | GA, retirement | Day 2 – the strongest argument for Lab 2.1 |
+| Passkey or passwordless as the **first** MFA method a user registers | GA, rollout until Feb 2027 | Day 2, Lab 2.1 – the TAP is still the clean way in a fresh lab tenant |
+| Windows Hello for Business and macOS Platform SSO as standalone MFA factors – they satisfy step-up, authentication strength and sign-in frequency | GA, rollout from Nov 2026 | Day 2, Lab 2.3 |
+| Universal Continuous Access Evaluation with device and user-risk signals – reauthentication within about two minutes | GA | Day 2, CAE |
+| Conditional Access policy plans | Preview | Day 2, outlook |
+| Guest lifecycle policies – disable or delete guests by sponsor, activity, redemption state | GA (Ignite), Governance license | Day 1 / Day 4 demo |
+| Cloud Sync device sync for hybrid join; guided Connect Sync → Cloud Sync migration | GA | Day 1 hybrid demo |
+| Expanded PIM (more resources, PIM-only mode, bulk) | Preview | Day 4, outlook |
+| App management policy state `audit` – evaluate restrictions without enforcing | Preview (beta API) | Lab 3.6, Part B |
+| PIM *Iteration 2* beta APIs retired October 28, 2026 | Retired | Old scripts break; Lab 4.2 uses the current `roleAssignmentScheduleRequests` API |
+| Agent ID, agent lifecycle policies, Conditional Access for agents | GA / Preview | Day 1 or 4 outlook; the baseline's CA5xx policies are skipped (Agent 365 licensing) |
 
 ## Day 1 – Identities and external users
 
