@@ -36,17 +36,7 @@ You need your phone with Microsoft Authenticator (Android 14 or later, iOS 17 or
    | Default lifetime | 1 hour |
    | One-time use | **Yes** |
 
-5. **Authentication methods → Policies → Passkey (FIDO2)** – also already **enabled for All users**, with the **Default passkey profile** (all passkey types, no key restrictions). Check that **Allow self-service set up** is **Yes**. Then **Configure → + Add passkey profile**:
-
-   | Setting | Value |
-   |---|---|
-   | Name | `Authenticator passkeys` |
-   | Passkey types | **Device-bound** |
-   | Target specific AAGUIDs | **Allow** → **+ Add AAGUID → Microsoft Authenticator** |
-
-   On **Enable and target**, **+ Add target** → `SC300-Passwordless` with this profile → **Save**.
-
-   **Read this before you expect the restriction to work:** Bianca Pisani is now in two profiles – the Default profile (through All users) and `Authenticator passkeys`. A passkey is accepted if it satisfies **at least one** of the user's profiles. So for her, any passkey is still allowed. To really restrict a group, the group must not also be covered by a less restrictive profile – in production that means replacing **All users** with groups. In the lab tenant we leave All users in place so the other users keep working.
+5. **Authentication methods → Policies → Passkey (FIDO2)** – also already **enabled for All users**. On **Configure** check that **Allow self-service set up** is **Yes**. Nothing to change here.
 
 ### Part C – Onboard the user
 
