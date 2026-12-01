@@ -29,21 +29,25 @@ Helpdesk issues TAP  →  user signs in with TAP, creates passkey  →  Conditio
 
 ### Part B – Create the passkey (as Bianca Pisani)
 
-4. In the user browser (sign out first), go to `https://aka.ms/mysecurityinfo` and sign in as Bianca Pisani. Choose **Use a Temporary Access Pass** instead of the password.
+Work in the **console session** of your lab VM, not over a local RDP client – over RDP, Windows forwards passkey requests to your own PC instead of the VM.
 
-   If a page **Set up a passkey** appears right after the sign-in, that is Microsoft's registration campaign – you can use it, the result is the same. Otherwise continue with the next step.
+4. On the lab VM: **Settings → Accounts → Sign-in options → PIN (Windows Hello) → Set up** – confirm with the password of the local VM account and choose a PIN. Without a Windows Hello PIN, Windows can't store a passkey on the VM and only offers a USB security key.
 
-5. **+ Add sign-in method → Passkey → Next**. Windows asks where to save the passkey: choose **this Windows device** (Windows Hello). Set up or enter a Windows Hello **PIN** when asked. Name the passkey `Lab VM` → **Done**.
+5. In the user browser (sign out first), go to `https://aka.ms/mysecurityinfo` and sign in as Bianca Pisani. Choose **Use a Temporary Access Pass** instead of the password.
 
-   If Windows offers no way to save the passkey on this device, Windows Hello is not available on your VM – tell the trainer.
+   If a page **Let's keep your account secure** appears right after the sign-in, that is Microsoft's registration campaign – you can follow it and choose this Windows device, the result is the same. Otherwise continue with the next step.
 
-6. Security info now lists the **Passkey** for Bianca Pisani.
+6. **+ Add sign-in method → Passkey → Next**. Windows asks where to save the passkey: choose **this Windows device** (Windows Hello). Confirm with your Windows Hello **PIN**. Name the passkey `Lab VM` → **Done**.
+
+   If Windows only offers a USB security key, the PIN from step 4 is missing or you are connected over RDP.
+
+7. Security info now lists the **Passkey** for Bianca Pisani.
 
 **Optional – a second passkey on your phone:** In **Microsoft Authenticator** (Android 14+, iOS 17+): **+ → Work or school account → Sign in** → Bianca Pisani's user name → **Use a Temporary Access Pass** → follow the prompts to create the passkey and allow Authenticator as passkey provider. Everything happens in the app – no QR code, no Bluetooth. Remove the account from Authenticator at the end of the course.
 
 ### Part C – Require the passkey
 
-7. **Entra ID → Conditional Access → Policies → + New policy**:
+8. **Entra ID → Conditional Access → Policies → + New policy**:
 
    | Setting | Value |
    |---|---|
@@ -53,11 +57,11 @@ Helpdesk issues TAP  →  user signs in with TAP, creates passkey  →  Conditio
    | Grant | **Require authentication strength → Phishing-resistant MFA** |
    | Enable policy | **On** |
 
-8. In a fresh InPrivate window, sign in as Bianca Pisani at `https://myapplications.microsoft.com` with her **password** (use **Other ways to sign in** if the passkey is offered first). The password is not enough – Entra asks for a stronger method.
+9. In a fresh InPrivate window, sign in as Bianca Pisani at `https://myapplications.microsoft.com` with her **password** (use **Other ways to sign in** if the passkey is offered first). The password is not enough – Entra asks for a stronger method.
 
-9. Sign in again and choose **Face, fingerprint, PIN or security key** → Windows Hello PIN. You are in.
+10. Sign in again and choose **Face, fingerprint, PIN or security key** → Windows Hello PIN. You are in.
 
-10. As admin: **Entra ID → Monitoring & health → Sign-in logs** – open both sign-ins of Bianca Pisani. Compare **Authentication Details** and the **Conditional Access** tab.
+11. As admin: **Entra ID → Monitoring & health → Sign-in logs** – open both sign-ins of Bianca Pisani. Compare **Authentication Details** and the **Conditional Access** tab.
 
 ### Checkpoint
 
