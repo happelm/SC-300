@@ -58,6 +58,7 @@ Delegated and application permissions, consent, app registrations, exposing an A
 | 3.3 | [Expose your own API](Instructions/Labs/LAB_03_3_expose-your-own-api.html) (draft) | 25 min |
 | 3.4 | [Client app with delegated access to your API](Instructions/Labs/LAB_03_4_client-app-with-delegated-access.html) (draft) | 25 min |
 | 3.5 | [Daemon access with an app role](Instructions/Labs/LAB_03_5_daemon-access-with-an-app-role.html) (draft) | 55 min |
+| MS 16 | [Azure Key Vault and managed identities](https://microsoftlearning.github.io/SC-300-Identity-and-Access-Administrator/Instructions/Labs/Lab_16_UsingAzureKeyVaultForManagedIdentities.html) (Microsoft) – the top of the credential order after 3.5 | 25 min |
 | 3.6 | [Delegate app credential management with a custom role](Instructions/Labs/LAB_03_6_delegate-app-credential-management.html) (draft) | 40 min |
 | 3.7 | [User consent and the admin consent workflow](Instructions/Labs/LAB_03_7_user-consent-and-the-admin-consent-workflow.html) (draft) | 25 min |
 | MS 20 | [Implement access management for apps](https://microsoftlearning.github.io/SC-300-Identity-and-Access-Administrator/Instructions/Labs/Lab_20_ImplementAccessManagementForApps.html) (Microsoft) | 10 min |
@@ -75,8 +76,10 @@ Entitlement management, access reviews, terms of use, PIM for roles and groups, 
 | MS 23 | [Terms of use and acceptance reporting](https://microsoftlearning.github.io/SC-300-Identity-and-Access-Administrator/Instructions/Labs/Lab_23_AddTermsOfUseAcceptanceReporting.html) (Microsoft) | 25 min |
 | MS 26 | [PIM for Microsoft Entra roles](https://microsoftlearning.github.io/SC-300-Identity-and-Access-Administrator/Instructions/Labs/Lab_26_ConfigurePrivilegedIdentityManagementForAADRoles.html) (Microsoft) | 30 min |
 | 4.1 | [Just-in-time access with PIM and authentication context](Instructions/Labs/LAB_04_1_just-in-time-access-with-pim.html) (draft) | 40 min |
+| MS 11 | [Assign Azure resource roles in PIM](https://microsoftlearning.github.io/SC-300-Identity-and-Access-Administrator/Instructions/Labs/Lab_11_AssignAzureResourceRolesInPrivilegedIdentityManagement.html) (Microsoft) | 20 min |
 | MS 24 | [Lifecycle of external users](https://microsoftlearning.github.io/SC-300-Identity-and-Access-Administrator/Instructions/Labs/Lab_24_ManageTheLifecycleOfExternalUsersInAADIdentityGovernanceSettings%20.html) (Microsoft), optional | 10 min |
 | 4.2 | [Investigate with sign-in and audit logs](Instructions/Labs/LAB_04_2_investigate-with-sign-in-and-audit-logs.html) (draft) | 25 min |
+| MS 10 | [Microsoft Entra ID authentication for Windows and Linux VMs](https://microsoftlearning.github.io/SC-300-Identity-and-Access-Administrator/Instructions/Labs/Lab_10_AzureADAuthenticationForWindowsAndLinuxVM.html) (Microsoft), if time permits – VM deployment takes a while | 30 min |
 | MS 28 | [Identity Secure Score](https://microsoftlearning.github.io/SC-300-Identity-and-Access-Administrator/Instructions/Labs/Lab_28_MonitorIdentitySecureScore.html) (Microsoft) | 15 min |
 | MS 27 | [Microsoft Sentinel KQL for Entra data](https://microsoftlearning.github.io/SC-300-Identity-and-Access-Administrator/Instructions/Labs/Lab_27_MicrosoftSentinelKustoQueries.html) (Microsoft) | 30 min |
 

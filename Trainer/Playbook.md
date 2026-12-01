@@ -33,7 +33,7 @@ The deck mentions exercises that have no Microsoft lab – *add app roles and re
 
 ## Lab environment and licensing reality
 
-Each participant gets a hosted Microsoft 365 E5 tenant (`WWLx…onmicrosoft.com`) and a lab VM through GoDeploy: Entra ID P2, Defender for Cloud Apps, local admin on the VM (Node.js, Graph PowerShell install without issues), no Azure subscription guaranteed, no Entra-joined Windows device.
+Each participant gets a hosted Microsoft 365 E5 tenant (`WWLx…onmicrosoft.com`) and a lab VM through GoDeploy: Entra ID P2, Defender for Cloud Apps, local admin on the VM (Node.js, Graph PowerShell install without issues), an Azure subscription (Azure Policy may restrict VM sizes and regions – check **Policy → Assignments**), no Entra-joined Windows device.
 
 | Feature | Available in the hosted tenant | How we teach it |
 |---|---|---|
@@ -43,7 +43,7 @@ Each participant gets a hosted Microsoft 365 E5 tenant (`WWLx…onmicrosoft.com`
 | Global Secure Access – Microsoft traffic profile | License yes (P1), but needs an Entra-joined Windows 11 device with the client | Trainer demo |
 | Global Secure Access – Internet Access, Private Access | **No** – needs Entra Suite or the standalone SKUs | Trainer demo, slides |
 | Conditional Access for workload identities, risky workload identities | **No** – needs Workload ID Premium | Slides |
-| Managed identities, Key Vault (Microsoft lab 16), VM sign-in (lab 10), PIM for Azure resources (lab 11) | Only with an Azure subscription | Trainer demo |
+| Managed identities, Key Vault (Microsoft lab 16), VM sign-in (lab 10), PIM for Azure resources (lab 11) | Yes – Azure subscription in GoDeploy | Microsoft labs 16 (Day 3), 11 and 10 (Day 4) |
 
 ## Microsoft labs – keep, extend or replace
 
@@ -59,13 +59,13 @@ Each participant gets a hosted Microsoft 365 E5 tenant (`WWLx…onmicrosoft.com`
 | 07 Entra Connect | Demo | 670 lines, 50 "Azure AD" references, needs a DC |
 | 08 Enable MFA | Replace → 2.1 | Teaches per-user MFA |
 | 09 SSPR | Keep | Works |
-| 10 VM sign-in | Demo | Needs Azure |
-| 11 PIM for Azure resources | Demo | Needs Azure |
+| 10 VM sign-in | Optional | Day 4 if time permits – VM deployment and Azure Policy limits cost time |
+| 11 PIM for Azure resources | Keep | Day 4 after 4.1 – Entra roles vs. Azure RBAC in the same PIM flow |
 | 12 Smart lockout | Optional | Five settings, no test |
 | 13 Conditional Access | Keep | One of the better labs: has a test and What If |
 | 14 Risk policies | Replace → 2.4 | Creates policies, never triggers them |
 | 15 MFA registration policy | Replace → 2.1 | Legacy ID Protection policy; registration belongs to Conditional Access and TAP now |
-| 16 Key Vault and managed identity | Demo | Needs Azure; good content otherwise |
+| 16 Key Vault and managed identity | Keep | Day 3 after 3.5 – managed identity is the top of the credential order |
 | 17, 18 Defender for Cloud Apps | Keep | 18 if time permits |
 | 19 Register an application | Replace → 3.3–3.6 | No token, no test; calls scopes "application permissions"; custom role with wrong permissions, never assigned |
 | 20 Access management for apps | Keep | 5 minutes, user assignment |
