@@ -25,27 +25,25 @@ Helpdesk issues TAP  →  user signs in with TAP, creates passkey  →  Conditio
 
 2. **Entra ID → Authentication methods → Policies** – check that **Temporary Access Pass** and **Passkey (FIDO2)** are **Enabled** for **All users**. In the WWL lab tenants both are already on – nothing to change. If not, enable both for All users.
 
-3. **Entra ID → Password reset → Registration** – set **Require users to register when signing in** to **No** → **Save**.
-
-   Self-service password reset is on for all users in the lab tenant. With this setting on, Bianca Pisani would get a registration wizard for password-reset methods right after the TAP sign-in – a different topic (Microsoft lab 09). We switch it off to keep this lab about passkeys.
-
-4. **Entra ID → Users →** Bianca Pisani **→ Authentication methods → + Add authentication method → Temporary Access Pass** – lifetime **1 hour**, **One-time use: No**. Copy the pass – it is shown only once.
+3. **Entra ID → Users →** Bianca Pisani **→ Authentication methods → + Add authentication method → Temporary Access Pass** – lifetime **1 hour**, **One-time use: No**. Copy the pass – it is shown only once.
 
 ### Part B – Create the passkey (as Bianca Pisani)
 
-5. In the user browser (sign out first), go to `https://aka.ms/mysecurityinfo` and sign in as Bianca Pisani. Choose **Use a Temporary Access Pass** instead of the password.
+4. In the user browser (sign out first), go to `https://aka.ms/mysecurityinfo` and sign in as Bianca Pisani. Choose **Use a Temporary Access Pass** instead of the password.
 
-6. **+ Add sign-in method → Passkey → Next**. Windows asks where to save the passkey: choose **this Windows device** (Windows Hello). Set up or enter a Windows Hello **PIN** when asked. Name the passkey `Lab VM` → **Done**.
+   If a page **Set up a passkey** appears right after the sign-in, that is Microsoft's registration campaign – you can use it, the result is the same. Otherwise continue with the next step.
+
+5. **+ Add sign-in method → Passkey → Next**. Windows asks where to save the passkey: choose **this Windows device** (Windows Hello). Set up or enter a Windows Hello **PIN** when asked. Name the passkey `Lab VM` → **Done**.
 
    If Windows offers no way to save the passkey on this device, Windows Hello is not available on your VM – tell the trainer.
 
-7. Security info now lists the **Passkey** for Bianca Pisani.
+6. Security info now lists the **Passkey** for Bianca Pisani.
 
 **Optional – a second passkey on your phone:** In **Microsoft Authenticator** (Android 14+, iOS 17+): **+ → Work or school account → Sign in** → Bianca Pisani's user name → **Use a Temporary Access Pass** → follow the prompts to create the passkey and allow Authenticator as passkey provider. Everything happens in the app – no QR code, no Bluetooth. Remove the account from Authenticator at the end of the course.
 
 ### Part C – Require the passkey
 
-8. **Entra ID → Conditional Access → Policies → + New policy**:
+7. **Entra ID → Conditional Access → Policies → + New policy**:
 
    | Setting | Value |
    |---|---|
@@ -55,11 +53,11 @@ Helpdesk issues TAP  →  user signs in with TAP, creates passkey  →  Conditio
    | Grant | **Require authentication strength → Phishing-resistant MFA** |
    | Enable policy | **On** |
 
-9. In a fresh InPrivate window, sign in as Bianca Pisani at `https://myapplications.microsoft.com` with her **password** (use **Other ways to sign in** if the passkey is offered first). The password is not enough – Entra asks for a stronger method.
+8. In a fresh InPrivate window, sign in as Bianca Pisani at `https://myapplications.microsoft.com` with her **password** (use **Other ways to sign in** if the passkey is offered first). The password is not enough – Entra asks for a stronger method.
 
-10. Sign in again and choose **Face, fingerprint, PIN or security key** → Windows Hello PIN. You are in.
+9. Sign in again and choose **Face, fingerprint, PIN or security key** → Windows Hello PIN. You are in.
 
-11. As admin: **Entra ID → Monitoring & health → Sign-in logs** – open both sign-ins of Bianca Pisani. Compare **Authentication Details** and the **Conditional Access** tab.
+10. As admin: **Entra ID → Monitoring & health → Sign-in logs** – open both sign-ins of Bianca Pisani. Compare **Authentication Details** and the **Conditional Access** tab.
 
 ### Checkpoint
 
