@@ -55,23 +55,34 @@ lab:
    serve -l 3000
    ```
 
-6. Open `http://localhost:3000` in the user browser, **Sign in** as Alex Wilber, accept the consent page.
+6. Open `http://localhost:3000` in the user browser. Press **F12 → Network**, tick **Preserve log**. Then **Sign in** as Alex Wilber and accept the consent page.
 
-7. **Load profile**, change the mobile phone, **Save** (expect 204). Then **Try PATCH jobTitle** (expect 403).
+7. See PKCE at work – in the **Network** tab, filter for `login.microsoftonline.com`:
 
-8. **Show token claims** – compare `appid` and `scp` with Lab 3.1.
+   | Request | Look for | Meaning |
+   |---|---|---|
+   | `…/oauth2/v2.0/authorize?…` (the redirect to the sign-in page) | `code_challenge=…` and `code_challenge_method=S256` | The app sends only a **hash** of a random value |
+   | `…/oauth2/v2.0/token` (POST, after the sign-in) → **Payload** | `code_verifier=…`, `grant_type=authorization_code`, **no** `client_secret` | The app now reveals the random value itself |
+
+
+8. **Load profile**, change the mobile phone, **Save** (expect 204). Then **Try PATCH jobTitle** (expect 403).
+
+9. **Show token claims** – compare `appid` and `scp` with Lab 3.1.
 
 ### Part D – Where did the permission come from
 
-9. As admin, open **App registrations → SC300 SPA Demo → API permissions**. Then **Enterprise apps → SC300 SPA Demo → Permissions → User consent**.
+10. As admin, open **App registrations → SC300 SPA Demo → API permissions**. Then **Enterprise apps → SC300 SPA Demo → Permissions → User consent**.
 
 ### Checkpoint
 
 - [ ] The app signs in, reads and writes `mobilePhone`, and gets 403 for `jobTitle`
 - [ ] `appid` in the token is the client ID of `SC300 SPA Demo`
+- [ ] You found `code_challenge` in the authorize request and `code_verifier` – but no secret – in the token request
 - [ ] You can explain why the app works although **API permissions** in the app registration is empty
 
-**Why it works without API permissions:** MSAL asks for `User.Read` and `User.ReadWrite` at sign-in (dynamic consent). The user's consent creates a grant on the **service principal** under Enterprise apps. The **API permissions** blade only writes `requiredResourceAccess` into the app registration – a declaration of what the app wants, used for admin consent and for `/.default`. Fill it in anyway: it documents the app, and Lab 3.5 shows where the declaration is mandatory.
+**How PKCE works – no certificate, no secret:** PKCE (Proof Key for Code Exchange, "pixie") is not a credential of the app. For **every sign-in** the app generates a fresh random value, the *code verifier*, and keeps it in the browser. It sends only the SHA-256 hash of it (*code challenge*) with the sign-in request. Entra remembers the hash and returns an authorization code. To swap the code for tokens, the app must present the original verifier – Entra hashes it and compares. Someone who intercepts the code (for example from the redirect URL or browser history) does not have the verifier, so the code is worthless to them. Compare a cloakroom ticket torn in half: one half goes with the coat, the other stays in your pocket. PKCE proves "the one who redeems the code is the one who started the sign-in" – it does **not** prove which app that is. That is why a public client is never trusted like a confidential client with a certificate (Lab 3.5).
+
+**Why it works without API permissions:** MSAL asks for `User.Read` and `User.ReadWrite` at sign-in (dynamic consent). The user's consent creates a grant (`oauth2PermissionGrant`) on the **service principal** under Enterprise apps – that grant is what counts at runtime. This works only because the lab tenant allows users to consent to low-risk permissions for apps; with user consent switched off, the user would see *Need admin approval* (Lab 3.7). The **API permissions** blade only writes `requiredResourceAccess` into the app registration – a declaration of what the app wants, used for admin consent and for `/.default`. Fill it in anyway: it documents the app, and Lab 3.5 shows where the declaration is mandatory.
 
 **Common errors:**
 
