@@ -75,7 +75,7 @@ Each participant gets a hosted Microsoft 365 E5 tenant (`WWLx…onmicrosoft.com`
 | 24 External user lifecycle | Optional | Short |
 | 25 Access reviews | Keep | Good |
 | 26 PIM for roles | Keep, extend → 4.1 | Uses *Require MFA on activation*; authentication context is the better answer |
-| 27 Sentinel KQL | Optional | Needs Azure / Log Analytics |
+| 27 Sentinel KQL | Keep | Azure subscription in GoDeploy; needs a Log Analytics workspace |
 | 28 Identity Secure Score | Keep | Short closing lab |
 
 Not covered by any Microsoft lab although in the skills outline: Temporary Access Pass, passkeys, authentication flows (device code), authentication context, protected actions, admin consent workflow, cross-tenant access settings, Global Secure Access, Lifecycle Workflows, Microsoft Entra Kerberos.
