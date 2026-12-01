@@ -11,7 +11,7 @@ lab:
 
 > **Draft:** This lab is new and has not been run in this environment yet. If a step behaves differently, tell the trainer.
 
-**Goal:** Import a complete, community-maintained Conditional Access baseline of 31 policies in report-only mode, protect it with a break-glass account, and read from the sign-in logs what the baseline *would* have blocked.
+**Goal:** Import a complete, community-maintained Conditional Access baseline of 31 policies in report-only mode and read from the sign-in logs what the baseline *would* have blocked.
 
 **Why:** Microsoft lab 13 builds one policy. A real tenant needs a set of policies that covers every user type and every gap – and that set must be readable for the next admin. The baseline by Joey Verlinden, based on Microsoft's Conditional Access framework by Claus Jespersen, is widely used for exactly that. Importing it is the easy part. The skill is the rollout: emergency access first, report-only, evidence from the logs, then switch on policy by policy.
 
@@ -39,20 +39,26 @@ Every policy has its **own exclusion group** (`CA205-… - Exclude`) plus the sh
 
 The exported policies contain the object IDs of the author's tenant. The script creates the groups and named locations in your tenant, replaces every ID, strips export-only properties and creates the policies – in report-only unless you say otherwise. Existing policies with the same name are never touched.
 
-### Part A – Emergency access first
+### Part A – Prepare
 
-1. **Entra ID → Users → New user** – `breakglass01`, cloud-only, a long random password (note it). **Assigned roles → Global Administrator**.
+1. Check that security defaults are off: **Entra ID → Overview → Properties → Manage security defaults** – the script stops if they are on.
 
-   In production an emergency account has two phishing-resistant credentials (FIDO2 keys in a safe), no mailbox, and an alert on every sign-in. For the lab the password is enough.
+2. Your lab VM is new since Microsoft lab 12, so the lab files are not on it. In PowerShell, download the import script:
 
-2. Check that security defaults are off: **Entra ID → Overview → Properties → Manage security defaults** – the script stops if they are on.
+   ```powershell
+   New-Item C:\LabFiles -ItemType Directory -Force | Out-Null
+   Set-Location C:\LabFiles
+   Invoke-WebRequest https://raw.githubusercontent.com/happelm/SC-300/main/Labfiles/Import-CABaseline.ps1 -OutFile .\Import-CABaseline.ps1
+   ```
+
+   The script installs the module `Microsoft.Graph.Authentication` itself if it is missing, and downloads the current baseline from GitHub at runtime.
 
 ### Part B – Import
 
-3. In PowerShell, from the lab files folder – first a dry run:
+3. In PowerShell, in `C:\LabFiles` – first a dry run:
 
    ```powershell
-   PowerShell.exe -ExecutionPolicy Bypass -File .\Import-CABaseline.ps1 -BreakGlassUpn breakglass01@<tenant>.onmicrosoft.com -WhatIf
+   PowerShell.exe -ExecutionPolicy Bypass -File .\Import-CABaseline.ps1 -WhatIf
    ```
 
    Sign in as admin and consent. Read what *would* be created: named locations, exclusion groups, 31 policies.
@@ -60,12 +66,14 @@ The exported policies contain the object IDs of the author's tenant. The script 
 4. Run it for real:
 
    ```powershell
-   PowerShell.exe -ExecutionPolicy Bypass -File .\Import-CABaseline.ps1 -BreakGlassUpn breakglass01@<tenant>.onmicrosoft.com
+   PowerShell.exe -ExecutionPolicy Bypass -File .\Import-CABaseline.ps1
    ```
 
    `ALLOWED COUNTRIES` is created with `AT`, `DE`, `CH`. Use `-AllowedCountries` for other countries.
 
-5. **Entra ID → Conditional Access → Policies** – 31 policies `CA000`–`CA404`, all **Report-only**. **Groups** – search `- Exclude`; `CA-BreakGlassAccounts - Exclude` has `breakglass01` as member.
+   The warning *No -BreakGlassUpn given* is expected: the lab tenant has no emergency access account. In production you create two emergency accounts first and pass them with `-BreakGlassUpn` – the script puts them into `CA-BreakGlassAccounts - Exclude`, the one group every baseline policy excludes.
+
+5. **Entra ID → Conditional Access → Policies** – 31 policies `CA000`–`CA404`, all **Report-only**. **Groups** – search `- Exclude`: one exclusion group per policy plus `CA-BreakGlassAccounts - Exclude` (empty in the lab).
 
 ### Part C – Read the baseline
 
@@ -96,7 +104,6 @@ The exported policies contain the object IDs of the author's tenant. The script 
 
 ### Checkpoint
 
-- [ ] `breakglass01` exists, is Global Administrator and is a member of `CA-BreakGlassAccounts - Exclude`
 - [ ] 31 baseline policies exist, all in report-only
 - [ ] You found a **Report-only: Failure** for Alex Wilber and can name the policy and the reason
 - [ ] You can explain the difference between `CA004` and `LAB202`
