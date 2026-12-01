@@ -29,7 +29,7 @@ Helpdesk issues TAP  →  user signs in with TAP, creates passkey  →  Conditio
 
 ### Part B – Create the passkey (as Bianca Pisani)
 
-Work in the **console session** of your lab VM, not over a local RDP client – over RDP, Windows forwards passkey requests to your own PC instead of the VM.
+Switch **Enhanced mode** of the lab VM **off** before you start (VM window toolbar → **Enhanced mode** / **Basic session**). Enhanced mode is an RDP connection – Windows then forwards passkey requests to your own PC instead of the VM.
 
 4. On the lab VM: **Settings → Accounts → Sign-in options → PIN (Windows Hello) → Set up** – confirm with the password of the local VM account and choose a PIN. Without a Windows Hello PIN, Windows can't store a passkey on the VM and only offers a USB security key.
 
@@ -39,7 +39,7 @@ Work in the **console session** of your lab VM, not over a local RDP client – 
 
 6. **+ Add sign-in method → Passkey → Next**. Windows asks where to save the passkey: choose **this Windows device** (Windows Hello). Confirm with your Windows Hello **PIN**. Name the passkey `Lab VM` → **Done**.
 
-   If Windows only offers a USB security key, the PIN from step 4 is missing or you are connected over RDP.
+   If Windows only offers a USB security key, the PIN from step 4 is missing or Enhanced mode is still on.
 
 7. Security info now lists the **Passkey** for Bianca Pisani.
 
