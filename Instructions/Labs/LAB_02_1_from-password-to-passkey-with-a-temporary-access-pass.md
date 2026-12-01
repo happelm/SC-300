@@ -27,7 +27,7 @@ You need your phone with Microsoft Authenticator (Android 14 or later, iOS 17 or
 
 3. **Entra ID → Groups → New group** – security group `SC300-Passwordless`, member: Bianca Pisani.
 
-4. **Authentication methods → Policies → Temporary Access Pass** → **Enable**, target `SC300-Passwordless`. **Configure**:
+4. **Authentication methods → Policies → Temporary Access Pass** – in the WWL lab tenants TAP is already **enabled for All users**. Leave the target as it is and check **Configure**:
 
    | Setting | Value |
    |---|---|
@@ -36,7 +36,7 @@ You need your phone with Microsoft Authenticator (Android 14 or later, iOS 17 or
    | Default lifetime | 1 hour |
    | One-time use | **Yes** |
 
-5. **Authentication methods → Policies → Passkey (FIDO2)** → **Enable**, target `SC300-Passwordless`. On **Configure**, if a banner offers passkey profiles, opt in. Add a profile:
+5. **Authentication methods → Policies → Passkey (FIDO2)** – also already **enabled for All users**, with the **Default passkey profile** (all passkey types, no key restrictions). Check that **Allow self-service set up** is **Yes**. Then **Configure → + Add passkey profile**:
 
    | Setting | Value |
    |---|---|
@@ -44,20 +44,28 @@ You need your phone with Microsoft Authenticator (Android 14 or later, iOS 17 or
    | Passkey types | **Device-bound** |
    | Target specific AAGUIDs | **Allow** → **+ Add AAGUID → Microsoft Authenticator** |
 
-   On **Enable and target**, assign this profile to `SC300-Passwordless` and **Save**.
+   On **Enable and target**, **+ Add target** → `SC300-Passwordless` with this profile → **Save**.
+
+   **Read this before you expect the restriction to work:** Bianca Pisani is now in two profiles – the Default profile (through All users) and `Authenticator passkeys`. A passkey is accepted if it satisfies **at least one** of the user's profiles. So for her, any passkey is still allowed. To really restrict a group, the group must not also be covered by a less restrictive profile – in production that means replacing **All users** with groups. In the lab tenant we leave All users in place so the other users keep working.
 
 ### Part C – Onboard the user
 
 6. **Entra ID → Users →** Bianca Pisani **→ Authentication methods → + Add authentication method → Temporary Access Pass** – one-time use, 1 hour. Copy the pass – it is shown only once.
 
-7. Check what will happen at sign-in: **Authentication methods → Registration campaign**. In most tenants the state is **Microsoft managed** – then every user who is enabled for passkeys is asked to set one up right after a sign-in with MFA. The TAP counts as MFA, so Bianca Pisani will usually be nudged immediately.
+7. Find out what will interrupt her sign-in. Two mechanisms can ask a user to register right after signing in:
 
-8. In the user browser (sign out first), go to `https://myapplications.microsoft.com` and sign in as Bianca Pisani. Choose **Use a Temporary Access Pass** instead of the password. You have 10 minutes with a one-time TAP – the TAP is gone after the first sign-in, the session is what counts.
+   | Where to look | What it does | In the WWL tenants |
+   |---|---|---|
+   | **Password reset → Properties** and **Password reset → Registration → Require users to register when signing in** | Users in scope for SSPR must register methods at their next browser sign-in – also right after a TAP sign-in. The wizard is titled **Keep your account secure** / **More information required**. | SSPR is on for **All users** – this is the prompt Bianca Pisani will see. |
+   | **Authentication methods → Registration campaign** | A nudge to set up a passkey (or Authenticator) after every sign-in with MFA, with **Skip for now**. **Microsoft managed** does not mean off: it means Microsoft chooses the configuration – and for the registration campaign that is currently **enabled**, with a fixed snooze of one day. Only **Disabled** turns it off. | Can appear on later sign-ins, once the SSPR registration is done. |
 
-   - **If you see "Set up a passkey"** (the registration campaign): **Next** → in the Windows dialog choose **iPhone, iPad or Android device** → scan the QR code with the phone and save the passkey in **Microsoft Authenticator** → name it → **Done**.
-   - **If no prompt appears** (campaign off, or snoozed): go to `https://aka.ms/mysecurityinfo` → **+ Add sign-in method → Passkey** → **Microsoft Authenticator** and follow the prompts on the phone.
+8. In the user browser (sign out first), go to `https://myapplications.microsoft.com` and sign in as Bianca Pisani. Choose **Use a Temporary Access Pass** instead of the password. With a one-time TAP you have 10 minutes from this sign-in to finish the registration.
 
-   Either way the result is the same passkey in Authenticator. The campaign is how users meet it in real life; Security info is the way a helpdesk explains it on the phone.
+   The SSPR wizard **Keep your account secure** opens. Follow it and choose **Passkey** → **Microsoft Authenticator** when it is offered (if the wizard suggests another method first, use **I want to set up a different method**). On the Windows dialog choose the option for a phone (**iPhone, iPad or Android device** – the wording depends on the Windows version), scan the QR code and save the passkey in Authenticator.
+
+   If the wizard asks for one more method after the passkey: a passkey cannot be used for **password reset**, and SSPR wants a method it can use for that. Add **Microsoft Authenticator** (push) or a phone number – that is SSPR's requirement, not the passkey's.
+
+   If no wizard appears (SSPR registration off): go to `https://aka.ms/mysecurityinfo` → **+ Add sign-in method → Passkey** → **Microsoft Authenticator**.
 
 9. Check: `https://aka.ms/mysecurityinfo` lists **Passkey in Microsoft Authenticator** for Bianca Pisani.
 
