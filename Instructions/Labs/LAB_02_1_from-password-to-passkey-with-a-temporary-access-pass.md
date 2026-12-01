@@ -50,27 +50,34 @@ You need your phone with Microsoft Authenticator (Android 14 or later, iOS 17 or
 
 6. **Entra ID → Users →** Bianca Pisani **→ Authentication methods → + Add authentication method → Temporary Access Pass** – one-time use, 1 hour. Copy the pass – it is shown only once.
 
-7. In the user browser (sign out first), go to `https://aka.ms/mysecurityinfo` and sign in as Bianca Pisani. Choose **Use a Temporary Access Pass** instead of the password.
+7. Check what will happen at sign-in: **Authentication methods → Registration campaign**. In most tenants the state is **Microsoft managed** – then every user who is enabled for passkeys is asked to set one up right after a sign-in with MFA. The TAP counts as MFA, so Bianca Pisani will usually be nudged immediately.
 
-8. **+ Add sign-in method → Passkey** → **Microsoft Authenticator** and follow the prompts on the phone. With a one-time TAP you have 10 minutes for this registration.
+8. In the user browser (sign out first), go to `https://myapplications.microsoft.com` and sign in as Bianca Pisani. Choose **Use a Temporary Access Pass** instead of the password. You have 10 minutes with a one-time TAP – the TAP is gone after the first sign-in, the session is what counts.
+
+   - **If you see "Set up a passkey"** (the registration campaign): **Next** → in the Windows dialog choose **iPhone, iPad or Android device** → scan the QR code with the phone and save the passkey in **Microsoft Authenticator** → name it → **Done**.
+   - **If no prompt appears** (campaign off, or snoozed): go to `https://aka.ms/mysecurityinfo` → **+ Add sign-in method → Passkey** → **Microsoft Authenticator** and follow the prompts on the phone.
+
+   Either way the result is the same passkey in Authenticator. The campaign is how users meet it in real life; Security info is the way a helpdesk explains it on the phone.
+
+9. Check: `https://aka.ms/mysecurityinfo` lists **Passkey in Microsoft Authenticator** for Bianca Pisani.
 
 ### Part D – Require the strength
 
-9. **Entra ID → Conditional Access → Policies → + New policy**:
+10. **Entra ID → Conditional Access → Policies → + New policy**:
 
-   | Setting | Value |
-   |---|---|
-   | Name | `LAB201 – Phishing-resistant MFA – SC300-Passwordless` |
-   | Users | Include `SC300-Passwordless`; exclude your admin account |
-   | Target resources | **All resources** |
-   | Grant | **Require authentication strength → Phishing-resistant MFA** |
-   | Enable policy | **On** |
+    | Setting | Value |
+    |---|---|
+    | Name | `LAB201 – Phishing-resistant MFA – SC300-Passwordless` |
+    | Users | Include `SC300-Passwordless`; exclude your admin account |
+    | Target resources | **All resources** |
+    | Grant | **Require authentication strength → Phishing-resistant MFA** |
+    | Enable policy | **On** |
 
-10. In a fresh InPrivate window, sign in as Bianca Pisani at `https://myapplications.microsoft.com` – first with **password** only (use **Other ways to sign in** if the passkey is offered).
+11. In a fresh InPrivate window, sign in as Bianca Pisani at `https://myapplications.microsoft.com` – first with **password** only (use **Other ways to sign in** if the passkey is offered).
 
-11. Sign in again, this time with the **passkey**.
+12. Sign in again, this time with the **passkey**.
 
-12. As admin: **Entra ID → Monitoring & health → Sign-in logs** – open both sign-ins of Bianca Pisani. Check **Authentication Details** and the **Conditional Access** tab.
+13. As admin: **Entra ID → Monitoring & health → Sign-in logs** – open both sign-ins of Bianca Pisani. Check **Authentication Details** and the **Conditional Access** tab.
 
 ### Checkpoint
 
