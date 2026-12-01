@@ -7,7 +7,7 @@ lab:
 
 # Lab 2.2 – Block device code flow without breaking operations
 
-**Estimated time:** 40 minutes
+**Estimated time:** 35 minutes
 
 > **Draft:** This lab is new and has not been run in this environment yet. If a step behaves differently, tell the trainer.
 
@@ -15,19 +15,15 @@ lab:
 
 **Why:** Device code phishing needs no fake website: the attacker starts the flow, sends the victim a code, and the victim enters it on the real `microsoft.com/devicelogin` page and approves MFA. The tokens go to the attacker. Microsoft recommends blocking device code flow wherever possible. But some tools need it – headless setups like Microsoft Tunnel Gateway or Teams Rooms devices – so a blind block breaks operations. This lab is the safe rollout pattern: measure, report-only, exception, enforce.
 
-### Part A – What Microsoft already did
+### Part A – Check for a Microsoft-managed policy
 
-1. **Entra ID → Conditional Access → Policies** – look for **Microsoft-managed: Block device code flow** (column **Created by** = **Microsoft**). Note its state.
+1. **Entra ID → Conditional Access → Policies** – is there a policy **Microsoft-managed: Block device code flow** (column **Created by** = **Microsoft**)? In the WWL lab tenants there is none – continue with step 2.
 
-   Microsoft creates this policy in report-only and turns it **On** no earlier than 30 days later unless an admin sets it to Off. In most lab tenants it is already **On** – and then any device code sign-in fails before your own policy even matters.
-
-2. Open the policy. You can change only two things: the **state** and the **excluded users and groups**. Users, target resources, conditions and grant are locked. You cannot exclude **Device Registration Service** here – one reason why organizations duplicate the policy or build their own.
-
-3. For this lab, set the Microsoft-managed policy to **Off** and **Save**. You replace it with your own policy `LAB202` – and at the end you decide which of the two stays.
+   In production tenants you will often find it: Microsoft creates it in report-only and switches it **On** after about 30 days. If it is on, every device code sign-in fails before your own policy matters – set it to **Off** while you build `LAB202`, or add your exception group to its exclusions.
 
 ### Part B – See the flow and its traces
 
-4. In PowerShell, sign in as **Alex Wilber** with device code:
+2. In PowerShell, sign in as **Alex Wilber** with device code:
 
    ```powershell
    Disconnect-MgGraph -ErrorAction SilentlyContinue
@@ -37,13 +33,13 @@ lab:
 
    Open `https://microsoft.com/devicelogin` in the user browser, enter the code, sign in as Alex Wilber. If a consent page appears, accept it.
 
-5. As admin: **Sign-in logs** → **Add filters → Authentication protocol → Device code**. The sign-in of Alex Wilber is listed with application **Microsoft Graph Command Line Tools**.
+3. As admin: **Sign-in logs** → **Add filters → Authentication protocol → Device code**. The sign-in of Alex Wilber is listed with application **Microsoft Graph Command Line Tools**.
 
 ### Part C – Report-only
 
-6. **Entra ID → Groups → New group** – security group `SC300-DeviceCode-Exception`, no members yet.
+4. **Entra ID → Groups → New group** – security group `SC300-DeviceCode-Exception`, no members yet.
 
-7. **Conditional Access → Policies → + New policy**:
+5. **Conditional Access → Policies → + New policy**:
 
    | Setting | Value |
    |---|---|
@@ -54,21 +50,20 @@ lab:
    | Grant | **Block access** |
    | Enable policy | **Report-only** |
 
-8. Repeat step 4 (disconnect, connect with device code as Alex Wilber). It still works.
+6. Repeat step 2 (disconnect, connect with device code as Alex Wilber). It still works.
 
-9. Open the new sign-in in the log → tab **Report-only**. `LAB202` shows **Report-only: Failure** – this is the evidence you take to the change board before enforcing.
+7. Open the new sign-in in the log → tab **Report-only**. `LAB202` shows **Report-only: Failure** – this is the evidence you take to the change board before enforcing.
 
 ### Part D – Enforce and except
 
-10. Set `LAB202` to **On**. Repeat step 4. The sign-in is blocked – note the error code in the browser (`AADSTS53003`).
+8. Set `LAB202` to **On**. Repeat step 2. The sign-in is blocked – note the error code in the browser (`AADSTS53003`).
 
-11. Add Alex Wilber to `SC300-DeviceCode-Exception`. Wait a minute, repeat step 4. It works again.
+9. Add Alex Wilber to `SC300-DeviceCode-Exception`. Wait a minute, repeat step 2. It works again.
 
-12. Remove Alex Wilber from the group again.
+10. Remove Alex Wilber from the group again.
 
 ### Checkpoint
 
-- [ ] You found the Microsoft-managed policy, know its state and what you can and cannot change in it
 - [ ] The sign-in log filter **Authentication protocol = Device code** shows the test sign-ins
 - [ ] Report-only showed **Failure** for `LAB202` before you enforced it
 - [ ] With `LAB202` on, device code sign-in of Alex Wilber is blocked; as a member of the exception group it works
@@ -79,4 +74,4 @@ lab:
 
 **Protocol tracking:** A session that started with device code flow stays marked even after token refresh. If a user is blocked although the current sign-in was not device code, check **Original transfer method** in the sign-in details – error `AADSTS530036` is that case.
 
-**Microsoft-managed policy or your own?** Both block device code flow. Keep the Microsoft-managed one if you need no exceptions beyond users and groups. Use your own (or **Duplicate** the managed one) when you need the **Device Registration Service** exclusion, a resource scope, or a naming scheme. Never run both with different exclusions – the stricter one always wins, and your exception group silently stops working. In the lab: leave `LAB202` on and the managed policy off, or the other way round – not both on.
+**Microsoft-managed policy or your own?** The Microsoft-managed policy only lets you change its state and the excluded users and groups. You cannot exclude **Device Registration Service** there – that is why organizations build their own policy like `LAB202`. Never run both on with different exclusions: the stricter one wins and your exception group silently stops working.
