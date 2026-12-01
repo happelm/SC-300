@@ -26,6 +26,9 @@ lab:
 2. In PowerShell, sign in as **Alex Wilber** with device code:
 
    ```powershell
+   # once per VM – only the module that contains Connect-MgGraph
+   Install-Module Microsoft.Graph.Authentication -Scope CurrentUser
+
    Disconnect-MgGraph -ErrorAction SilentlyContinue
    Connect-MgGraph -UseDeviceCode -Scopes "User.Read" -NoWelcome
    Get-MgContext | Select-Object Account, AuthType
