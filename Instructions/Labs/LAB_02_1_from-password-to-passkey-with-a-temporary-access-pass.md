@@ -29,7 +29,7 @@ Helpdesk issues TAP  →  user signs in with TAP, creates passkey  →  Conditio
 
 ### Part B – Create the passkey (as Bianca Pisani)
 
-Switch **Enhanced mode** of the lab VM **off** before you start (VM window toolbar → **Enhanced mode** / **Basic session**). Enhanced mode is an RDP connection – Windows then forwards passkey requests to your own PC instead of the VM.
+Switch **Enhanced mode** of the lab VM **off** before you start (GoDeploy: settings of the VM → **Enhanced mode** off). Enhanced mode is an RDP connection – Windows then forwards passkey requests to your own PC instead of the VM.
 
 4. On the lab VM: **Settings → Accounts → Sign-in options → PIN (Windows Hello) → Set up** – confirm with the password of the local VM account and choose a PIN. Without a Windows Hello PIN, Windows can't store a passkey on the VM and only offers a USB security key.
 
