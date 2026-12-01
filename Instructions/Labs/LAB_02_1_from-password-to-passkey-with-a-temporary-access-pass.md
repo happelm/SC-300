@@ -21,7 +21,7 @@ You need your phone with Microsoft Authenticator (Android 14 or later, iOS 17 or
 
 1. **Entra ID → Users → Per-user MFA** – check that no user is **Enabled** or **Enforced**. Per-user MFA and Conditional Access MFA should not be mixed: per-user MFA asks on every sign-in and ignores everything Conditional Access knows about the session.
 
-2. **Entra ID → Authentication methods → Policies** – check **Manage migration**. If it is not **Migration Complete**, the legacy MFA and SSPR method settings still apply in addition to this page.
+2. **Entra ID → Authentication methods → Policies** – this page is now the only place where authentication methods are managed. The method settings in the old MFA service settings and in **Password reset → Authentication methods** were retired on 30 September 2025, and so was the **Manage migration** switch. If you find older guides that tell you to enable a method there, ignore them.
 
 ### Part B – Enable the methods
 
