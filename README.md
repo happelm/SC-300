@@ -33,7 +33,7 @@ Authentication methods and strengths, Temporary Access Pass and passkeys, SSPR, 
 
 | Lab | Title | Time |
 |---|---|---|
-| 2.1 | [From password to passkey with a Temporary Access Pass](Instructions/Labs/LAB_02_1_from-password-to-passkey-with-a-temporary-access-pass.md) (draft) | 45 min |
+| 2.1 | [From password to passkey with a Temporary Access Pass](Instructions/Labs/LAB_02_1_from-password-to-passkey-with-a-temporary-access-pass.md) (draft) | 35 min |
 | MS 09 | [Configure self-service password reset](https://microsoftlearning.github.io/SC-300-Identity-and-Access-Administrator/Instructions/Labs/Lab_09_ConfigureAndDeploySelfServicePasswordReset.html) (Microsoft) | 25 min |
 | MS 13 | [Implement and test a Conditional Access policy](https://microsoftlearning.github.io/SC-300-Identity-and-Access-Administrator/Instructions/Labs/Lab_13_ImplementAndTestAConditionalAccessPolicy.html) (Microsoft) | 30 min |
 | 2.2 | [Block device code flow without breaking operations](Instructions/Labs/LAB_02_2_block-device-code-flow-without-breaking-operations.md) (draft) | 40 min |
