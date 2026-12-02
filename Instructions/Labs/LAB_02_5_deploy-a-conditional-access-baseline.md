@@ -43,21 +43,25 @@ The exported policies contain the object IDs of the author's tenant. The script 
 
 1. Check that security defaults are off: **Entra ID → Overview → Properties → Manage security defaults** – the script stops if they are on.
 
-2. Your lab VM is new since Microsoft lab 12, so the lab files are not on it. In PowerShell, download the import script:
+2. Your lab VM is new since Microsoft lab 12, so the lab files are not on it. Download them again (same block as Lab 0.1, step 8) – you also need them on Day 3:
 
    ```powershell
    New-Item C:\LabFiles -ItemType Directory -Force | Out-Null
-   Set-Location C:\LabFiles
-   Invoke-WebRequest https://raw.githubusercontent.com/happelm/SC-300/main/Labfiles/Import-CABaseline.ps1 -OutFile .\Import-CABaseline.ps1
+   Invoke-WebRequest https://github.com/happelm/SC-300/archive/refs/heads/main.zip -OutFile "$env:TEMP\SC-300.zip"
+   Expand-Archive "$env:TEMP\SC-300.zip" -DestinationPath "$env:TEMP\SC-300" -Force
+   Remove-Item C:\LabFiles\SC-300 -Recurse -Force -ErrorAction SilentlyContinue
+   Move-Item "$env:TEMP\SC-300\SC-300-main" C:\LabFiles\SC-300
+   Get-ChildItem C:\LabFiles\SC-300\Labfiles
    ```
 
    The script installs the module `Microsoft.Graph.Authentication` itself if it is missing, and downloads the current baseline from GitHub at runtime.
 
 ### Part B – Import
 
-3. In PowerShell, in `C:\LabFiles` – first a dry run:
+3. In PowerShell – first a dry run:
 
    ```powershell
+   Set-Location C:\LabFiles\SC-300\Labfiles
    PowerShell.exe -ExecutionPolicy Bypass -File .\Import-CABaseline.ps1 -WhatIf
    ```
 
