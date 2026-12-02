@@ -38,7 +38,7 @@ lab:
 
    The Microsoft labs use other built-in users (Delia Dennis, Adele Vance, Debra Berger, Grady Archie, Pradeep Gupta, Miriam Graham, Allan Deyoung). Bianca and Alex were chosen because no Microsoft lab puts them in a Conditional Access, MFA or PIM scenario – the two lab sets do not get in each other's way.
 
-5. Whenever a lab signs in as Bianca or Alex, use an **InPrivate window** (`Ctrl+Shift+N` in Edge). Your admin session in the normal window stays untouched, and closing all InPrivate windows signs the user out again. You get a new lab VM more than once during the course – an InPrivate window needs no setup.
+5. Whenever a lab signs in as Bianca or Alex, use an **InPrivate window** (`Ctrl+Shift+N` in Edge).
 
    Sign in as Bianca Pisani at `https://myaccount.microsoft.com` (change the password if asked), then sign out and do the same as Alex Wilber.
 
