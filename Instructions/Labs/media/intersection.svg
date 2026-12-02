@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" width="1200" height="720" font-family="Segoe UI, Inter, Helvetica, Arial, sans-serif">
+  <title>The intersection rule: delegated = scope ∩ user rights, app-only = roles</title>
+  <rect width="1200" height="720" fill="#FFFFFF"/>
+
+  <text x="40" y="48" font-size="28" font-weight="600" fill="#243A5E">The intersection rule – what a call may really do</text>
+  <text x="40" y="78" font-size="16" fill="#595959">The same PATCH on a user's jobTitle, three times. The app's permission is only one side of the decision.</text>
+
+  <!-- Panel 1 -->
+  <rect x="40" y="100" width="360" height="500" rx="10" fill="#FFFFFF" stroke="#D9D9D9" stroke-width="1.5"/>
+  <rect x="40" y="100" width="360" height="64" rx="10" fill="#0078D4"/>
+  <rect x="40" y="148" width="360" height="16" fill="#0078D4"/>
+  <text x="220" y="126" font-size="17" font-weight="600" fill="#FFFFFF" text-anchor="middle">Delegated – standard user</text>
+  <text x="220" y="150" font-size="14" fill="#FFFFFF" text-anchor="middle">Alex Wilber + app with User.ReadWrite</text>
+
+  <text x="125" y="200" font-size="14" font-weight="600" fill="#0078D4" text-anchor="middle">App scope (scp)</text>
+  <text x="315" y="200" font-size="14" font-weight="600" fill="#008575" text-anchor="middle">Alex's own rights</text>
+  <circle cx="165" cy="320" r="108" fill="#0078D4" fill-opacity="0.12" stroke="#0078D4" stroke-width="2.5"/>
+  <circle cx="275" cy="320" r="108" fill="#008575" fill-opacity="0.12" stroke="#008575" stroke-width="2.5"/>
+  <text x="105" y="306" font-size="14" fill="#000000" text-anchor="middle">jobTitle</text>
+  <text x="105" y="326" font-size="13" fill="#000000" text-anchor="middle">on /me</text>
+  <text x="105" y="350" font-size="15" font-weight="600" fill="#C50F1F" text-anchor="middle">403</text>
+  <text x="220" y="306" font-size="14" fill="#000000" text-anchor="middle">mobilePhone</text>
+  <text x="220" y="326" font-size="13" fill="#000000" text-anchor="middle">on /me</text>
+  <text x="220" y="350" font-size="15" font-weight="600" fill="#107C10" text-anchor="middle">204</text>
+  <text x="335" y="306" font-size="14" fill="#000000" text-anchor="middle">his mail</text>
+  <text x="335" y="326" font-size="13" fill="#000000" text-anchor="middle">no scope</text>
+  <text x="335" y="350" font-size="15" font-weight="600" fill="#C50F1F" text-anchor="middle">403</text>
+
+  <text x="60" y="470" font-size="14" fill="#000000">The app may write the profile – but a</text>
+  <text x="60" y="490" font-size="14" fill="#000000">standard user may not change his own</text>
+  <text x="60" y="510" font-size="14" fill="#000000">jobTitle. Only the overlap works.</text>
+  <text x="60" y="545" font-size="13" fill="#595959">Lab 3.1, 3.2 – even User.ReadWrite.All</text>
+  <text x="60" y="563" font-size="13" fill="#595959">would not help: Alex's side is empty.</text>
+
+  <!-- Panel 2 -->
+  <rect x="420" y="100" width="360" height="500" rx="10" fill="#FFFFFF" stroke="#D9D9D9" stroke-width="1.5"/>
+  <rect x="420" y="100" width="360" height="64" rx="10" fill="#0078D4"/>
+  <rect x="420" y="148" width="360" height="16" fill="#0078D4"/>
+  <text x="600" y="126" font-size="17" font-weight="600" fill="#FFFFFF" text-anchor="middle">Delegated – User Administrator</text>
+  <text x="600" y="150" font-size="14" fill="#FFFFFF" text-anchor="middle">Admin + app with User.ReadWrite.All</text>
+
+  <text x="505" y="200" font-size="14" font-weight="600" fill="#0078D4" text-anchor="middle">App scope (scp)</text>
+  <text x="695" y="200" font-size="14" font-weight="600" fill="#008575" text-anchor="middle">Admin's rights</text>
+  <circle cx="560" cy="320" r="108" fill="#0078D4" fill-opacity="0.12" stroke="#0078D4" stroke-width="2.5"/>
+  <circle cx="640" cy="320" r="108" fill="#008575" fill-opacity="0.12" stroke="#008575" stroke-width="2.5"/>
+  <text x="600" y="306" font-size="14" fill="#000000" text-anchor="middle">jobTitle of</text>
+  <text x="600" y="326" font-size="14" fill="#000000" text-anchor="middle">any user</text>
+  <text x="600" y="350" font-size="15" font-weight="600" fill="#107C10" text-anchor="middle">204</text>
+
+  <text x="440" y="470" font-size="14" fill="#000000">Same kind of app, bigger overlap –</text>
+  <text x="440" y="490" font-size="14" fill="#000000">because the signed-in user holds the</text>
+  <text x="440" y="510" font-size="14" fill="#000000">directory right.</text>
+  <text x="440" y="545" font-size="13" fill="#595959">Trainer demo, Day 3 – the bigger scope</text>
+  <text x="440" y="563" font-size="13" fill="#595959">helps only a privileged caller.</text>
+
+  <!-- Panel 3 -->
+  <rect x="800" y="100" width="360" height="500" rx="10" fill="#FFFFFF" stroke="#D9D9D9" stroke-width="1.5"/>
+  <rect x="800" y="100" width="360" height="64" rx="10" fill="#008575"/>
+  <rect x="800" y="148" width="360" height="16" fill="#008575"/>
+  <text x="980" y="126" font-size="17" font-weight="600" fill="#FFFFFF" text-anchor="middle">App-only – no user</text>
+  <text x="980" y="150" font-size="14" fill="#FFFFFF" text-anchor="middle">Employee Sync with User.ReadWrite.All</text>
+
+  <text x="935" y="200" font-size="14" font-weight="600" fill="#0078D4" text-anchor="middle">App permission (roles)</text>
+  <circle cx="935" cy="320" r="108" fill="#0078D4" fill-opacity="0.12" stroke="#0078D4" stroke-width="2.5"/>
+  <circle cx="1075" cy="320" r="60" fill="none" stroke="#A6A6A6" stroke-width="2" stroke-dasharray="6 5"/>
+  <text x="1075" y="316" font-size="13" fill="#737373" text-anchor="middle">no user –</text>
+  <text x="1075" y="334" font-size="13" fill="#737373" text-anchor="middle">no limit</text>
+  <text x="935" y="306" font-size="14" fill="#000000" text-anchor="middle">jobTitle of</text>
+  <text x="935" y="326" font-size="14" fill="#000000" text-anchor="middle">Alex Wilber</text>
+  <text x="935" y="350" font-size="15" font-weight="600" fill="#107C10" text-anchor="middle">204</text>
+
+  <text x="820" y="470" font-size="14" fill="#000000">Nobody to intersect with: the</text>
+  <text x="820" y="490" font-size="14" fill="#000000">permission alone decides, for every</text>
+  <text x="820" y="510" font-size="14" fill="#000000">user in the tenant.</text>
+  <text x="820" y="545" font-size="13" fill="#595959">Lab 3.5 – exception: users with</text>
+  <text x="820" y="563" font-size="13" fill="#595959">privileged admin roles stay protected.</text>
+
+  <!-- formula -->
+  <rect x="40" y="625" width="1120" height="70" rx="8" fill="#F2F2F2"/>
+  <text x="330" y="668" font-size="22" font-weight="600" fill="#243A5E" text-anchor="middle">Delegated = scope ∩ user rights</text>
+  <text x="900" y="668" font-size="22" font-weight="600" fill="#243A5E" text-anchor="middle">App-only = roles</text>
+  <line x1="600" y1="640" x2="600" y2="680" stroke="#BFBFBF" stroke-width="1.5"/>
+</svg>

@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640" width="1200" height="640" font-family="Segoe UI, Inter, Helvetica, Arial, sans-serif">
+  <title>Choosing an OAuth flow</title>
+  <defs>
+    <marker id="n" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#243A5E"/></marker>
+  </defs>
+  <rect width="1200" height="640" fill="#FFFFFF"/>
+
+  <text x="40" y="48" font-size="28" font-weight="600" fill="#243A5E">Which flow? Three questions</text>
+  <text x="40" y="78" font-size="16" fill="#595959">Ask them in this order – the first "No" or "Yes" that leads to a box is the answer.</text>
+
+  <!-- Q1 -->
+  <rect x="440" y="110" width="320" height="60" rx="30" fill="#243A5E"/>
+  <text x="600" y="147" font-size="17" font-weight="600" fill="#FFFFFF" text-anchor="middle">Is a user signed in?</text>
+  <line x1="760" y1="140" x2="836" y2="140" stroke="#243A5E" stroke-width="2.5" marker-end="url(#n)"/>
+  <text x="786" y="130" font-size="14" font-weight="600" fill="#243A5E">No</text>
+  <line x1="600" y1="170" x2="600" y2="236" stroke="#243A5E" stroke-width="2.5" marker-end="url(#n)"/>
+  <text x="612" y="208" font-size="14" font-weight="600" fill="#243A5E">Yes</text>
+
+  <rect x="840" y="100" width="320" height="130" rx="10" fill="#FFFFFF" stroke="#008575" stroke-width="3"/>
+  <text x="860" y="128" font-size="17" font-weight="600" fill="#008575">Client credentials</text>
+  <text x="860" y="152" font-size="14" fill="#000000">Daemon, script, API, pipeline</text>
+  <text x="860" y="174" font-size="14" fill="#000000">App-only → roles, …/.default</text>
+  <text x="860" y="196" font-size="14" fill="#000000">Credential: managed identity ›</text>
+  <text x="860" y="216" font-size="14" fill="#000000">federation › certificate</text>
+
+  <!-- Q2 -->
+  <rect x="440" y="240" width="320" height="60" rx="30" fill="#243A5E"/>
+  <text x="600" y="277" font-size="17" font-weight="600" fill="#FFFFFF" text-anchor="middle">Can the app keep a secret?</text>
+  <line x1="760" y1="270" x2="836" y2="270" stroke="#243A5E" stroke-width="2.5" marker-end="url(#n)"/>
+  <text x="786" y="260" font-size="14" font-weight="600" fill="#243A5E">Yes</text>
+  <line x1="600" y1="300" x2="600" y2="366" stroke="#243A5E" stroke-width="2.5" marker-end="url(#n)"/>
+  <text x="612" y="338" font-size="14" font-weight="600" fill="#243A5E">No</text>
+
+  <rect x="840" y="250" width="320" height="100" rx="10" fill="#FFFFFF" stroke="#008575" stroke-width="3"/>
+  <text x="860" y="278" font-size="17" font-weight="600" fill="#008575">Auth code + credential</text>
+  <text x="860" y="302" font-size="14" fill="#000000">Server-side web app – the code</text>
+  <text x="860" y="324" font-size="14" fill="#000000">runs where users cannot read it</text>
+
+  <!-- Q3 -->
+  <rect x="440" y="370" width="320" height="60" rx="30" fill="#243A5E"/>
+  <text x="600" y="407" font-size="17" font-weight="600" fill="#FFFFFF" text-anchor="middle">Is there a browser?</text>
+  <line x1="440" y1="400" x2="364" y2="400" stroke="#243A5E" stroke-width="2.5" marker-end="url(#n)"/>
+  <text x="392" y="390" font-size="14" font-weight="600" fill="#243A5E">Yes</text>
+  <line x1="600" y1="430" x2="600" y2="486" stroke="#243A5E" stroke-width="2.5" marker-end="url(#n)"/>
+  <text x="612" y="463" font-size="14" font-weight="600" fill="#243A5E">No</text>
+
+  <rect x="40" y="350" width="320" height="110" rx="10" fill="#FFFFFF" stroke="#0078D4" stroke-width="3"/>
+  <text x="60" y="378" font-size="17" font-weight="600" fill="#0078D4">Auth code + PKCE</text>
+  <text x="60" y="402" font-size="14" fill="#000000">SPA, mobile, desktop</text>
+  <text x="60" y="424" font-size="14" fill="#000000">No credential – a fresh verifier per</text>
+  <text x="60" y="446" font-size="14" fill="#000000">sign-in (Lab 3.2)</text>
+
+  <rect x="440" y="490" width="320" height="110" rx="10" fill="#FFFFFF" stroke="#0078D4" stroke-width="3"/>
+  <text x="460" y="518" font-size="17" font-weight="600" fill="#0078D4">Device code</text>
+  <text x="460" y="542" font-size="14" fill="#000000">CLI on a headless server, TV, kiosk</text>
+  <text x="460" y="564" font-size="14" fill="#000000">Sign-in happens on another device –</text>
+  <text x="460" y="586" font-size="14" fill="#000000">phishable – block it except where needed</text>
+
+  <!-- avoid -->
+  <rect x="40" y="100" width="320" height="210" rx="10" fill="#FDF3F4" stroke="#C50F1F" stroke-width="2"/>
+  <text x="60" y="128" font-size="17" font-weight="600" fill="#C50F1F">Never the answer</text>
+  <text x="60" y="158" font-size="14" font-weight="600" fill="#000000">ROPC</text>
+  <text x="60" y="178" font-size="14" fill="#000000">The app collects user name and</text>
+  <text x="60" y="198" font-size="14" fill="#000000">password – bypasses MFA, fails</text>
+  <text x="60" y="218" font-size="14" fill="#000000">for passwordless users</text>
+  <text x="60" y="250" font-size="14" font-weight="600" fill="#000000">Implicit flow</text>
+  <text x="60" y="270" font-size="14" fill="#000000">Legacy for SPAs, tokens in the URL –</text>
+  <text x="60" y="290" font-size="14" fill="#000000">use auth code + PKCE</text>
+
+  <!-- legend -->
+  <rect x="840" y="490" width="320" height="110" rx="10" fill="#F2F2F2"/>
+  <rect x="860" y="512" width="18" height="18" rx="3" fill="#FFFFFF" stroke="#0078D4" stroke-width="3"/>
+  <text x="890" y="526" font-size="14" fill="#000000">Public client – no credential</text>
+  <rect x="860" y="544" width="18" height="18" rx="3" fill="#FFFFFF" stroke="#008575" stroke-width="3"/>
+  <text x="890" y="558" font-size="14" fill="#000000">Confidential client – credential</text>
+  <text x="860" y="588" font-size="13" fill="#595959">All delegated (scp) – except client credentials</text>
+</svg>

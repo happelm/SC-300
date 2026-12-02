@@ -15,6 +15,8 @@ lab:
 
 **Why:** Consent phishing ("illicit consent grant") does not steal a password: the victim approves a malicious app, and its grant survives every password reset. That is why Microsoft keeps the most attractive permissions – mail, files, calendar, chat – out of user consent. Out of reach is not the same as safe: `Mail.Send` (internal phishing from a real colleague's mailbox), `Files.ReadWrite` (the victim's own OneDrive) and `User.ReadBasic.All` (a target list of every user) are still user-consentable, and `offline_access` keeps the access alive. Without the admin consent workflow a user who hits that wall sees *Need admin approval* and nothing else – and starts looking for workarounds. The workflow turns the wall into a request. Microsoft lab 21 only shows the admin side of consent; this lab shows the whole loop.
 
+![Three checks decide whether a user can consent; the admin consent workflow turns the dead end into a request](media/consent-decision.svg)
+
 ### Part A – Hit the wall
 
 1. **Entra ID → Enterprise apps → Consent and permissions → User consent settings** – check that **Let Microsoft manage your consent settings** is selected. Do not change it.

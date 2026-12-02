@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 620" width="1200" height="620" font-family="Segoe UI, Inter, Helvetica, Arial, sans-serif">
+  <title>Application object and service principals</title>
+  <defs>
+    <marker id="t" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#008575"/></marker>
+  </defs>
+  <rect width="1200" height="620" fill="#FFFFFF"/>
+
+  <text x="40" y="48" font-size="28" font-weight="600" fill="#243A5E">One blueprint, one instance per tenant</text>
+  <text x="40" y="78" font-size="16" fill="#595959">The application object exists once, in the home tenant. Every tenant that uses the app gets its own service principal.</text>
+
+  <!-- home tenant -->
+  <rect x="40" y="100" width="640" height="420" rx="10" fill="#F2F2F2"/>
+  <text x="60" y="130" font-size="16" font-weight="600" fill="#243A5E">Home tenant – where the app was registered</text>
+
+  <rect x="70" y="148" width="580" height="150" rx="10" fill="#FFFFFF" stroke="#0078D4" stroke-width="3"/>
+  <rect x="70" y="148" width="580" height="38" rx="10" fill="#0078D4"/>
+  <rect x="70" y="170" width="580" height="16" fill="#0078D4"/>
+  <text x="90" y="174" font-size="17" font-weight="600" fill="#FFFFFF">Application object = App registration</text>
+  <text x="630" y="174" font-size="14" fill="#FFFFFF" text-anchor="end">/applications</text>
+  <text x="90" y="212" font-size="14" fill="#000000"><tspan font-weight="600">appId</tspan> (client ID) – the same in every tenant</text>
+  <text x="90" y="235" font-size="14" fill="#000000">Redirect URIs, credentials (secret, certificate, federated)</text>
+  <text x="90" y="258" font-size="14" fill="#000000"><tspan font-weight="600">requiredResourceAccess</tspan> – the permissions it would like</text>
+  <text x="90" y="281" font-size="14" fill="#000000">Exposed API: scopes and app roles</text>
+
+  <line x1="360" y1="298" x2="360" y2="348" stroke="#008575" stroke-width="2.5" marker-end="url(#t)"/>
+  <text x="372" y="328" font-size="13" fill="#008575">created with the registration</text>
+
+  <rect x="70" y="352" width="580" height="148" rx="10" fill="#FFFFFF" stroke="#008575" stroke-width="3"/>
+  <rect x="70" y="352" width="580" height="38" rx="10" fill="#008575"/>
+  <rect x="70" y="374" width="580" height="16" fill="#008575"/>
+  <text x="90" y="378" font-size="17" font-weight="600" fill="#FFFFFF">Service principal = Enterprise app</text>
+  <text x="630" y="378" font-size="14" fill="#FFFFFF" text-anchor="end">/servicePrincipals</text>
+  <text x="90" y="416" font-size="14" fill="#000000">Its own object <tspan font-weight="600">id</tspan> in this tenant</text>
+  <text x="90" y="439" font-size="14" fill="#000000"><tspan font-weight="600">Grants</tspan>: oauth2PermissionGrant (delegated), appRoleAssignment (app)</text>
+  <text x="90" y="462" font-size="14" fill="#000000">User and group assignment, Conditional Access target</text>
+  <text x="90" y="485" font-size="14" fill="#000000">Sign-in logs, roles scoped to this app</text>
+
+  <!-- other tenant -->
+  <rect x="720" y="100" width="440" height="420" rx="10" fill="#F2F2F2"/>
+  <text x="740" y="130" font-size="16" font-weight="600" fill="#243A5E">Customer tenant – multitenant apps only</text>
+  <text x="740" y="200" font-size="14" fill="#595959">No application object here –</text>
+  <text x="740" y="220" font-size="14" fill="#595959">the blueprint stays at home.</text>
+  <text x="740" y="252" font-size="14" fill="#595959">Same for Microsoft's own apps</text>
+  <text x="740" y="272" font-size="14" fill="#595959">(Graph Explorer, Graph PowerShell):</text>
+  <text x="740" y="292" font-size="14" fill="#595959">you only ever see their service principal.</text>
+
+  <path d="M650,215 C 700,215 700,330 860,348" fill="none" stroke="#008575" stroke-width="2.5" stroke-dasharray="7 5" marker-end="url(#t)"/>
+  <text x="860" y="336" font-size="13" fill="#008575">created on first consent</text>
+
+  <rect x="740" y="352" width="400" height="148" rx="10" fill="#FFFFFF" stroke="#008575" stroke-width="3"/>
+  <rect x="740" y="352" width="400" height="38" rx="10" fill="#008575"/>
+  <rect x="740" y="374" width="400" height="16" fill="#008575"/>
+  <text x="760" y="378" font-size="17" font-weight="600" fill="#FFFFFF">Service principal = Enterprise app</text>
+  <text x="760" y="416" font-size="14" fill="#000000">Same appId, <tspan font-weight="600">different object id</tspan></text>
+  <text x="760" y="439" font-size="14" fill="#000000">Its own grants – this tenant's consent</text>
+  <text x="760" y="462" font-size="14" fill="#000000">Its own assignments and policies</text>
+  <text x="760" y="485" font-size="14" fill="#000000">Deleting it here does not touch the app</text>
+
+  <!-- footer -->
+  <rect x="40" y="540" width="1120" height="60" rx="8" fill="#243A5E"/>
+  <text x="600" y="577" font-size="18" font-weight="600" fill="#FFFFFF" text-anchor="middle">App registration = what the app is and may ask for · Enterprise app = what this tenant lets it do</text>
+</svg>

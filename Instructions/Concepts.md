@@ -19,6 +19,8 @@ Everything in Entra app management comes down to two objects. Mixing them up is 
 | Holds | Client ID, redirect URIs, requested permissions, credentials, exposed API, app roles | Consent grants, user and group assignments, Conditional Access targeting, local role assignments |
 | Microsoft Graph | `/applications` | `/servicePrincipals` |
 
+![One application object in the home tenant, one service principal per tenant that uses the app](Labs/media/object-model.svg)
+
 What follows from it:
 
 - A **single-tenant** app has its application object and its service principal in the same tenant.
@@ -55,9 +57,13 @@ The code runs where users cannot reach file system or memory; credentials are al
 2. It hashes it with SHA-256 into the **code challenge** and sends only the challenge to `/authorize`.
 3. When it redeems the code at `/token`, it sends the original verifier. Entra hashes it again and compares.
 
+![PKCE flow: the app sends only the hash with the sign-in request and must present the original value to redeem the code](Labs/media/pkce-flow.svg)
+
 A stolen code without the verifier is worthless. For a public client, PKCE takes the place of the secret a confidential client would send at this step.
 
 ### Choosing a flow
+
+![Three questions choose the flow: is a user signed in, can the app keep a secret, is there a browser](Labs/media/flow-chooser.svg)
 
 | App type | Code runs on | User present | Flow | Credential |
 |---|---|---|---|---|
@@ -105,6 +111,8 @@ For every confidential client the order of preference is:
 
 With delegated permissions the effective right is the **intersection** of the app's scope and the user's own rights in the directory:
 
+![The same jobTitle PATCH three times: standard user 403, User Administrator 204, app-only 204](Labs/media/intersection.svg)
+
 - A standard user cannot change `jobTitle`, `department`, `displayName` or `userPrincipalName` on their own account. These are organizational attributes. The call fails with `403 Insufficient privileges` – whatever the app's scope, even with `User.ReadWrite.All`, because the user side of the intersection is empty.
 - For the delegated call to succeed, the **signed-in user** needs a directory role such as *User Administrator*. A bigger scope alone does not help.
 - With **application** permissions there is no user who limits the call. With `User.ReadWrite.All` as an application permission, the same `PATCH` succeeds.
@@ -126,10 +134,26 @@ With delegated permissions the effective right is the **intersection** of the ap
 
 > `requiredResourceAccess` on the application = the app would like. The grant on the service principal = the tenant allows. Only the grant ends up in a token.
 
-- **User consent settings** (**Enterprise apps → Consent and permissions**): *Do not allow user consent* / *Allow user consent for apps from verified publishers, for selected permissions* / *Allow user consent for apps*. The middle option is the recommended default.
+- **User consent settings** (**Enterprise apps → Consent and permissions**):
+  - *Let Microsoft manage your consent settings* – the default for new tenants. Users may consent to every delegated permission that does not need an admin, **except** a list Microsoft maintains: mail, all files, sites, calendars, chat, contacts, tasks, people, and Exchange `EWS`/`IMAP`/`POP` access.
+  - *Allow user consent for apps from verified publishers, for selected permissions* – only permissions you classify as *low impact* (**Permission classifications**), only for verified publishers and apps registered in your tenant. The strict choice for production.
+  - *Do not allow user consent* – every new app goes to an admin.
+  - *Allow user consent for apps* – legacy, no exclusion list. Avoid.
 - **Admin consent** grants a permission for the whole tenant. Required for every application permission and for admin-only scopes.
-- **Admin consent workflow** – users who cannot consent can request approval; reviewers approve from a queue. Keeps user consent restricted without blocking legitimate requests.
-- **Illicit consent grant (consent phishing)** – the attacker gets a user to consent to a malicious multitenant app. The grant survives every password reset. Countermeasures: restrict user consent, use the admin consent workflow, review grants regularly, and watch OAuth app policies in Defender for Cloud Apps.
+- **Admin consent workflow** – users who cannot consent can request approval; reviewers approve from a queue. Keeps user consent restricted without blocking legitimate requests. It applies to every reason a user cannot consent – see below.
+- **Illicit consent grant (consent phishing)** – the attacker gets a user to consent to a malicious multitenant app. The grant survives every password reset. The Microsoft-managed setting keeps mail and all files out of reach, but `Mail.Send`, `Files.ReadWrite` (own OneDrive) and `User.ReadBasic.All` remain user-consentable. Countermeasures: restrict user consent, use the admin consent workflow, review grants regularly, and watch OAuth app policies in Defender for Cloud Apps. Incident steps in [Lab 3.7](Labs/LAB_03_7_user-consent-and-the-admin-consent-workflow.html).
+
+### Can this user consent?
+
+Three checks decide it – and only the first one is visible before the click:
+
+1. **Does the permission need an admin?** A fixed property of the permission, set by the API (`isAdminConsentRequired`), the same in every tenant. Graph Explorer and **API permissions** show it as **Admin consent required**. Always yes for application permissions.
+2. **Does the app require assignment?** With **Assignment required = Yes** on the enterprise app, only an admin can consent – Application Proxy apps have it on by default.
+3. **Does the tenant's user consent policy allow it?** Evaluated by Entra only after the click.
+
+`Mail.Read` shows **Admin consent required: No**, and Alex Wilber still gets *Need admin approval* – check 3 stops him ([Lab 3.7](Labs/LAB_03_7_user-consent-and-the-admin-consent-workflow.html)).
+
+![Three checks decide whether a user can consent; if not, the admin consent workflow turns the dead end into a request](Labs/media/consent-decision.svg)
 
 ### Verified publisher
 
@@ -175,6 +199,8 @@ With **client credentials** you never request single permissions. You request `h
 **Delegated** flows request concrete scopes such as `User.Read`.
 
 ### Exposing your own API
+
+![Labs 3.3 to 3.5 as a building: Entra ID is the reception, the Employee API is the HR department, tokens are badges](Labs/media/expose-api.svg)
 
 On the app registration of the API (**Expose an API**, **App roles**):
 
@@ -248,6 +274,8 @@ Note: Microsoft Graph tokens cannot be validated by your own code – their sign
 | Authentication context vs. authentication strength | Context is the **target** of a policy, strength is a **grant control** |
 | Block device code flow | Conditional Access → Authentication flows; exceptions just in time |
 | Protect against malicious apps | Restrict user consent, admin consent workflow, verified publishers |
+| "Admin consent required: No" | The user *may* be allowed – the tenant's user consent policy still decides |
+| Changing user consent settings | Affects future consents only – existing grants stay |
 
 ## 10. Abbreviations
 
