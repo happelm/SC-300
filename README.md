@@ -48,7 +48,7 @@ Delegated and application permissions, consent, app registrations, exposing an A
 
 | Lab | Title | Time |
 |---|---|---|
-| 3.1 | [Delegated permissions in Graph Explorer](Instructions/Labs/LAB_03_1_delegated-permissions-in-graph-explorer.md) (draft) | 25 min |
+| 3.1 | [Delegated permissions in Graph Explorer](Instructions/Labs/LAB_03_1_delegated-permissions-in-graph-explorer.md) (draft) | 30 min |
 | 3.2 | [Your own single-page app](Instructions/Labs/LAB_03_2_your-own-single-page-app.md) (draft) | 40 min |
 | 3.3 | [Expose your own API](Instructions/Labs/LAB_03_3_expose-your-own-api.md) (draft) | 25 min |
 | 3.4 | [Client app with delegated access to your API](Instructions/Labs/LAB_03_4_client-app-with-delegated-access.md) (draft) | 25 min |

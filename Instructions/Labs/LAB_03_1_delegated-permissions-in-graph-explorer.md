@@ -7,7 +7,7 @@ lab:
 
 # Lab 3.1 – Delegated permissions in Graph Explorer
 
-**Estimated time:** 25 minutes
+**Estimated time:** 30 minutes
 
 > **Draft:** This lab is new and has not been run in this environment yet. If a step behaves differently, tell the trainer.
 
@@ -15,11 +15,26 @@ lab:
 
 **Why:** This is the permission model without any code and without your own app registration. Graph Explorer is a Microsoft multitenant app; its first use only creates a service principal in your tenant. Everything you see here – scopes, consent, the token, the 403 – applies one to one to every app your users sign in to.
 
+### Part A – Prepare the new lab VM
+
+The lab VM is new again on Day 3. The labs of today need the lab files (`entra-spa-demo` in Lab 3.2, the scripts in Labs 3.4 and 3.5).
+
+1. In PowerShell, download them (same block as Lab 0.1, step 8):
+
+   ```powershell
+   New-Item C:\LabFiles -ItemType Directory -Force | Out-Null
+   Invoke-WebRequest https://github.com/happelm/SC-300/archive/refs/heads/main.zip -OutFile "$env:TEMP\SC-300.zip"
+   Expand-Archive "$env:TEMP\SC-300.zip" -DestinationPath "$env:TEMP\SC-300" -Force
+   Remove-Item C:\LabFiles\SC-300 -Recurse -Force -ErrorAction SilentlyContinue
+   Move-Item "$env:TEMP\SC-300\SC-300-main" C:\LabFiles\SC-300
+   Get-ChildItem C:\LabFiles\SC-300\Labfiles
+   ```
+
+### Part B – Read
+
 Use the **user browser**, signed in as Alex Wilber.
 
-### Part A – Read
-
-1. Open `https://aka.ms/ge` and sign in as Alex Wilber. Method **GET**, version **v1.0**:
+2. Open `https://aka.ms/ge` and sign in as Alex Wilber. Method **GET**, version **v1.0**:
 
    ```text
    https://graph.microsoft.com/v1.0/me?$select=displayName,jobTitle,department,mobilePhone
@@ -27,11 +42,11 @@ Use the **user browser**, signed in as Alex Wilber.
 
    Without `$select` Graph returns only a default set of properties – `mobilePhone` is not always in it.
 
-### Part B – Write an allowed attribute
+### Part C – Write an allowed attribute
 
-2. Tab **Modify permissions** → find `User.ReadWrite` → **Consent**. Accept the consent page.
+3. Tab **Modify permissions** → find `User.ReadWrite` → **Consent**. Accept the consent page.
 
-3. Method **PATCH**, URL `https://graph.microsoft.com/v1.0/me`, **Request body**:
+4. Method **PATCH**, URL `https://graph.microsoft.com/v1.0/me`, **Request body**:
 
    ```json
    { "mobilePhone": "+43 660 1234567" }
@@ -39,11 +54,11 @@ Use the **user browser**, signed in as Alex Wilber.
 
    Expected: **204 No Content** – an empty response body is success.
 
-4. Run step 1 again – the new number is there.
+5. Run step 2 again – the new number is there.
 
-### Part C – Write an organizational attribute
+### Part D – Write an organizational attribute
 
-5. Method **PATCH**, same URL, body:
+6. Method **PATCH**, same URL, body:
 
    ```json
    { "jobTitle": "Chief Demo Officer" }
@@ -51,9 +66,9 @@ Use the **user browser**, signed in as Alex Wilber.
 
    Expected: **403**, `Authorization_RequestDenied`, *Insufficient privileges*.
 
-6. **Modify permissions** → consent to `User.ReadWrite.All` as well (if the consent page says admin approval is required, stop here – that is already part of the answer). Repeat step 5.
+7. **Modify permissions** → consent to `User.ReadWrite.All` as well (if the consent page says admin approval is required, stop here – that is already part of the answer). Repeat step 5.
 
-7. Tab **Access token** → copy the token → open `https://jwt.ms` and paste it. Find `aud`, `appid`, `scp`.
+8. Tab **Access token** → copy the token → open `https://jwt.ms` and paste it. Find `aud`, `appid`, `scp`.
 
 ### Checkpoint
 

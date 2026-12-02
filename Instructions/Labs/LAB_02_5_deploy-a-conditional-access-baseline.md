@@ -43,7 +43,7 @@ The exported policies contain the object IDs of the author's tenant. The script 
 
 1. Check that security defaults are off: **Entra ID → Overview → Properties → Manage security defaults** – the script stops if they are on.
 
-2. Your lab VM is new since Microsoft lab 12, so the lab files are not on it. Download them again (same block as Lab 0.1, step 8) – you also need them on Day 3:
+2. Your lab VM is new since Microsoft lab 12, so the lab files are not on it. Download them again (same block as Lab 0.1, step 8):
 
    ```powershell
    New-Item C:\LabFiles -ItemType Directory -Force | Out-Null
