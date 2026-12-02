@@ -13,7 +13,7 @@ lab:
 
 **Goal:** Alex Wilber asks for a permission he is not allowed to consent to, requests approval instead of getting stuck, and you approve the request and find the resulting grant.
 
-**Why:** Consent phishing ("illicit consent grant") does not steal a password: the victim approves a malicious app, and its grant survives every password reset. That is why Microsoft keeps the most attractive permissions – mail, files, calendar, chat – out of user consent. Without the admin consent workflow a user who hits that wall sees *Need admin approval* and nothing else – and starts looking for workarounds. The workflow turns the wall into a request. Microsoft lab 21 only shows the admin side of consent; this lab shows the whole loop.
+**Why:** Consent phishing ("illicit consent grant") does not steal a password: the victim approves a malicious app, and its grant survives every password reset. That is why Microsoft keeps the most attractive permissions – mail, files, calendar, chat – out of user consent. Out of reach is not the same as safe: `Mail.Send` (internal phishing from a real colleague's mailbox), `Files.ReadWrite` (the victim's own OneDrive) and `User.ReadBasic.All` (a target list of every user) are still user-consentable, and `offline_access` keeps the access alive. Without the admin consent workflow a user who hits that wall sees *Need admin approval* and nothing else – and starts looking for workarounds. The workflow turns the wall into a request. Microsoft lab 21 only shows the admin side of consent; this lab shows the whole loop.
 
 ### Part A – Settings
 
@@ -57,6 +57,15 @@ lab:
 - [ ] The audit log shows the consent with your admin account as actor
 
 **Note:** Accepting the request is **admin consent** – it grants `Mail.Read` to Graph Explorer for **every user** in the tenant, not only for Alex Wilber. Each user still reads only their own mail (delegated = scope ∩ user rights), but read what you approve. In production, approve per app, not per user request.
+
+**If a user consented to a malicious app:** A password reset does nothing – the app holds its own refresh token. In this order:
+
+1. Delete the grant: Graph `GET /oauth2PermissionGrants?$filter=clientId eq '{service principal object ID}'`, then `DELETE /oauth2PermissionGrants/{id}`. The portal (**Enterprise apps →** the app **→ Permissions**) only lists user consents; it has no button to remove them.
+2. Revoke the user's sessions: **Users →** the user **→ Revoke sessions**.
+3. Disable the app for everyone: **Enterprise apps →** the app **→ Properties → Enabled for users to sign in: No** – or delete the service principal.
+4. Check what it did: **Audit logs** (*Consent to application*), sign-in logs filtered on the app, and in Exchange the sent items for mail the user never wrote.
+
+Prevention for production: **Allow user consent for apps from verified publishers, for selected permissions** with your own *low impact* classification (`User.Read`, `openid`, `profile`, `email`), the admin consent workflow from this lab, and a regular review of user consents – in Defender for Cloud Apps with app governance and OAuth app policies.
 
 **Why reviewers are not enough:** Being a reviewer does not grant the right to consent. To approve a request for Microsoft Graph **application** permissions the reviewer needs a role that may grant them; others can only deny or block.
 
