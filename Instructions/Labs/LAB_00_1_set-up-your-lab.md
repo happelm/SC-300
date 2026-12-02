@@ -59,18 +59,17 @@ lab:
    Get-MgUser -Top 5 | Select-Object DisplayName, UserPrincipalName
    ```
 
-8. Download the lab files – the whole repository as ZIP, extracted to `C:\LabFiles\SC-300`:
+8. Download the lab files – the repository as ZIP; the scripts end up in `C:\LabFiles`:
 
    ```powershell
    New-Item C:\LabFiles -ItemType Directory -Force | Out-Null
    Invoke-WebRequest https://github.com/happelm/SC-300/archive/refs/heads/main.zip -OutFile "$env:TEMP\SC-300.zip"
    Expand-Archive "$env:TEMP\SC-300.zip" -DestinationPath "$env:TEMP\SC-300" -Force
-   Remove-Item C:\LabFiles\SC-300 -Recurse -Force -ErrorAction SilentlyContinue
-   Move-Item "$env:TEMP\SC-300\SC-300-main" C:\LabFiles\SC-300
-   Get-ChildItem C:\LabFiles\SC-300\Labfiles
+   Copy-Item "$env:TEMP\SC-300\SC-300-main\Labfiles\*" C:\LabFiles -Recurse -Force
+   Get-ChildItem C:\LabFiles
    ```
 
-   You need the folder `C:\LabFiles\SC-300\Labfiles` on Day 2 and Day 3. Run the same block again whenever you get a new lab VM – it replaces the old copy.
+   All labs refer to `C:\LabFiles`. Run the same block again whenever you get a new lab VM – it overwrites older copies.
 
 ### Checkpoint
 

@@ -46,12 +46,12 @@ lab:
 
 ### Part C – Run it
 
-4. In `C:\LabFiles\SC-300\Labfiles\entra-spa-demo\app.js` set `clientId` and `tenantId` in the `CONFIG` block at the top.
+4. In `C:\LabFiles\entra-spa-demo\app.js` set `clientId` and `tenantId` in the `CONFIG` block at the top.
 
 5. In PowerShell:
 
    ```powershell
-   cd C:\LabFiles\SC-300\Labfiles\entra-spa-demo
+   cd C:\LabFiles\entra-spa-demo
    serve -l 3000
    ```
 

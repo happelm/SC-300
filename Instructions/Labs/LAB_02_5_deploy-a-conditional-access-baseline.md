@@ -49,9 +49,8 @@ The exported policies contain the object IDs of the author's tenant. The script 
    New-Item C:\LabFiles -ItemType Directory -Force | Out-Null
    Invoke-WebRequest https://github.com/happelm/SC-300/archive/refs/heads/main.zip -OutFile "$env:TEMP\SC-300.zip"
    Expand-Archive "$env:TEMP\SC-300.zip" -DestinationPath "$env:TEMP\SC-300" -Force
-   Remove-Item C:\LabFiles\SC-300 -Recurse -Force -ErrorAction SilentlyContinue
-   Move-Item "$env:TEMP\SC-300\SC-300-main" C:\LabFiles\SC-300
-   Get-ChildItem C:\LabFiles\SC-300\Labfiles
+   Copy-Item "$env:TEMP\SC-300\SC-300-main\Labfiles\*" C:\LabFiles -Recurse -Force
+   Get-ChildItem C:\LabFiles
    ```
 
    The script installs the module `Microsoft.Graph.Authentication` itself if it is missing, and downloads the current baseline from GitHub at runtime.
@@ -61,7 +60,7 @@ The exported policies contain the object IDs of the author's tenant. The script 
 3. In PowerShell – first a dry run:
 
    ```powershell
-   Set-Location C:\LabFiles\SC-300\Labfiles
+   Set-Location C:\LabFiles
    PowerShell.exe -ExecutionPolicy Bypass -File .\Import-CABaseline.ps1 -WhatIf
    ```
 
@@ -70,6 +69,7 @@ The exported policies contain the object IDs of the author's tenant. The script 
 4. Run it for real:
 
    ```powershell
+   Set-Location C:\LabFiles
    PowerShell.exe -ExecutionPolicy Bypass -File .\Import-CABaseline.ps1
    ```
 

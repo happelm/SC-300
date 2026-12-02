@@ -33,9 +33,10 @@ The lab uses device code flow because it needs no redirect URI, no web server an
 
 4. Do **not** grant admin consent. Alex Wilber will consent personally.
 
-5. In PowerShell, from the lab files folder:
+5. In PowerShell, in `C:\LabFiles`:
 
    ```powershell
+   Set-Location C:\LabFiles
    PowerShell.exe -ExecutionPolicy Bypass -File .\Invoke-DeviceCodeFlow.ps1 `
        -TenantId <tenant-id> -ClientId <client-id of Employee Client> `
        -Scope "api://<client-id of Employee API>/Employees.Read"
