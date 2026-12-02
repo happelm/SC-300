@@ -82,6 +82,9 @@ A secret is a password: whoever copies it is the app. With a certificate only th
 11. Sign in as the app – no user, no prompt:
 
     ```powershell
+    # once per VM – Microsoft.Graph.Users brings Microsoft.Graph.Authentication along
+    Install-Module Microsoft.Graph.Users -Scope CurrentUser
+
     Connect-MgGraph -ClientId <client-id of Employee Sync> -TenantId <tenant-id> `
         -CertificateThumbprint <thumbprint> -NoWelcome
     Get-MgContext | Select-Object AppName, AuthType, Scopes
