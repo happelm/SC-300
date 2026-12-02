@@ -53,7 +53,7 @@ Use an **InPrivate window**, signed in as Alex Wilber.
 
    Expected: **204 No Content** – an empty response body is success.
 
-5. Run step 2 again – the new number is there.
+5. Run the query from Part B again – the new number is there.
 
 ### Part D – Write an organizational attribute
 
@@ -65,7 +65,7 @@ Use an **InPrivate window**, signed in as Alex Wilber.
 
    Expected: **403**, `Authorization_RequestDenied`, *Insufficient privileges*.
 
-7. Consent to `User.ReadWrite.All` as well – **Modify permissions** → **Open the permissions panel** → search `User.ReadWrite.All` → **Consent** (if the consent page says admin approval is required, stop here – that is already part of the answer). Run step 6 again.
+7. Consent to `User.ReadWrite.All` as well – **Modify permissions** → **Open the permissions panel** → search `User.ReadWrite.All` → **Consent** (if the consent page says admin approval is required, stop here – that is already part of the answer). Run the `jobTitle` PATCH again.
 
 8. Tab **Access token** → copy the token → open `https://jwt.ms` and paste it. Find `aud`, `appid`, `scp`.
 

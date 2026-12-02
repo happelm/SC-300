@@ -36,7 +36,7 @@ You need a personal mailbox you can sign in to – an `outlook.com` account or a
 
 5. As admin, refresh the guest: **Invitation state** is now **Accepted**.
 
-   Open Graph Explorer (`https://aka.ms/ge`), signed in with your admin account. Listing other users needs `User.Read.All` – Graph Explorer only has `User.Read` (your own profile) by default. Enter the URL first, then open the tab **Modify permissions** – it lists the permissions for exactly that URL – and select **Consent** next to `User.Read.All`. Without it the query fails with **403 Forbidden**. If the tab says *Permissions for the query are missing on this tab*, select **Open the permissions panel** and search for the permission there.
+   Open Graph Explorer (`https://aka.ms/ge`), signed in with your admin account. Listing other users needs `User.Read.All` – Graph Explorer only has `User.Read` (your own profile) by default. Enter the URL first, then open the tab **Modify permissions** – it lists the permissions for exactly that URL – and select **Consent** next to `User.Read.All`. Without it the query fails with **403 Forbidden**.
 
    Method **GET**:
 

@@ -15,7 +15,7 @@ lab:
 
 **Why:** Every lab of this course left traces. Reading them back is the skill you need on the first day of a real incident: who did what, which policy decided, which app got which permission. The admin center answers one question at a time; Graph answers it in a form you can save, filter and turn into a report.
 
-Use your admin account. Graph Explorer needs these permissions. For each question, enter the URL first, then open the tab **Modify permissions** – it lists the permissions for exactly that URL – and select **Consent** for the one in the table. You consent once per permission: If the tab says *Permissions for the query are missing on this tab*, select **Open the permissions panel** and search for the permission there.
+Use your admin account. Graph Explorer needs these permissions. For each question, enter the URL first, then open the tab **Modify permissions** – it lists the permissions for exactly that URL – and select **Consent** for the one in the table. You consent once per permission:
 
 | Permission | Needed for |
 |---|---|
