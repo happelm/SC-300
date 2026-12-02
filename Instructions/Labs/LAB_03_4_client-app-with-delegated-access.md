@@ -55,6 +55,6 @@ The lab uses device code flow because it needs no redirect URI, no web server an
 - [ ] `appid` is the client ID of `Employee Client`, `scp` is `Employees.Read`, `upn` is Alex Wilber
 - [ ] The request for `Employees.Write.All` ends in an approval-required page or `AADSTS65001` – Alex Wilber cannot consent to an admin-only scope
 
-**Note:** Device code flow is used here because it needs no redirect URI, no web server and no library. For a real app it is the wrong choice – the user-facing flow is authorization code with PKCE (Lab 3.2). If you blocked device code flow in Lab 2.2, add Alex Wilber to `SC300-DeviceCode-Exception` for this lab.
+**Note:** Device code flow is used here because it needs no redirect URI, no web server and no library. For a real app it is the wrong choice – the user-facing flow is authorization code with PKCE (Lab 3.2).
 
 **Why the token goes to the API and not to Graph:** A token is only valid for the resource in `aud`. Your API would reject a Graph token, and Graph rejects this one. The client must request a token per resource.

@@ -63,7 +63,6 @@ lab:
 
 9. Add Alex Wilber to `SC300-DeviceCode-Exception`. Wait a minute, repeat the device code sign-in from Part B. It works again.
 
-10. Remove Alex Wilber from the group again.
 
 ### Checkpoint
 
