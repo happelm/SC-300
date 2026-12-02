@@ -103,6 +103,7 @@ Useful when someone asks why we leave the Microsoft lab guide:
 
 - `aboutMe`, `skills`, `interests` are SharePoint user profile attributes, not directory attributes – they often fail on `v1.0` for reasons that have nothing to do with permissions. Use `mobilePhone` for write tests.
 - `AADSTS9002326` (*cross-origin token redemption is permitted only for the Single-Page Application client type*) – the redirect URI is under **Web** instead of **SPA**. Shows up the moment someone publishes the SPA behind Application Proxy (Demo 5) and adds the new URL to the wrong platform.
+- A `PATCH` that sets a property to the value it already has returns **204 without a permission check**. Lab 3.5 therefore sets `Chief Sync Officer`, while Lab 3.1 and the SPA use `Chief Demo Officer` – otherwise the jobTitle 403 (Demo 3) disappears after Lab 3.5. If it still returns 204, clear Alex Wilber's job title as admin.
 - `npx serve` fails with *could not determine executable to run* on fresh Node installs – install `serve` globally.
 - The SPA demo shows a clear message for the usual setup errors (placeholder IDs, `file://`, MSAL not loaded). If a participant reports "nothing happens on sign-in", open the browser console.
 - `Update-MgUser` with the application permission `User.ReadWrite.All` fails with 403 for users that hold admin roles – make sure Alex Wilber has no role assignment left (Lab 3.5, Part D).

@@ -97,7 +97,7 @@ A secret is a password: whoever copies it is the app. With a certificate only th
     ```powershell
     $alex = Get-MgUser -Filter "displayName eq 'Alex Wilber'"
     $alex.UserPrincipalName
-    Update-MgUser -UserId $alex.Id -JobTitle "Chief Demo Officer"
+    Update-MgUser -UserId $alex.Id -JobTitle "Chief Sync Officer"
     Get-MgUser -UserId $alex.Id -Property displayName,jobTitle | Select-Object DisplayName, JobTitle
     Disconnect-MgGraph
     ```
