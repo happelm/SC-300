@@ -39,7 +39,7 @@ Switch **Enhanced mode** of the lab VM **off** before you start. Enhanced mode i
 
 6. **+ Add sign-in method → Passkey → Next**. Windows asks where to save the passkey: choose **this Windows device** (Windows Hello). Confirm with your Windows Hello **PIN**. Name the passkey `Lab VM` → **Done**.
 
-   If Windows only offers a USB security key, the PIN from step 4 is missing or Enhanced mode is still on.
+   If Windows only offers a USB security key, the Windows Hello PIN from the start of this part is missing or Enhanced mode is still on.
 
 7. Security info now lists the **Passkey** for Bianca Pisani.
 

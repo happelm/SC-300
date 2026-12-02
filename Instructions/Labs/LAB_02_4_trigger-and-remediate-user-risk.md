@@ -19,7 +19,7 @@ Requires Lab 2.1 (Bianca Pisani has a passkey, so MFA is possible).
 
 ### Part A – Check what is already there
 
-1. **Entra ID → Conditional Access → Policies** – are there Microsoft-managed risk policies (**Created by** = **Microsoft**), such as **Block access for high-risk users**? In the WWL lab tenants there are none – continue with step 2. In production tenants, a managed **Block** policy that is on would win over your own policy (Block beats everything) – set it to **Off** for a test like this one.
+1. **Entra ID → Conditional Access → Policies** – are there Microsoft-managed risk policies (**Created by** = **Microsoft**), such as **Block access for high-risk users**? In the WWL lab tenants there are none – continue with Part B. In production tenants, a managed **Block** policy that is on would win over your own policy (Block beats everything) – set it to **Off** for a test like this one.
 
 ### Part B – The policy
 

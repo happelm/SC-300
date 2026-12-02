@@ -68,7 +68,7 @@ The role decides **who** may manage credentials. An application management polic
 
 7. As Alex Wilber: **Certificates → Upload certificate** – use `EmployeeSync.cer` from Lab 3.5 (copy it from the admin desktop or export the public key again). The upload works.
 
-8. As admin, try step 6 yourself – the policy applies to you too.
+8. As admin, try to add a client secret yourself – the policy applies to you too.
 
 ### Checkpoint
 

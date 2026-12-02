@@ -47,7 +47,7 @@ Requires Lab 2.2 and Lab 2.3. Run Microsoft lab 26 first if you have not used PI
 
 9. As Alex Wilber: **My roles → Groups** → activate the membership with justification `Install Tunnel Gateway`.
 
-10. Repeat the device code sign-in from Lab 2.2, step 1. It works.
+10. Repeat the device code sign-in from Lab 2.2, Part B. It works.
 
 11. **Groups → SC300-DeviceCode-Exception → Members** – Alex Wilber is a member; the PIM assignment shows the end time.
 

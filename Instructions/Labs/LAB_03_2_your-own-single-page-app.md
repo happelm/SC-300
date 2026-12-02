@@ -91,4 +91,4 @@ lab:
 | `AADSTS50011` | The redirect URI does not match exactly – port, trailing slash, or `http` vs `https` |
 | `AADSTS9002326` *Cross-origin token redemption is permitted only for the 'Single-Page Application' client-type* | The URI is registered under **Web** instead of **Single-page application** |
 | Panel shows *opened via file://* | You double-clicked `index.html` instead of using the web server |
-| Panel shows *placeholder GUIDs* | Step 4 not done or file not saved |
+| Panel shows *placeholder GUIDs* | `clientId` / `tenantId` in `app.js` not set (Part C) or file not saved |

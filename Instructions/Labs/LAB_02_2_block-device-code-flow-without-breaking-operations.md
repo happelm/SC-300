@@ -17,7 +17,7 @@ lab:
 
 ### Part A – Check for a Microsoft-managed policy
 
-1. **Entra ID → Conditional Access → Policies** – is there a policy **Microsoft-managed: Block device code flow** (column **Created by** = **Microsoft**)? In the WWL lab tenants there is none – continue with step 2.
+1. **Entra ID → Conditional Access → Policies** – is there a policy **Microsoft-managed: Block device code flow** (column **Created by** = **Microsoft**)? In the WWL lab tenants there is none – continue with Part B.
 
    In production tenants you will often find it: Microsoft creates it in report-only and switches it **On** after about 30 days. If it is on, every device code sign-in fails before your own policy matters – set it to **Off** while you build `LAB202`, or add your exception group to its exclusions.
 
@@ -53,15 +53,15 @@ lab:
    | Grant | **Block access** |
    | Enable policy | **Report-only** |
 
-6. Repeat step 2 (disconnect, connect with device code as Alex Wilber). It still works.
+6. Repeat the device code sign-in from Part B (disconnect, connect with device code as Alex Wilber). It still works.
 
 7. Open the new sign-in in the log → tab **Report-only**. `LAB202` shows **Report-only: Failure** – this is the evidence you take to the change board before enforcing.
 
 ### Part D – Enforce and except
 
-8. Set `LAB202` to **On**. Repeat step 2. The sign-in is blocked – note the error code in the browser (`AADSTS53003`).
+8. Set `LAB202` to **On**. Repeat the device code sign-in from Part B. The sign-in is blocked – note the error code in the browser (`AADSTS53003`).
 
-9. Add Alex Wilber to `SC300-DeviceCode-Exception`. Wait a minute, repeat step 2. It works again.
+9. Add Alex Wilber to `SC300-DeviceCode-Exception`. Wait a minute, repeat the device code sign-in from Part B. It works again.
 
 10. Remove Alex Wilber from the group again.
 

@@ -50,7 +50,7 @@ The credential is the whole security of a daemon. A secret is sent with every re
 
 5. **API permissions → Grant admin consent for <tenant>** → **Yes**.
 
-6. Run the script from step 4 again.
+6. Run the script from Part B again.
 
 7. **Enterprise apps → Employee Sync → Permissions** – the grant is listed under **Admin consent** with type **Application**.
 
@@ -78,7 +78,7 @@ A secret is a password: whoever copies it is the app. With a certificate only th
 
    `NonExportable` means the private key can never leave this machine – not even by its admin.
 
-9. **App registrations → Employee Sync → Certificates & secrets → Certificates → Upload certificate** → `EmployeeSync.cer`. Compare the thumbprint with the output of step 8.
+9. **App registrations → Employee Sync → Certificates & secrets → Certificates → Upload certificate** → `EmployeeSync.cer`. Compare the thumbprint with the output of the previous step.
 
 10. Give the service a Graph permission: **API permissions → + Add a permission → Microsoft Graph → Application permissions** → `User.ReadWrite.All` → **Add permissions → Grant admin consent**.
 
@@ -106,6 +106,6 @@ A secret is a password: whoever copies it is the app. With a certificate only th
 
 **Compare with Lab 3.4 and 3.1:** Same API, same `aud`. Delegated: `scp` + user, rights = scope ∩ user rights. App-only: `roles`, no user, rights = scope. That is why `User.ReadWrite.All` as an application permission is one of the most powerful permissions in a tenant – treat the certificate like an admin password.
 
-**Note:** `User.ReadWrite.All` as an application permission cannot change users who hold privileged admin roles. If step 12 fails with 403, check that Alex Wilber has no role assignment left from an earlier lab.
+**Note:** `User.ReadWrite.All` as an application permission cannot change users who hold privileged admin roles. If changing the job title fails with 403, check that Alex Wilber has no role assignment left from an earlier lab.
 
 **Remove the Graph permission** at the end of the course (Appendix → Cleanup).
