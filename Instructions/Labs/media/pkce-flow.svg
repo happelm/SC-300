@@ -54,10 +54,12 @@
   <!-- 4 token legit -->
   <circle cx="40" cy="500" r="16" fill="#0078D4"/><text x="40" y="506" font-size="17" font-weight="600" fill="#FFFFFF" text-anchor="middle">4</text>
   <line x1="222" y1="500" x2="652" y2="500" stroke="#243A5E" stroke-width="2.5" marker-end="url(#a)"/>
-  <text x="235" y="490" font-size="15" fill="#243A5E">POST /token  authorization code + <tspan font-weight="600">code_verifier</tspan></text>
-  <rect x="670" y="478" width="220" height="64" rx="6" fill="#DFF6DD"/>
-  <text x="682" y="502" font-size="15" fill="#000000">hash of code_verifier = stored <tspan font-weight="600">hash</tspan>?</text>
-  <text x="682" y="527" font-size="15" font-weight="600" fill="#107C10">✓ access + ID token</text>
+  <text x="235" y="470" font-size="15" fill="#243A5E">POST /token  authorization code + <tspan font-weight="600">code_verifier</tspan></text>
+  <text x="235" y="490" font-size="13" fill="#595959">the code_verifier itself – not hashed</text>
+  <rect x="670" y="466" width="250" height="80" rx="6" fill="#DFF6DD"/>
+  <text x="682" y="489" font-size="15" fill="#000000">Entra hashes the code_verifier</text>
+  <text x="682" y="510" font-size="15" fill="#000000">= hash from step 2?</text>
+  <text x="682" y="534" font-size="15" font-weight="600" fill="#107C10">✓ access + ID token</text>
   <line x1="668" y1="555" x2="228" y2="555" stroke="#107C10" stroke-width="2.5" marker-end="url(#a)"/>
   <text x="250" y="575" font-size="15" fill="#107C10">tokens for the app</text>
 
