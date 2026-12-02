@@ -49,19 +49,15 @@ The credential is the whole security of a daemon. A secret is sent with every re
 
 ### Part C – With consent
 
-5. **API permissions → Grant admin consent for <tenant>** → **Yes**.
+5. As admin: **App registrations → Employee Sync → API permissions → Grant admin consent for <tenant>** → **Yes**. The status of `Employees.Read.All` changes to **Granted**.
 
-6. Run the script from Part B again.
+   Where to click and why it does not matter: the **app registration** holds the *wish list* (`requiredResourceAccess`) – which permissions the app asks for. The **enterprise app** is the service principal of the app in your tenant – that is where the actual grant lands. **Grant admin consent** on the app registration and **Enterprise apps → Employee Sync → Permissions → Grant admin consent** do the same: they turn the wish list into a grant on the service principal. For an application permission that grant is an `appRoleAssignment`.
+
+6. Wait one or two minutes, then run the script from Part B again. `roles` now contains `Employees.Read.All`.
+
+   If `roles` is still empty: wait a little longer – the grant needs time to replicate, and a token request right after the consent can still see the old state. If it stays empty, check that in Part B you added an **Application permission** (not a delegated one) and that the app role in Lab 3.3 allows member type **Applications**.
 
 7. **Enterprise apps → Employee Sync → Permissions** – the grant is listed under **Admin consent** with type **Application**.
-
-### Checkpoint
-
-- [ ] Without admin consent the token has **no** `roles` claim – Entra still issues it; your API would reject the call
-- [ ] With admin consent, `roles` contains `Employees.Read.All`
-- [ ] `scp` and `upn` are missing – there is no user in this token
-- [ ] With the certificate, `Employee Sync` changed `jobTitle` of Alex Wilber – the same change that returned 403 for Alex Wilber in Lab 3.1
-- [ ] The service principal sign-in log shows the secret and the certificate sign-ins with different credential types
 
 ### Part D – Certificate instead of secret
 
@@ -102,6 +98,14 @@ A secret is a password: whoever copies it is the app. With a certificate only th
     ```
 
 13. **Entra ID → Monitoring & health → Sign-in logs → Service principal sign-ins** – find the sign-in of `Employee Sync`. **Client credential type** shows **Client secret** for Part B and C and **Client assertion** (certificate) for Part D.
+
+### Checkpoint
+
+- [ ] Without admin consent the token has **no** `roles` claim – Entra still issues it; your API would reject the call
+- [ ] With admin consent, `roles` contains `Employees.Read.All`
+- [ ] `scp` and `upn` are missing – there is no user in this token
+- [ ] With the certificate, `Employee Sync` changed `jobTitle` of Alex Wilber – the same change that returned 403 for Alex Wilber in Lab 3.1
+- [ ] The service principal sign-in log shows the secret and the certificate sign-ins with different credential types
 
 **Why `/.default`:** With client credentials you never ask for single permissions. `/.default` means "everything already consented for this app on this resource". There is no one to ask at runtime, so the decision is made beforehand, at admin consent – and only from what is declared under **API permissions**. This is the case where the declaration from Lab 3.2 is mandatory.
 
