@@ -62,7 +62,7 @@ Delegated and application permissions, consent, app registrations, exposing an A
 
 ## Day 4 – Governance and monitoring
 
-Entitlement management, access reviews, terms of use, PIM for roles and groups, lifecycle of external users, ID Protection, logs and Secure Score.
+Entitlement management, access reviews, terms of use, PIM for roles and groups, lifecycle of external users and connected organizations, ID Protection, custom security attributes, logs and Secure Score.
 
 | Lab | Title | Time |
 |---|---|---|
@@ -74,11 +74,13 @@ Entitlement management, access reviews, terms of use, PIM for roles and groups, 
 | MS 11 | [Assign Azure resource roles in PIM](https://microsoftlearning.github.io/SC-300-Identity-and-Access-Administrator/Instructions/Labs/Lab_11_AssignAzureResourceRolesInPrivilegedIdentityManagement.html) (Microsoft) | 20 min |
 | MS 24 | [Lifecycle of external users](https://microsoftlearning.github.io/SC-300-Identity-and-Access-Administrator/Instructions/Labs/Lab_24_ManageTheLifecycleOfExternalUsersInAADIdentityGovernanceSettings%20.html) (Microsoft), optional | 10 min |
 | 2.4 | [Trigger and remediate user risk](Instructions/Labs/LAB_02_4_trigger-and-remediate-user-risk.md) – if not done on Day 2 | 30 min |
-| 4.3 | [Sign-in risk from Tor and the Graph investigation](Instructions/Labs/LAB_04_3_sign-in-risk-from-tor-and-the-graph-investigation.md) (draft) | 50 min |
-| 4.2 | [Investigate with sign-in and audit logs](Instructions/Labs/LAB_04_2_investigate-with-sign-in-and-audit-logs.md) (draft) | 25 min |
+| 4.2 | [Sign-in risk from Tor and the Graph investigation](Instructions/Labs/LAB_04_2_sign-in-risk-from-tor-and-the-graph-investigation.md) (draft) | 50 min |
+| 4.3 | [Custom security attributes](Instructions/Labs/LAB_04_3_custom-security-attributes.md) (draft) | 35 min |
+| 4.4 | [Partner access with connected organizations](Instructions/Labs/LAB_04_4_connected-organizations.md) (draft) – in pairs | 40 min |
 | MS 10 | [Microsoft Entra ID authentication for Windows and Linux VMs](https://microsoftlearning.github.io/SC-300-Identity-and-Access-Administrator/Instructions/Labs/Lab_10_AzureADAuthenticationForWindowsAndLinuxVM.html) (Microsoft), if time permits – VM deployment takes a while | 30 min |
-| MS 28 | [Identity Secure Score](https://microsoftlearning.github.io/SC-300-Identity-and-Access-Administrator/Instructions/Labs/Lab_28_MonitorIdentitySecureScore.html) (Microsoft) | 15 min |
+| 4.5 | [Investigate the whole course in the logs](Instructions/Labs/LAB_04_5_investigate-with-sign-in-and-audit-logs.md) (draft) | 25 min |
 | MS 27 | [Microsoft Sentinel KQL for Entra data](https://microsoftlearning.github.io/SC-300-Identity-and-Access-Administrator/Instructions/Labs/Lab_27_MicrosoftSentinelKustoQueries.html) (Microsoft) | 30 min |
+| MS 28 | [Identity Secure Score](https://microsoftlearning.github.io/SC-300-Identity-and-Access-Administrator/Instructions/Labs/Lab_28_MonitorIdentitySecureScore.html) (Microsoft) | 15 min |
 
 ## Reference
 

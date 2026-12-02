@@ -1,11 +1,11 @@
 ---
-title: 'Lab 4.3 – Sign-in risk from Tor and the Graph investigation'
+title: 'Lab 4.2 – Sign-in risk from Tor and the Graph investigation'
 lab:
-    title: 'Lab 4.3 – Sign-in risk from Tor and the Graph investigation'
+    title: 'Lab 4.2 – Sign-in risk from Tor and the Graph investigation'
     module: 'Day 4 – Governance and monitoring'
 ---
 
-# Lab 4.3 – Sign-in risk from Tor and the Graph investigation
+# Lab 4.2 – Sign-in risk from Tor and the Graph investigation
 
 **Estimated time:** 50 minutes
 
@@ -54,7 +54,7 @@ Lab 2.4 (user risk) is a good warm-up but not required.
 
    If Microsoft refuses the sign-in or loops on a CAPTCHA, the Tor exit node is blocked: **New Tor circuit for this site** (the menu in the address bar) and try again.
 
-7. Close the Tor Browser. The sign-in record is there within a few minutes; the risk reports can take **10–15 minutes**. Use the time for Lab 4.2 or continue with the sign-in log.
+7. Close the Tor Browser. The sign-in record is there within a few minutes; the risk reports can take **10–15 minutes**. Start Lab 4.3 in the meantime, or continue with the sign-in log.
 
 ### Part C – Admin center
 
@@ -78,7 +78,7 @@ Graph Explorer, signed in as admin. For each query enter the URL first, then **M
 |---|---|
 | `IdentityRiskEvent.Read.All` | Risk detections |
 | `IdentityRiskyUser.ReadWrite.All` | Risky users and dismiss – consented in Lab 2.4 if you did it |
-| `AuditLog.Read.All` | Sign-in logs – consented in Lab 4.2 if you did it |
+| `AuditLog.Read.All` | Sign-in logs |
 
 10. **Which anonymous-IP detections exist?** Method **GET**:
 
