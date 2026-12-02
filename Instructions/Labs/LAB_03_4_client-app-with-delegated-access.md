@@ -37,7 +37,8 @@ The lab uses device code flow because it needs no redirect URI, no web server an
 
    ```powershell
    Set-Location C:\LabFiles
-   PowerShell.exe -ExecutionPolicy Bypass -File .\Invoke-DeviceCodeFlow.ps1 `
+   Set-ExecutionPolicy -Scope Process Bypass -Force
+   .\Invoke-DeviceCodeFlow.ps1 `
        -TenantId <tenant-id> -ClientId <client-id of Employee Client> `
        -Scope "api://<client-id of Employee API>/Employees.Read"
    ```

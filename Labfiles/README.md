@@ -14,5 +14,6 @@ Download the whole folder as ZIP from the repo start page (**Code → Download Z
 All PowerShell scripts run in Windows PowerShell 5.1 and PowerShell 7:
 
 ```powershell
-PowerShell.exe -ExecutionPolicy Bypass -File .\Invoke-DeviceCodeFlow.ps1 -TenantId <tenant-id> -ClientId <client-id>
+Set-ExecutionPolicy -Scope Process Bypass -Force
+.\Invoke-DeviceCodeFlow.ps1 -TenantId <tenant-id> -ClientId <client-id>
 ```

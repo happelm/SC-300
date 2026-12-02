@@ -9,7 +9,7 @@
     otherwise the token request fails with AADSTS7000218.
 
 .EXAMPLE
-    PowerShell.exe -ExecutionPolicy Bypass -File .\Invoke-DeviceCodeFlow.ps1 `
+    .\Invoke-DeviceCodeFlow.ps1 `
         -TenantId <tenant-id> -ClientId <client-id> -Scope "User.Read"
 
 .EXAMPLE

@@ -39,7 +39,8 @@ The credential is the whole security of a daemon. A secret is sent with every re
 
    ```powershell
    Set-Location C:\LabFiles
-   PowerShell.exe -ExecutionPolicy Bypass -File .\Get-ClientCredentialsToken.ps1 `
+   Set-ExecutionPolicy -Scope Process Bypass -Force
+   .\Get-ClientCredentialsToken.ps1 `
        -TenantId <tenant-id> -ClientId <client-id of Employee Sync> `
        -Resource "api://<client-id of Employee API>"
    ```

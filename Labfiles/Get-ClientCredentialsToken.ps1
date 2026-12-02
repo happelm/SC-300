@@ -9,7 +9,7 @@
     consented to for this app on that resource.
 
 .EXAMPLE
-    PowerShell.exe -ExecutionPolicy Bypass -File .\Get-ClientCredentialsToken.ps1 `
+    .\Get-ClientCredentialsToken.ps1 `
         -TenantId <tenant-id> -ClientId <client-id> -Resource "api://<api-client-id>"
 
 .EXAMPLE
