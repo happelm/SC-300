@@ -27,7 +27,7 @@ Run [Microsoft lab 06 – Add a federated identity provider](https://microsoftle
    https://login.microsoftonline.com/te/<tenant-name>.onmicrosoft.com/oauth2/authresp
    ```
 
-3. **Invite the guest** with the script from [Lab 1.2](LAB_01_2_invite-a-guest-without-the-invitation-email.html) instead of the portal, and open the redeem URL yourself. The guest must sign in with **exactly** the invited Gmail address. If the browser is already signed in to another Google account, use an InPrivate window.
+3. **Invite the guest** with the script from [Lab 1.2](LAB_01_2_invite-a-guest-without-the-invitation-email.html) instead of the portal, and open the redeem URL yourself. The guest must sign in with **exactly** the invited Gmail address. If the browser is already signed in to another Google account, use an **InPrivate window**.
 
 4. The built-in Google provider is for `gmail.com` and `googlemail.com` addresses. A Google Workspace domain (`name@company.com`) needs SAML/WS-Fed federation instead.
 
@@ -35,6 +35,6 @@ Run [Microsoft lab 06 – Add a federated identity provider](https://microsoftle
 
 - [ ] The Gmail guest shows **Accepted** and, in the sign-in log, **Identity provider** `google.com`
 
-**Note:** If you see "header too long" during the redirect, clear the cookies or use a fresh InPrivate window.
+**Note:** If you see "header too long" during the redirect, clear the cookies or use a fresh **InPrivate window**.
 
 **If the redemption fails with AADSTS165000** on the way back from Google although the Google consent page appeared: tell the trainer. This error was reported as a service-side issue with Google redemption during 2026 – check the redirect URIs first, then try **Reset redemption status** and a new redeem URL.

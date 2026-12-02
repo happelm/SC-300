@@ -63,7 +63,7 @@ Real detections such as anonymous IP or password spray appear only after minutes
 
 ### Part D – What the user experiences
 
-5. In a fresh InPrivate window, sign in as Bianca Pisani at `https://myapplications.microsoft.com` with her passkey. Follow what Entra asks for – a second sign-in after session revocation, or a password change.
+5. In a fresh **InPrivate window**, sign in as Bianca Pisani at `https://myapplications.microsoft.com` with her passkey. Follow what Entra asks for – a second sign-in after session revocation, or a password change.
 
 6. Back in **Risky users**, refresh. Open Bianca Pisani → **Risk history**. Then open the sign-in in **Sign-in logs → Conditional Access** and find `LAB204`.
 

@@ -40,7 +40,7 @@ lab:
 
 4. Check the scope from the user side: **Entra ID → Users →** Bianca Pisani **→ Assigned roles**. The assignment shows the scope `AU-Sales`, not `Directory`.
 
-5. In an InPrivate window, sign in as Bianca Pisani at `https://entra.microsoft.com`. Open **Delia Dennis** and select **Reset password**.
+5. In an **InPrivate window**, sign in as Bianca Pisani at `https://entra.microsoft.com`. Open **Delia Dennis** and select **Reset password**.
 
 6. Still as Bianca Pisani, open Alex Wilber and try **Reset password**.
 

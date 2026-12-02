@@ -32,7 +32,7 @@ You need a personal mailbox you can sign in to – an `outlook.com` account or a
 
 3. Find the guest in **Entra ID → Users**. **Invitation state** shows **Pending acceptance**. Look for the redeem URL anywhere on the user page – it is not there.
 
-4. Open the redeem URL in an InPrivate window and sign in with your personal account. Accept the consent page.
+4. Open the redeem URL in an **InPrivate window** and sign in with your personal account. Accept the consent page.
 
 5. As admin, refresh the guest: **Invitation state** is now **Accepted**.
 

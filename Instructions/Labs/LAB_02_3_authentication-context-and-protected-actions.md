@@ -60,7 +60,7 @@ Requires Lab 2.1 (Bianca Pisani has a passkey).
 
 ### Part C – Test
 
-6. In an InPrivate window, sign in as Bianca Pisani at `https://entra.microsoft.com` (with the passkey – `LAB201` from Lab 2.1 requires it). The user is now strongly authenticated.
+6. In an **InPrivate window**, sign in as Bianca Pisani at `https://entra.microsoft.com` (with the passkey – `LAB201` from Lab 2.1 requires it). The user is now strongly authenticated.
 
 7. **Conditional Access → Policies** → open `LAB202`. Editing is disabled and a note at the bottom asks you to reauthenticate. Select it and sign in with the passkey.
 

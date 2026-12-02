@@ -19,7 +19,7 @@ lab:
 
 The lab VM is new again on Day 3. The labs of today need the lab files (`entra-spa-demo` in Lab 3.2, the scripts in Labs 3.4 and 3.5).
 
-1. In PowerShell, download them (same block as Lab 0.1, step 8):
+1. In PowerShell, download them (same block as Lab 0.1, step 7):
 
    ```powershell
    New-Item C:\LabFiles -ItemType Directory -Force | Out-Null

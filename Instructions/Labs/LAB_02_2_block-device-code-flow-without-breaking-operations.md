@@ -34,7 +34,7 @@ lab:
    Get-MgContext | Select-Object Account, AuthType
    ```
 
-   Open `https://microsoft.com/devicelogin` in an InPrivate window, enter the code, sign in as Alex Wilber. If a consent page appears, accept it.
+   Open `https://microsoft.com/devicelogin` in an **InPrivate window**, enter the code, sign in as Alex Wilber. If a consent page appears, accept it.
 
 3. As admin: **Sign-in logs** → **Add filters → Authentication protocol → Device code**. The sign-in of Alex Wilber is listed with application **Microsoft Graph Command Line Tools**.
 

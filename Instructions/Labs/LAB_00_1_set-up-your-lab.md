@@ -34,21 +34,17 @@ lab:
    | **Bianca Pisani** | Becomes passwordless (Lab 2.1) and later gets admin roles just in time (Lab 4.1) |
    | **Alex Wilber** | Stays a standard user – the person policies and permissions are tested against |
 
-   Use the user password provided by your lab environment. If you do not have it, select the user → **Reset password** and note the temporary password.
+   Use the user password provided by your lab environment.
 
    The Microsoft labs use other built-in users (Delia Dennis, Adele Vance, Debra Berger, Grady Archie, Pradeep Gupta, Miriam Graham, Allan Deyoung). Bianca and Alex were chosen because no Microsoft lab puts them in a Conditional Access, MFA or PIM scenario – the two lab sets do not get in each other's way.
 
-5. Whenever a lab signs in as Bianca or Alex, use an **InPrivate window** (`Ctrl+Shift+N` in Edge).
-
-   Sign in as Bianca Pisani at `https://myaccount.microsoft.com` (change the password if asked), then sign out and do the same as Alex Wilber.
-
-6. Open Graph Explorer (`https://aka.ms/ge`) in the **admin** browser and sign in as admin. Method **GET** – run:
+5. Open Graph Explorer (`https://aka.ms/ge`) in your normal browser window and sign in as admin. Method **GET** – run:
 
    ```text
    https://graph.microsoft.com/v1.0/organization?$select=id,displayName,verifiedDomains
    ```
 
-7. Open Windows PowerShell and install Microsoft Graph PowerShell for your user (skip if it is already installed):
+6. Open Windows PowerShell and install Microsoft Graph PowerShell for your user (skip if it is already installed):
 
    ```powershell
    Install-Module Microsoft.Graph -Scope CurrentUser -Force
@@ -57,7 +53,7 @@ lab:
    Get-MgUser -Top 5 | Select-Object DisplayName, UserPrincipalName
    ```
 
-8. Download the lab files – the repository as ZIP; the scripts end up in `C:\LabFiles`:
+7. Download the lab files – the repository as ZIP; the scripts end up in `C:\LabFiles`:
 
    ```powershell
    New-Item C:\LabFiles -ItemType Directory -Force | Out-Null
@@ -72,10 +68,9 @@ lab:
 ### Checkpoint
 
 - [ ] Tenant ID noted
-- [ ] You can sign in as Bianca Pisani and as Alex Wilber in an InPrivate window
 - [ ] Graph Explorer returns your organization
 - [ ] `Get-MgContext` shows `Microsoft Graph Command Line Tools` as `AppName` and your tenant ID
 
-**Note:** `AppName` in step 7 is the first appearance of a theme for Day 3: you did not register an app, yet you signed in through one. Microsoft Graph PowerShell is an app registration in a Microsoft tenant; your tenant now holds a service principal for it under **Enterprise apps**.
+**Note:** `AppName` in step 6 is the first appearance of a theme for Day 3: you did not register an app, yet you signed in through one. Microsoft Graph PowerShell is an app registration in a Microsoft tenant; your tenant now holds a service principal for it under **Enterprise apps**.
 
 **Why not just use the admin for everything:** Conditional Access, MFA registration and consent prompts all behave differently for admins and for the first sign-in of a user. Test as the person the policy is meant for.
