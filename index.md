@@ -90,4 +90,4 @@ Entitlement management, access reviews, terms of use, PIM for roles and groups, 
 
 ## For trainers
 
-[Trainer playbook](Trainer/Playbook.html) – timing, demos, which Microsoft labs to skip and why, known issues.
+[Trainer playbook](Trainer/Playbook.html) – which Microsoft labs to skip and why, lab environment, checklist; one page per day ([1](Trainer/Day1.html), [2](Trainer/Day2.html), [3](Trainer/Day3.html), [4](Trainer/Day4.html)) with flow, demos and known issues.

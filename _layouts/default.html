@@ -63,10 +63,15 @@
         {% assign concepts = site.pages | where_exp: "p", "p.path == 'Instructions/Concepts.md'" | first %}
         {% if concepts %}<li><a href="{{ concepts.url | relative_url }}"{% if concepts.url == page.url %} class="active"{% endif %}>Concepts</a></li>{% endif %}
         {% if appendix %}<li><a href="{{ appendix.url | relative_url }}"{% if appendix.url == page.url %} class="active"{% endif %}>Appendix</a></li>{% endif %}
-        {% assign playbook = site.pages | where_exp: "p", "p.path == 'Trainer/Playbook.md'" | first %}
-        {% if playbook %}<li><a href="{{ playbook.url | relative_url }}"{% if playbook.url == page.url %} class="active"{% endif %}>Trainer playbook</a></li>{% endif %}
         <li><a href="https://microsoftlearning.github.io/SC-300-Identity-and-Access-Administrator/" target="_blank" rel="noopener">Microsoft labs ↗</a></li>
         <li><a href="https://learn.microsoft.com/credentials/certifications/resources/study-guides/sc-300" target="_blank" rel="noopener">SC-300 study guide ↗</a></li>
+      </ul>
+      <h4>Trainer</h4>
+      <ul>
+        {% assign playbook = site.pages | where_exp: "p", "p.path == 'Trainer/Playbook.md'" | first %}
+        {% if playbook %}<li><a href="{{ playbook.url | relative_url }}"{% if playbook.url == page.url %} class="active"{% endif %}>Playbook</a></li>{% endif %}
+        {% assign tdays = site.pages | where_exp: "p", "p.path contains 'Trainer/Day'" | sort: "path" %}
+        {% for d in tdays %}<li><a href="{{ d.url | relative_url }}"{% if d.url == page.url %} class="active"{% endif %}>{{ d.title | remove_first: 'Trainer – ' }}</a></li>{% endfor %}
       </ul>
     </nav>
 
