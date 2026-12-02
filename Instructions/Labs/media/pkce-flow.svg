@@ -32,31 +32,31 @@
   <circle cx="40" cy="215" r="16" fill="#0078D4"/><text x="40" y="221" font-size="17" font-weight="600" fill="#FFFFFF" text-anchor="middle">1</text>
   <rect x="80" y="186" width="380" height="62" rx="6" fill="#F2F2F2"/>
   <text x="95" y="211" font-size="16" fill="#000000">Create random <tspan font-weight="600">code_verifier</tspan> – stays in the browser</text>
-  <text x="95" y="235" font-size="16" fill="#000000"><tspan font-weight="600" fill="#0078D4">code_challenge</tspan> = SHA-256(code_verifier) → <tspan font-weight="600">H</tspan></text>
+  <text x="95" y="235" font-size="16" fill="#000000"><tspan font-weight="600" fill="#0078D4">code_challenge</tspan> = SHA-256 hash of the code_verifier</text>
 
   <!-- 2 authorize -->
   <circle cx="40" cy="290" r="16" fill="#0078D4"/><text x="40" y="296" font-size="17" font-weight="600" fill="#FFFFFF" text-anchor="middle">2</text>
   <line x1="222" y1="290" x2="652" y2="290" stroke="#243A5E" stroke-width="2.5" marker-end="url(#a)"/>
-  <text x="235" y="280" font-size="15" fill="#243A5E">GET /authorize … <tspan font-weight="600">code_challenge=H</tspan>, method=S256</text>
+  <text x="235" y="280" font-size="15" fill="#243A5E">GET /authorize + <tspan font-weight="600">code_challenge</tspan> (the hash)</text>
   <rect x="670" y="272" width="210" height="36" rx="6" fill="#E6E6E6"/>
-  <text x="682" y="296" font-size="15" fill="#000000">remembers <tspan font-weight="600">H</tspan> for this request</text>
+  <text x="682" y="296" font-size="15" fill="#000000">remembers the <tspan font-weight="600">hash</tspan></text>
 
   <!-- 3 code back -->
   <circle cx="40" cy="365" r="16" fill="#0078D4"/><text x="40" y="371" font-size="17" font-weight="600" fill="#FFFFFF" text-anchor="middle">3</text>
   <text x="670" y="345" font-size="15" fill="#595959">user signs in</text>
   <line x1="658" y1="365" x2="228" y2="365" stroke="#243A5E" stroke-width="2.5" marker-end="url(#a)"/>
-  <text x="250" y="355" font-size="15" fill="#243A5E">redirect: localhost:3000/?<tspan font-weight="600">code=abc</tspan></text>
+  <text x="250" y="355" font-size="15" fill="#243A5E">redirect with the <tspan font-weight="600">authorization code</tspan> (abc)</text>
   <!-- interception -->
   <path d="M600,365 C760,365 880,395 1017,400" fill="none" stroke="#C50F1F" stroke-width="2.5" stroke-dasharray="7 5" marker-end="url(#r)"/>
-  <text x="800" y="425" font-size="15" fill="#C50F1F">intercepts <tspan font-weight="600">code=abc</tspan></text>
+  <text x="800" y="425" font-size="15" fill="#C50F1F">intercepts the <tspan font-weight="600">authorization code</tspan></text>
   <text x="800" y="445" font-size="13" fill="#C50F1F">(URL, browser history, proxy log)</text>
 
   <!-- 4 token legit -->
   <circle cx="40" cy="500" r="16" fill="#0078D4"/><text x="40" y="506" font-size="17" font-weight="600" fill="#FFFFFF" text-anchor="middle">4</text>
   <line x1="222" y1="500" x2="652" y2="500" stroke="#243A5E" stroke-width="2.5" marker-end="url(#a)"/>
-  <text x="235" y="490" font-size="15" fill="#243A5E">POST /token  code=abc + <tspan font-weight="600">code_verifier</tspan></text>
+  <text x="235" y="490" font-size="15" fill="#243A5E">POST /token  authorization code + <tspan font-weight="600">code_verifier</tspan></text>
   <rect x="670" y="478" width="220" height="64" rx="6" fill="#DFF6DD"/>
-  <text x="682" y="502" font-size="15" fill="#000000">SHA-256(code_verifier) = <tspan font-weight="600">H</tspan> ?</text>
+  <text x="682" y="502" font-size="15" fill="#000000">hash of code_verifier = stored <tspan font-weight="600">hash</tspan>?</text>
   <text x="682" y="527" font-size="15" font-weight="600" fill="#107C10">✓ access + ID token</text>
   <line x1="668" y1="555" x2="228" y2="555" stroke="#107C10" stroke-width="2.5" marker-end="url(#a)"/>
   <text x="250" y="575" font-size="15" fill="#107C10">tokens for the app</text>
@@ -64,7 +64,7 @@
   <!-- 5 attacker -->
   <circle cx="40" cy="625" r="16" fill="#C50F1F"/><text x="40" y="631" font-size="17" font-weight="600" fill="#FFFFFF" text-anchor="middle">5</text>
   <line x1="1017" y1="625" x2="888" y2="625" stroke="#C50F1F" stroke-width="2.5" marker-end="url(#r)"/>
-  <text x="905" y="612" font-size="15" fill="#C50F1F">POST /token code=abc</text>
+  <text x="905" y="612" font-size="15" fill="#C50F1F">POST /token with the code</text>
   <text x="905" y="648" font-size="15" font-weight="600" fill="#C50F1F">no code_verifier</text>
   <rect x="670" y="598" width="210" height="58" rx="6" fill="#FDE7E9"/>
   <text x="682" y="622" font-size="15" font-weight="600" fill="#C50F1F">✗ invalid_grant</text>
@@ -72,6 +72,6 @@
 
   <!-- footer -->
   <rect x="40" y="705" width="1120" height="55" rx="6" fill="#F2F2F2"/>
-  <text x="60" y="729" font-size="16" fill="#000000"><tspan font-weight="600" fill="#243A5E">Like a cloakroom ticket torn in half:</tspan> one half goes to Entra with the request (the hash), the other half stays in the browser (the verifier).</text>
+  <text x="60" y="729" font-size="16" fill="#000000"><tspan font-weight="600" fill="#243A5E">Like a cloakroom ticket torn in half:</tspan> one half goes to Entra with the request (the hash), the other half stays in the browser (the code_verifier).</text>
   <text x="60" y="751" font-size="16" fill="#000000">PKCE proves "same caller as in step 2" – it does <tspan font-weight="600">not</tspan> prove which app it is. That is what a certificate does for a confidential client (Lab 3.5).</text>
 </svg>
