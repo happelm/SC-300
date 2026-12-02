@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800" font-family="Segoe UI, Inter, Helvetica, Arial, sans-serif">
+  <title>Expose an API – one app registration, two ways in</title>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#243A5E"/></marker>
+    <marker id="t" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#008575"/></marker>
+  </defs>
+  <rect width="1200" height="800" fill="#FFFFFF"/>
+
+  <text x="40" y="48" font-size="28" font-weight="600" fill="#243A5E">Expose an API – one app registration, two ways in</text>
+  <text x="40" y="78" font-size="17" fill="#595959">The API only declares permissions. Entra ID issues the tokens and decides who may consent.</text>
+
+  <!-- center: Employee API -->
+  <rect x="400" y="110" width="400" height="390" rx="10" fill="#F2F2F2"/>
+  <rect x="400" y="110" width="400" height="56" rx="10" fill="#243A5E"/>
+  <rect x="400" y="150" width="400" height="16" fill="#243A5E"/>
+  <text x="600" y="137" font-size="20" font-weight="600" fill="#FFFFFF" text-anchor="middle">Employee API</text>
+  <text x="600" y="158" font-size="13" fill="#FFFFFF" text-anchor="middle">app registration – Lab 3.3</text>
+
+  <text x="420" y="195" font-size="14" fill="#595959">Application ID URI → becomes the aud claim</text>
+  <rect x="420" y="203" width="360" height="34" rx="6" fill="#FFFFFF"/>
+  <text x="600" y="226" font-size="16" font-weight="600" fill="#243A5E" text-anchor="middle">api://&lt;client-id of Employee API&gt;</text>
+
+  <text x="420" y="267" font-size="15" font-weight="600" fill="#0078D4">Scopes – delegated, with a signed-in user</text>
+  <rect x="420" y="276" width="360" height="40" rx="6" fill="#FFFFFF"/>
+  <text x="432" y="301" font-size="15" font-weight="600" fill="#000000">Employees.Read</text>
+  <text x="768" y="301" font-size="13" fill="#107C10" text-anchor="end">consent: admins and users</text>
+  <rect x="420" y="322" width="360" height="40" rx="6" fill="#FFFFFF"/>
+  <text x="432" y="347" font-size="15" font-weight="600" fill="#000000">Employees.Write.All</text>
+  <text x="768" y="347" font-size="13" fill="#C50F1F" text-anchor="end">consent: admins only</text>
+
+  <text x="420" y="395" font-size="15" font-weight="600" fill="#008575">App role – application, no user</text>
+  <rect x="420" y="404" width="360" height="40" rx="6" fill="#FFFFFF"/>
+  <text x="432" y="429" font-size="15" font-weight="600" fill="#000000">Employees.Read.All</text>
+  <text x="768" y="429" font-size="13" fill="#C50F1F" text-anchor="end">admin consent mandatory</text>
+  <text x="600" y="478" font-size="13" fill="#595959" text-anchor="middle">Entra writes these values into the tokens – the API only checks them</text>
+
+  <!-- left: delegated client -->
+  <rect x="40" y="110" width="300" height="62" rx="8" fill="#0078D4"/>
+  <text x="190" y="138" font-size="19" font-weight="600" fill="#FFFFFF" text-anchor="middle">Employee Client</text>
+  <text x="190" y="160" font-size="13" fill="#FFFFFF" text-anchor="middle">Lab 3.4 – Alex Wilber signs in</text>
+  <text x="40" y="205" font-size="14" fill="#000000">asks for a <tspan font-weight="600" fill="#0078D4">scope</tspan>:</text>
+  <text x="40" y="226" font-size="14" font-family="Consolas, monospace" fill="#000000">api://…/Employees.Read</text>
+  <line x1="300" y1="296" x2="412" y2="296" stroke="#0078D4" stroke-width="2.5" marker-end="url(#a)"/>
+  <text x="40" y="262" font-size="14" fill="#000000">Alex consents himself ✓</text>
+  <text x="40" y="285" font-size="14" fill="#000000">Employees.Write.All:</text>
+  <text x="40" y="306" font-size="14" font-weight="600" fill="#C50F1F">Need admin approval</text>
+
+  <!-- right: daemon -->
+  <rect x="860" y="110" width="300" height="62" rx="8" fill="#008575"/>
+  <text x="1010" y="138" font-size="19" font-weight="600" fill="#FFFFFF" text-anchor="middle">Employee Sync</text>
+  <text x="1010" y="160" font-size="13" fill="#FFFFFF" text-anchor="middle">Lab 3.5 – service, nobody signed in</text>
+  <text x="860" y="205" font-size="14" fill="#000000">asks for <tspan font-weight="600" fill="#008575">everything granted</tspan>:</text>
+  <text x="860" y="226" font-size="14" font-family="Consolas, monospace" fill="#000000">api://…/.default</text>
+  <line x1="900" y1="424" x2="788" y2="424" stroke="#008575" stroke-width="2.5" marker-end="url(#t)"/>
+  <text x="860" y="262" font-size="14" fill="#000000">nobody could consent –</text>
+  <text x="860" y="283" font-size="14" fill="#000000">an admin grants the app role</text>
+  <text x="860" y="304" font-size="14" fill="#000000">(appRoleAssignment)</text>
+
+  <!-- tokens -->
+  <line x1="190" y1="320" x2="190" y2="545" stroke="#0078D4" stroke-width="2.5" marker-end="url(#a)"/>
+  <rect x="40" y="550" width="330" height="150" rx="8" fill="#FFFFFF" stroke="#0078D4" stroke-width="2"/>
+  <text x="56" y="577" font-size="16" font-weight="600" fill="#0078D4">Delegated token</text>
+  <text x="56" y="605" font-size="14" font-family="Consolas, monospace" fill="#000000">aud  api://&lt;Employee API&gt;</text>
+  <text x="56" y="628" font-size="14" font-family="Consolas, monospace" fill="#000000">scp  Employees.Read</text>
+  <text x="56" y="651" font-size="14" font-family="Consolas, monospace" fill="#000000">upn  alexw@…</text>
+  <text x="56" y="682" font-size="13" fill="#595959">app + user: effective right = intersection</text>
+
+  <line x1="1010" y1="320" x2="1010" y2="545" stroke="#008575" stroke-width="2.5" marker-end="url(#t)"/>
+  <rect x="830" y="550" width="330" height="150" rx="8" fill="#FFFFFF" stroke="#008575" stroke-width="2"/>
+  <text x="846" y="577" font-size="16" font-weight="600" fill="#008575">App-only token</text>
+  <text x="846" y="605" font-size="14" font-family="Consolas, monospace" fill="#000000">aud    api://&lt;Employee API&gt;</text>
+  <text x="846" y="628" font-size="14" font-family="Consolas, monospace" fill="#000000">roles  Employees.Read.All</text>
+  <text x="846" y="651" font-size="14" font-family="Consolas, monospace" fill="#595959">no scp, no upn</text>
+  <text x="846" y="682" font-size="13" fill="#595959">only the app – the role alone counts</text>
+
+  <!-- API checks -->
+  <rect x="420" y="560" width="360" height="130" rx="8" fill="#E6E6E6"/>
+  <text x="600" y="590" font-size="16" font-weight="600" fill="#243A5E" text-anchor="middle">The API checks every call</text>
+  <text x="600" y="618" font-size="14" fill="#000000" text-anchor="middle">aud = my URI?</text>
+  <text x="600" y="642" font-size="14" fill="#000000" text-anchor="middle">scp contains Employees.Read – or</text>
+  <text x="600" y="666" font-size="14" fill="#000000" text-anchor="middle">roles contains Employees.Read.All?</text>
+  <line x1="372" y1="625" x2="412" y2="625" stroke="#243A5E" stroke-width="2" marker-end="url(#a)"/>
+  <line x1="828" y1="625" x2="788" y2="625" stroke="#243A5E" stroke-width="2" marker-end="url(#a)"/>
+
+  <rect x="40" y="722" width="1120" height="52" rx="6" fill="#F2F2F2"/>
+  <text x="60" y="745" font-size="16" fill="#000000"><tspan font-weight="600" fill="#0078D4">Scope</tspan> = what an app may do <tspan font-weight="600">for a signed-in user</tspan> → claim scp.   <tspan font-weight="600" fill="#008575">App role</tspan> = what an app may do <tspan font-weight="600">on its own</tspan> → claim roles.</text>
+  <text x="60" y="766" font-size="15" fill="#595959">Configuration alone grants nothing – every permission needs a consent: by the user (scope, if allowed) or by an admin.</text>
+</svg>

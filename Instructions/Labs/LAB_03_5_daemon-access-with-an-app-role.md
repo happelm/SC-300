@@ -61,6 +61,8 @@ The credential is the whole security of a daemon. A secret is sent with every re
 
 ### Part D – Certificate instead of secret
 
+This part switches from your Employee API to **Microsoft Graph**: your API has no data behind it, Graph shows a visible effect. The mechanism – app-only token, `roles` claim, admin consent – is exactly the same.
+
 A secret is a password: whoever copies it is the app. With a certificate only the public key goes to Entra; the private key stays in the certificate store of the machine that runs the job. Graph PowerShell signs a short assertion with it at every sign-in.
 
 8. On your lab VM, create a self-signed certificate and export the public key:
