@@ -9,8 +9,6 @@ lab:
 
 **Estimated time:** 20 minutes
 
-> **Draft:** This lab is new and has not been run in this environment yet. If a step behaves differently, tell the trainer.
-
 **Goal:** Your hosted tenant is ready: you know your admin account and the two users you test with, you can sign in as two people at the same time, and Graph Explorer and Microsoft Graph PowerShell work.
 
 **Why:** Almost every lab in this course has two sides – the admin who configures and the user who feels the effect. If you test with the same browser session you configured in, you test nothing: cached tokens and an existing MFA claim hide what the user really sees.

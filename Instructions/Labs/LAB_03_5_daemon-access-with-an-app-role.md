@@ -9,8 +9,6 @@ lab:
 
 **Estimated time:** 55 minutes
 
-> **Draft:** This lab is new and has not been run in this environment yet. If a step behaves differently, tell the trainer.
-
 **Goal:** A service **Employee Sync** gets an app-only token for your API with the client credentials flow – first with a secret, then with a certificate. The token has `roles` instead of `scp` and no user in it, and the service can change what Alex Wilber could not change in Lab 3.1.
 
 **Why:** Nightly syncs, backup scripts, HR interfaces: nobody is at the keyboard. The old answer was a service account with a password; the right answer is an app identity that authenticates itself. Application permissions are not limited by any user's rights – a service with `Employees.Read.All` reads everything. That is why they always need admin consent, and why least privilege matters even more here.

@@ -9,8 +9,6 @@ lab:
 
 **Estimated time:** 40 minutes
 
-> **Draft:** This lab is new and has not been run in this environment yet. If a step behaves differently, tell the trainer.
-
 **Goal:** A Gmail user signs in to your tenant with Google – and you know the three places where this usually breaks.
 
 Run [Microsoft lab 06 – Add a federated identity provider](https://microsoftlearning.github.io/SC-300-Identity-and-Access-Administrator/Instructions/Labs/Lab_06_AddFederatedIdentityProvider.html) and use the notes below at the matching steps.

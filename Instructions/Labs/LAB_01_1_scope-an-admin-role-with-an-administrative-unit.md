@@ -9,8 +9,6 @@ lab:
 
 **Estimated time:** 25 minutes
 
-> **Draft:** This lab is new and has not been run in this environment yet. If a step behaves differently, tell the trainer.
-
 **Goal:** Bianca Pisani can reset passwords for the users of one administrative unit – and only for them.
 
 **Why:** The Microsoft lab 01 assigns roles tenant-wide. In real organizations the helpdesk of a site or a subsidiary must not touch the CEO's account. Administrative units (AUs) are the Entra answer: the same built-in role, but limited to a set of objects. The difference only shows when you test both sides – what works and what does not.

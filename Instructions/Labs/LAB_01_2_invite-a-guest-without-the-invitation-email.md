@@ -9,8 +9,6 @@ lab:
 
 **Estimated time:** 25 minutes
 
-> **Draft:** This lab is new and has not been run in this environment yet. If a step behaves differently, tell the trainer.
-
 **Goal:** Invite a guest with Microsoft Graph, get the redeem URL that the admin center never shows, redeem it, and see which cross-tenant settings decided whether that worked.
 
 **Why:** Invitation emails come from `invites@<your-tenant>.onmicrosoft.com` and often land in spam or are rejected by the recipient's mail system. In a hosted lab tenant they frequently do not arrive at all. The redeem URL removes the dependency on mail: you hand it over yourself. Knowing where the URL comes from also explains why it is not in the portal – it only exists in the response to the invitation request.

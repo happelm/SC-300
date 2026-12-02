@@ -9,8 +9,6 @@ lab:
 
 **Estimated time:** 40 minutes
 
-> **Draft:** This lab is new and has not been run in this environment yet. If a step behaves differently, tell the trainer.
-
 **Goal:** The same Graph calls as in Lab 3.1, but from an app you registered yourself. In the token, `appid` is now your app – and you can explain why the app holds no secret.
 
 **Why:** Lab 3.1 used a Microsoft app. Here you are the developer: you choose the platform type, the redirect URI and the permissions. A single-page app runs in the browser, so anything it contains can be read with F12 – it is a public client and signs in with the authorization code flow and PKCE instead of a secret.

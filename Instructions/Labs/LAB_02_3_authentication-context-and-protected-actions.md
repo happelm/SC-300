@@ -9,8 +9,6 @@ lab:
 
 **Estimated time:** 35 minutes
 
-> **Draft:** This lab is new and has not been run in this environment yet. If a step behaves differently, tell the trainer.
-
 **Goal:** Bianca Pisani can open Conditional Access policies as Conditional Access Administrator, but can only change or delete one after a fresh passkey sign-in.
 
 **Why:** A normal Conditional Access policy is evaluated at sign-in. An authentication context is evaluated when a specific action is attempted – no matter how the user signed in earlier. Protected actions use that to guard the permissions an attacker wants most: changing Conditional Access, deleting named locations, hard-deleting objects. No developer is needed – PIM (Lab 4.1), sensitivity labels and protected actions all consume authentication contexts out of the box.

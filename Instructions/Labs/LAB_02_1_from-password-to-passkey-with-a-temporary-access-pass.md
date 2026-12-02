@@ -9,8 +9,6 @@ lab:
 
 **Estimated time:** 35 minutes
 
-> **Draft:** This lab is new and has not been run in this environment yet. If a step behaves differently, tell the trainer.
-
 **Goal:** Bianca Pisani gets a Temporary Access Pass (TAP), uses it to create a passkey on your lab VM, and from then on Conditional Access accepts only a phishing-resistant sign-in for her.
 
 **Why:** Modern onboarding has no password and no SMS in it: the helpdesk issues a short-lived TAP, the user creates a passkey with it, and Conditional Access requires exactly that strength. This lab builds the chain end to end – three steps, nothing more.

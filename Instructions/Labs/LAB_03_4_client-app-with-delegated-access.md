@@ -9,8 +9,6 @@ lab:
 
 **Estimated time:** 30 minutes
 
-> **Draft:** This lab is new and has not been run in this environment yet. If a step behaves differently, tell the trainer.
-
 **Goal:** A second app **Employee Client** gets the scope `Employees.Read` on your API, Alex Wilber gets a token for it, and the token proves it: `aud` is your API, `scp` is your scope.
 
 **Why:** Lab 3.3 only defined what could be granted. Here the first real permission is created, for the most common case: an app acting on behalf of a person. And you see the one artifact where every configuration decision ends up – the access token. When something fails in production, a decoded token tells you in seconds whether the configuration or the application is wrong.

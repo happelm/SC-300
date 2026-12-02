@@ -142,7 +142,7 @@ Mention these where they fit – none of them breaks a lab.
 - An authentication-flows policy that targets *All resources* also hits device registration since September 2024 – exclude **Device Registration Service**.
 - Protected actions need the policy **On**; in report-only the step-up is never satisfied and the user loops.
 - Password change as risk remediation only works for users who can do MFA.
-- Lab 2.5: `Import-CABaseline.ps1` was tested offline and against a mocked Graph only – run it once against a fresh GoDeploy tenant before the course. The baseline's CA004 has no Device Registration Service exclusion; that difference to `LAB202` is a planned discussion point, not a bug in our lab.
+- Lab 2.5: The baseline's CA004 has no Device Registration Service exclusion; that difference to `LAB202` is a planned discussion point, not a bug in our lab.
 - Our own lab policies are named `LAB201`–`LAB204` so they cannot be confused with the baseline's `CA201`–`CA204`.
 
 ## Day 3 – Workload identities and apps

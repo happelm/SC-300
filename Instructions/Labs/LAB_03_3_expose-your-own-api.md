@@ -9,8 +9,6 @@ lab:
 
 **Estimated time:** 25 minutes
 
-> **Draft:** This lab is new and has not been run in this environment yet. If a step behaves differently, tell the trainer.
-
 **Goal:** An app registration **Employee API** defines an application ID URI, two delegated scopes with different consent rules, and one app role for background services – and you can show all three in the manifest.
 
 **Why:** Microsoft lab 19 creates a scope that no client ever requests, and calls scopes "application permissions" – they are not. This lab and the next two build one chain: here the resource defines what can be granted, in Lab 3.4 a user-facing client gets a scope, in Lab 3.5 a background service gets an app role. Graph hides the resource side from you; with your own API you see cause and effect in one tenant.

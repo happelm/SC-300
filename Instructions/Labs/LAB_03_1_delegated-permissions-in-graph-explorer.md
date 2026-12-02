@@ -9,8 +9,6 @@ lab:
 
 **Estimated time:** 30 minutes
 
-> **Draft:** This lab is new and has not been run in this environment yet. If a step behaves differently, tell the trainer.
-
 **Goal:** As Alex Wilber, change your own mobile phone number through Microsoft Graph, fail to change your own job title – and explain why the second call fails although the app has the permission.
 
 **Why:** This is the permission model without any code and without your own app registration. Graph Explorer is a Microsoft multitenant app; its first use only creates a service principal in your tenant. Everything you see here – scopes, consent, the token, the 403 – applies one to one to every app your users sign in to.

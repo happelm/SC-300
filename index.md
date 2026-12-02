@@ -15,7 +15,7 @@ Hosted tenant, the two lab users, two browser identities, Graph Explorer and Gra
 
 | Lab | Title | Time |
 |---|---|---|
-| 0.1 | [Set up your lab](Instructions/Labs/LAB_00_1_set-up-your-lab.html) (draft) | 20 min |
+| 0.1 | [Set up your lab](Instructions/Labs/LAB_00_1_set-up-your-lab.html) | 20 min |
 
 ## Day 1 – Identities and external users
 
@@ -24,11 +24,11 @@ Users, groups and roles, administrative units, licensing, B2B collaboration, cro
 | Lab | Title | Time |
 |---|---|---|
 | MS 01 | [Manage user roles](https://microsoftlearning.github.io/SC-300-Identity-and-Access-Administrator/Instructions/Labs/Lab_01_ManageUserRoles.html) (Microsoft) | 30 min |
-| 1.1 | [Scope an admin role with an administrative unit](Instructions/Labs/LAB_01_1_scope-an-admin-role-with-an-administrative-unit.html) (draft) | 25 min |
+| 1.1 | [Scope an admin role with an administrative unit](Instructions/Labs/LAB_01_1_scope-an-admin-role-with-an-administrative-unit.html) | 25 min |
 | MS 03 | [Assign licenses using group membership](https://microsoftlearning.github.io/SC-300-Identity-and-Access-Administrator/Instructions/Labs/Lab_03_AssignLicensesToUsersByGroupMembershipAAD.html) (Microsoft) | 20 min |
 | MS 04 | [Configure external collaboration settings](https://microsoftlearning.github.io/SC-300-Identity-and-Access-Administrator/Instructions/Labs/Lab_04_ConfigureExternalCollaborationSettings.html) (Microsoft) | 15 min |
-| 1.2 | [Invite a guest without the invitation email](Instructions/Labs/LAB_01_2_invite-a-guest-without-the-invitation-email.html) (draft) | 25 min |
-| 1.3 | [Google federation (Microsoft lab 06 with notes)](Instructions/Labs/LAB_01_3_google-federation-notes.html) (draft) | 40 min |
+| 1.2 | [Invite a guest without the invitation email](Instructions/Labs/LAB_01_2_invite-a-guest-without-the-invitation-email.html) | 25 min |
+| 1.3 | [Google federation (Microsoft lab 06 with notes)](Instructions/Labs/LAB_01_3_google-federation-notes.html) | 40 min |
 | MS 02 | [Working with tenant properties](https://microsoftlearning.github.io/SC-300-Identity-and-Access-Administrator/Instructions/Labs/Lab_02_WorkingWithTenantProperties.html) (Microsoft), optional | 15 min |
 | MS 07 | [Add hybrid identity with Microsoft Entra Connect](https://microsoftlearning.github.io/SC-300-Identity-and-Access-Administrator/Instructions/Labs/Lab_07_AddHybridIdentityWithAzureADConnect.html) (Microsoft), trainer demo | – |
 
@@ -38,13 +38,13 @@ Authentication methods and strengths, Temporary Access Pass and passkeys, SSPR, 
 
 | Lab | Title | Time |
 |---|---|---|
-| 2.1 | [From password to passkey with a Temporary Access Pass](Instructions/Labs/LAB_02_1_from-password-to-passkey-with-a-temporary-access-pass.html) (draft) | 35 min |
+| 2.1 | [From password to passkey with a Temporary Access Pass](Instructions/Labs/LAB_02_1_from-password-to-passkey-with-a-temporary-access-pass.html) | 35 min |
 | MS 09 | [Configure self-service password reset](https://microsoftlearning.github.io/SC-300-Identity-and-Access-Administrator/Instructions/Labs/Lab_09_ConfigureAndDeploySelfServicePasswordReset.html) (Microsoft) | 25 min |
 | MS 13 | [Implement and test a Conditional Access policy](https://microsoftlearning.github.io/SC-300-Identity-and-Access-Administrator/Instructions/Labs/Lab_13_ImplementAndTestAConditionalAccessPolicy.html) (Microsoft) | 30 min |
-| 2.2 | [Block device code flow without breaking operations](Instructions/Labs/LAB_02_2_block-device-code-flow-without-breaking-operations.html) (draft) | 35 min |
-| 2.3 | [Authentication context and protected actions](Instructions/Labs/LAB_02_3_authentication-context-and-protected-actions.html) (draft) | 40 min |
-| 2.4 | [Trigger and remediate user risk](Instructions/Labs/LAB_02_4_trigger-and-remediate-user-risk.html) (draft) | 30 min |
-| 2.5 | [Deploy a Conditional Access baseline in report-only](Instructions/Labs/LAB_02_5_deploy-a-conditional-access-baseline.html) (draft) | 50 min |
+| 2.2 | [Block device code flow without breaking operations](Instructions/Labs/LAB_02_2_block-device-code-flow-without-breaking-operations.html) | 35 min |
+| 2.3 | [Authentication context and protected actions](Instructions/Labs/LAB_02_3_authentication-context-and-protected-actions.html) | 40 min |
+| 2.4 | [Trigger and remediate user risk](Instructions/Labs/LAB_02_4_trigger-and-remediate-user-risk.html) | 30 min |
+| 2.5 | [Deploy a Conditional Access baseline in report-only](Instructions/Labs/LAB_02_5_deploy-a-conditional-access-baseline.html) | 50 min |
 | MS 12 | [Manage smart lockout values](https://microsoftlearning.github.io/SC-300-Identity-and-Access-Administrator/Instructions/Labs/Lab_12_ManageAzureADSmartLockoutValues.html) (Microsoft), if time permits | 10 min |
 
 ## Day 3 – Workload identities and apps
@@ -53,11 +53,11 @@ Delegated and application permissions, consent, app registrations, exposing an A
 
 | Lab | Title | Time |
 |---|---|---|
-| 3.1 | [Delegated permissions in Graph Explorer](Instructions/Labs/LAB_03_1_delegated-permissions-in-graph-explorer.html) (draft) | 30 min |
-| 3.2 | [Your own single-page app](Instructions/Labs/LAB_03_2_your-own-single-page-app.html) (draft) | 40 min |
-| 3.3 | [Expose your own API](Instructions/Labs/LAB_03_3_expose-your-own-api.html) (draft) | 25 min |
-| 3.4 | [Client app with delegated access to your API](Instructions/Labs/LAB_03_4_client-app-with-delegated-access.html) (draft) | 25 min |
-| 3.5 | [Daemon access with an app role](Instructions/Labs/LAB_03_5_daemon-access-with-an-app-role.html) (draft) | 55 min |
+| 3.1 | [Delegated permissions in Graph Explorer](Instructions/Labs/LAB_03_1_delegated-permissions-in-graph-explorer.html) | 30 min |
+| 3.2 | [Your own single-page app](Instructions/Labs/LAB_03_2_your-own-single-page-app.html) | 40 min |
+| 3.3 | [Expose your own API](Instructions/Labs/LAB_03_3_expose-your-own-api.html) | 25 min |
+| 3.4 | [Client app with delegated access to your API](Instructions/Labs/LAB_03_4_client-app-with-delegated-access.html) | 25 min |
+| 3.5 | [Daemon access with an app role](Instructions/Labs/LAB_03_5_daemon-access-with-an-app-role.html) | 55 min |
 | MS 16 | [Azure Key Vault and managed identities](https://microsoftlearning.github.io/SC-300-Identity-and-Access-Administrator/Instructions/Labs/Lab_16_UsingAzureKeyVaultForManagedIdentities.html) (Microsoft) – the top of the credential order after 3.5 | 25 min |
 | 3.6 | [Delegate app credential management with a custom role](Instructions/Labs/LAB_03_6_delegate-app-credential-management.html) (draft) | 40 min |
 | 3.7 | [User consent and the admin consent workflow](Instructions/Labs/LAB_03_7_user-consent-and-the-admin-consent-workflow.html) (draft) | 25 min |

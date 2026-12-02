@@ -9,8 +9,6 @@ lab:
 
 **Estimated time:** 30 minutes
 
-> **Draft:** This lab is new and has not been run in this environment yet. If a step behaves differently, tell the trainer.
-
 **Goal:** You mark Bianca Pisani as compromised, the user-risk policy makes her remediate at the next sign-in, and the risk state changes to remediated.
 
 **Why:** The Microsoft lab 14 creates risk policies but never triggers one – so nobody sees what a user actually experiences. Real detections like anonymous IP or password spray take time to appear. Confirming a user as compromised sets the risk to **High** immediately, which makes the full loop visible in one lab: detection, policy, self-remediation, report.

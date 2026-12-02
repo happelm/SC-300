@@ -9,8 +9,6 @@ lab:
 
 **Estimated time:** 50 minutes
 
-> **Draft:** This lab is new and has not been run in this environment yet. If a step behaves differently, tell the trainer.
-
 **Goal:** Import a complete, community-maintained Conditional Access baseline of 31 policies in report-only mode and read from the sign-in logs what the baseline *would* have blocked.
 
 **Why:** Microsoft lab 13 builds one policy. A real tenant needs a set of policies that covers every user type and every gap – and that set must be readable for the next admin. The baseline by Joey Verlinden, based on Microsoft's Conditional Access framework by Claus Jespersen, is widely used for exactly that. Importing it is the easy part. The skill is the rollout: emergency access first, report-only, evidence from the logs, then switch on policy by policy.

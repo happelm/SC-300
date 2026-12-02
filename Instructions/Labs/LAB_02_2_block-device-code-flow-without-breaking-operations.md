@@ -9,8 +9,6 @@ lab:
 
 **Estimated time:** 35 minutes
 
-> **Draft:** This lab is new and has not been run in this environment yet. If a step behaves differently, tell the trainer.
-
 **Goal:** Device code flow is blocked for everyone except a documented exception group – and you saw the effect in report-only mode before you switched it on.
 
 **Why:** Device code phishing needs no fake website: the attacker starts the flow, sends the victim a code, and the victim enters it on the real `microsoft.com/devicelogin` page and approves MFA. The tokens go to the attacker. Microsoft recommends blocking device code flow wherever possible. But some tools need it – headless setups like Microsoft Tunnel Gateway or Teams Rooms devices – so a blind block breaks operations. This lab is the safe rollout pattern: measure, report-only, exception, enforce.
