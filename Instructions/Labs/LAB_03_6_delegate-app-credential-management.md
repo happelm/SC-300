@@ -34,6 +34,8 @@ An application management policy works on a different axis: not *who* may change
 
 2. **App registrations → Employee Sync → Roles and administrators → App Credential Manager → + Add assignments** – assign Alex Wilber, assignment type **Active**, permanently assigned (PIM defaults to **Eligible** – see Lab 1.1, step 3). Assigning here, inside the app, scopes the role to this one object.
 
+   If the wizard stops with *Expected exactly one role management policy assignment but 0 were found*: PIM has no settings for this new role yet. On the same role page open **Role settings → Edit** and select **Update** without changing anything – that creates the settings. Then **+ Add assignments** works.
+
 3. Test as Alex Wilber at `https://entra.microsoft.com` (wait a few minutes after the assignment):
 
    | Test | Expected |
