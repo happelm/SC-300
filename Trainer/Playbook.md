@@ -176,7 +176,15 @@ Then the client type question: *can this app keep a secret from the person runni
    - Break it on purpose: run the workflow from another branch – `AADSTS700213` (no matching federated identity record). The subject is the trust boundary.
    - Two traps: the subject is matched **case-sensitively** (`repo:Happelm/…` ≠ `repo:happelm/…`), and a freshly added federated credential can take a few minutes to replicate – the first run may fail with `AADSTS70021`. Set it up before the session.
    - Message: this is free and is what every pipeline that still uses a stored secret should move to. For Azure resources the `azure/login` action does the same two calls.
-5. *Error messages with AI* – paste an `AADSTS` error into Claude and let it explain cause and fix; then verify against the error code reference. Good moment for "AI as sparring partner, not oracle": ask it to generate a Graph script with permission GUIDs and check the GUIDs with `Find-MgGraphPermission`.
+5. *The SPA from Lab 3.2 behind Application Proxy* (~15 min, after Lab 3.2 or with the App Proxy slides). Tested on a GoDeploy VM: the same SPA, reachable from outside, with SSO.
+   - On the VM that runs `serve -l 3000`: **Entra ID → Enterprise apps → Application proxy → Download connector service**, install and register the connector.
+   - **Enterprise apps → + New application → Add an on-premises application**: name `ProxySPAApp`, internal URL `http://localhost:3000/`, pre-authentication **Microsoft Entra ID**. The external URL becomes `https://proxyspaapp-<tenant>.msappproxy.net`.
+   - **Grant admin consent** for `User.Read` on the new enterprise app (**Permissions**). Since 30 June 2026 App Proxy no longer does this on creation. And **Users and groups** → assign Alex Wilber, because App Proxy apps have **Assignment required = Yes**.
+   - Open the external URL as Alex Wilber in an **InPrivate window**. First error: *Need admin approval* with no way to request it. Cause: the missing admin consent above. With assignment required, users can never consent themselves, and without the admin consent workflow (Lab 3.7) there is no request button.
+   - Second error after the page loads: `AADSTS50011` – the redirect URI `https://proxyspaapp-<tenant>.msappproxy.net` is missing in **SC300 SPA Demo** (the client ID in the message is the SPA, not the proxy app). Fix: **App registrations → SC300 SPA Demo → Authentication → Single-page application → Add URI**, exactly as in the message, without a trailing slash (`window.location.origin` has none). Keep `http://localhost:3000`.
+   - Result: two sign-ins – first App Proxy pre-authentication against `ProxySPAApp`, then MSAL against `SC300 SPA Demo` – and the second one runs silently through SSO.
+   - Message: two apps, two service principals, two consents. Admin consent lets the **app** in, assignment lets the **user** in – different things. App Proxy protects the door; the SPA still signs in on its own and needs its own redirect URI.
+6. *Error messages with AI* – paste an `AADSTS` error into Claude and let it explain cause and fix; then verify against the error code reference. Good moment for "AI as sparring partner, not oracle": ask it to generate a Graph script with permission GUIDs and check the GUIDs with `Find-MgGraphPermission`.
 
 **Day 3 labs and the skills outline** – useful when someone asks why we leave the Microsoft lab guide:
 
@@ -193,7 +201,7 @@ Then the client type question: *can this app keep a secret from the person runni
 **Known issues**
 
 - `aboutMe`, `skills`, `interests` are SharePoint user profile attributes, not directory attributes – they often fail on `v1.0` for reasons that have nothing to do with permissions. Use `mobilePhone` for write tests.
-- `AADSTS9002326` (*cross-origin token redemption is permitted only for the Single-Page Application client type*) – the redirect URI is under **Web** instead of **SPA**. Shows up the moment someone publishes the SPA behind Application Proxy and adds the new URL to the wrong platform.
+- `AADSTS9002326` (*cross-origin token redemption is permitted only for the Single-Page Application client type*) – the redirect URI is under **Web** instead of **SPA**. Shows up the moment someone publishes the SPA behind Application Proxy (demo 5) and adds the new URL to the wrong platform.
 - `npx serve` fails with *could not determine executable to run* on fresh Node installs – install `serve` globally.
 - The SPA demo shows a clear message for the usual setup errors (placeholder IDs, `file://`, MSAL not loaded). If a participant reports "nothing happens on sign-in", open the browser console.
 - `Update-MgUser` with the application permission `User.ReadWrite.All` fails with 403 for users that hold admin roles – make sure Alex Wilber has no role assignment left (Lab 3.5, Part D).
