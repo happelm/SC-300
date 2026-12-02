@@ -102,6 +102,8 @@ A secret is a password: whoever copies it is the app. With a certificate only th
     Disconnect-MgGraph
     ```
 
+    The `Get-MgUser` right after the update often still shows the old job title – the change needs a few seconds to replicate. Wait a moment and run that line again (before `Disconnect-MgGraph`), or check **Users → Alex Wilber → Properties**.
+
 13. **Entra ID → Monitoring & health → Sign-in logs → Service principal sign-ins** – find the sign-in of `Employee Sync`. **Client credential type** shows **Client secret** for Part B and C and **Client assertion** (certificate) for Part D.
 
 ### Checkpoint
