@@ -25,7 +25,7 @@ The lab uses device code flow because it needs no redirect URI, no web server an
 
 1. **App registrations → + New registration** – `Employee Client`, single tenant, no redirect URI. Note the client ID.
 
-2. **Authentication → Advanced settings → Allow public client flows → Yes → Save.** The script uses device code flow, which needs a public client. Without this switch the token request fails with `AADSTS7000218`.
+2. **Authentication → Settings → Allow public client flows → Yes → Save.** The script uses device code flow, which needs a public client. Without this switch the token request fails with `AADSTS7000218`.
 
 3. **API permissions → + Add a permission → APIs my organization uses → Employee API → Delegated permissions** → `Employees.Read` → **Add permissions**.
 
