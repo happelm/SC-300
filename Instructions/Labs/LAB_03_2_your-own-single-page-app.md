@@ -57,12 +57,12 @@ lab:
 
 6. Open `http://localhost:3000` in an **InPrivate window**. Press **F12 → Network**, tick **Keep log**. Then **Sign in** as Alex Wilber and accept the consent page.
 
-7. See PKCE at work – in the **Network** tab, filter for `login.microsoftonline.com`:
+7. See PKCE at work – in the **Network** tab, type `authorize` and then `token` into the filter box:
 
    | Request | Look for | Meaning |
    |---|---|---|
-   | `…/oauth2/v2.0/authorize?…` (the redirect to the sign-in page) | `code_challenge=…` and `code_challenge_method=S256` | The app sends only a **hash** of a random value |
-   | `…/oauth2/v2.0/token` (POST, after the sign-in) → **Payload** | `code_verifier=…`, `grant_type=authorization_code`, **no** `client_secret` | The app now reveals the random value itself |
+   | The **first** `authorize?client_id=…` entry (type **document**) → tab **Payload** → *Query String Parameters* | `code_challenge` and `code_challenge_method: S256` | The app sends only a **hash** of a random value |
+   | `token` (POST, type **fetch**, after the sign-in) → tab **Payload** → *Form Data* | `code_verifier=…`, `grant_type=authorization_code`, **no** `client_secret` | The app now reveals the random value itself |
 
 
 8. **Load profile**, change the mobile phone, **Save** (expect 204). Then **Try PATCH jobTitle** (expect 403).
