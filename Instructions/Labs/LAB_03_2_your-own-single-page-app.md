@@ -55,7 +55,7 @@ lab:
    serve -l 3000
    ```
 
-6. Open `http://localhost:3000` in the user browser. Press **F12 → Network**, tick **Preserve log**. Then **Sign in** as Alex Wilber and accept the consent page.
+6. Open `http://localhost:3000` in an InPrivate window. Press **F12 → Network**, tick **Preserve log**. Then **Sign in** as Alex Wilber and accept the consent page.
 
 7. See PKCE at work – in the **Network** tab, filter for `login.microsoftonline.com`:
 

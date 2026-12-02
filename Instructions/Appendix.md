@@ -7,7 +7,7 @@ title: 'Appendix – Conventions, objects, error codes'
 ## Conventions
 
 - **Bianca Pisani** and **Alex Wilber** are the built-in users of the own labs ([Lab 0.1](Labs/LAB_00_1_set-up-your-lab.html)). Bianca becomes passwordless and later privileged; Alex stays a standard user.
-- **Admin browser** – your normal browser, signed in as `admin@WWLx…`. **User browser** – a separate Edge profile or an InPrivate window for Bianca or Alex.
+- **Admin** – your normal browser window, signed in as `admin@WWLx…`. **Bianca or Alex** – always an **InPrivate window** (`Ctrl+Shift+N`). Close all InPrivate windows to switch user.
 - In Graph Explorer, set the method in the drop-down left of the URL box, clear the URL box and paste only the URL from the lab. Values in `{braces}` or `<angle brackets>` are placeholders.
 
 ## Objects created in the own labs

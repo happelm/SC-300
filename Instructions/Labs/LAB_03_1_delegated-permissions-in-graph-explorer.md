@@ -31,7 +31,7 @@ The lab VM is new again on Day 3. The labs of today need the lab files (`entra-s
 
 ### Part B – Read
 
-Use the **user browser**, signed in as Alex Wilber.
+Use an **InPrivate window**, signed in as Alex Wilber.
 
 2. Open `https://aka.ms/ge` and sign in as Alex Wilber. Method **GET**, version **v1.0**:
 

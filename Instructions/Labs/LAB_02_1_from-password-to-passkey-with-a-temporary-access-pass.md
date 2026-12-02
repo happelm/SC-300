@@ -33,7 +33,7 @@ Switch **Enhanced mode** of the lab VM **off** before you start. Enhanced mode i
 
 4. On the lab VM: **Settings → Accounts → Sign-in options → PIN (Windows Hello) → Set up** – confirm with the password of the local VM account and choose a PIN. Without a Windows Hello PIN, Windows can't store a passkey on the VM and only offers a USB security key.
 
-5. In the user browser (sign out first), go to `https://aka.ms/mysecurityinfo` and sign in as Bianca Pisani. Choose **Use a Temporary Access Pass** instead of the password.
+5. In a new InPrivate window, go to `https://aka.ms/mysecurityinfo` and sign in as Bianca Pisani. Choose **Use a Temporary Access Pass** instead of the password.
 
    If a page **Let's keep your account secure** appears right after the sign-in, that is Microsoft's registration campaign – you can follow it and choose this Windows device, the result is the same. Otherwise continue with the next step.
 

@@ -31,7 +31,7 @@ Requires Lab 2.2 and Lab 2.3. Run Microsoft lab 26 first if you have not used PI
 
 2. **Microsoft Entra roles → Assignments → + Add assignments** – role **User Administrator**, member Bianca Pisani, assignment type **Eligible**.
 
-3. As Bianca Pisani (user browser): `https://myaccess.microsoft.com` or **ID Governance → Privileged Identity Management → My roles** → **User Administrator → Activate**. Enter a justification.
+3. As Bianca Pisani (InPrivate window): `https://myaccess.microsoft.com` or **ID Governance → Privileged Identity Management → My roles** → **User Administrator → Activate**. Enter a justification.
 
 4. Complete the step-up with the passkey. Wait until the role shows as **Active**, then sign out and in again.
 

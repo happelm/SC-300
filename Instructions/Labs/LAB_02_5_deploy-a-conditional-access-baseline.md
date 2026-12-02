@@ -91,7 +91,7 @@ The exported policies contain the object IDs of the author's tenant. The script 
 
 ### Part D – What would have happened
 
-7. Generate sign-ins: in the user browser, sign in as Alex Wilber at `https://myapplications.microsoft.com` and open Outlook on the web. Then sign in as Bianca Pisani.
+7. Generate sign-ins: in an InPrivate window, sign in as Alex Wilber at `https://myapplications.microsoft.com` and open Outlook on the web. Then sign in as Bianca Pisani.
 
 8. As admin: **Monitoring & health → Sign-in logs** → open the sign-in of Alex Wilber → tab **Report-only**. Every baseline policy is listed with its result:
 

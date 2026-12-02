@@ -42,7 +42,7 @@ The lab uses device code flow because it needs no redirect URI, no web server an
        -Scope "api://<client-id of Employee API>/Employees.Read"
    ```
 
-   Sign in as Alex Wilber in the user browser, accept the consent page. Watch the `authorization_pending` lines while the script polls.
+   Sign in as Alex Wilber in an InPrivate window, accept the consent page. Watch the `authorization_pending` lines while the script polls.
 
 6. Read the claims the script prints.
 
