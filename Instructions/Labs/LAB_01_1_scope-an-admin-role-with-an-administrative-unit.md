@@ -24,7 +24,7 @@ lab:
 
    Skip the role assignment page for now and create the AU.
 
-2. Open `AU-Sales` → **Users → + Add member** – add **Delia Dennis** and **Pradeep Gupta**. Do **not** add Alex Wilber.
+2. Open `AU-Sales` → **Users → + Add member** – add **Diego Siciliani** and **Pradeep Gupta**. Do **not** add Alex Wilber.
 
    In production the members usually come from a dynamic rule, for example `user.department -eq "Sales"` (**Membership type: Dynamic User** when you create the AU). Static members keep the lab independent of the department values in your tenant.
 
@@ -40,7 +40,7 @@ lab:
 
 4. Check the scope from the user side: **Entra ID → Users →** Bianca Pisani **→ Assigned roles**. The assignment shows the scope `AU-Sales`, not `Directory`.
 
-5. In an **InPrivate window**, sign in as Bianca Pisani at `https://entra.microsoft.com`. Open **Delia Dennis** and select **Reset password**.
+5. In an **InPrivate window**, sign in as Bianca Pisani at `https://entra.microsoft.com`. Open **Diego Siciliani** and select **Reset password**.
 
 6. Still as Bianca Pisani, open Alex Wilber and try **Reset password**.
 
@@ -59,10 +59,10 @@ lab:
 ### Checkpoint
 
 - [ ] Bianca Pisani holds **Helpdesk Administrator** as an **active** assignment scoped to `AU-Sales`
-- [ ] Bianca Pisani can reset the password of Delia Dennis (member of `AU-Sales`)
+- [ ] Bianca Pisani can reset the password of Diego Siciliani (member of `AU-Sales`)
 - [ ] Bianca Pisani cannot reset the password of Alex Wilber (the button is missing or the action fails)
 - [ ] Graph shows the assignment with `directoryScopeId` `/administrativeUnits/...`
 
-**Note:** A Helpdesk Administrator can only reset passwords of users who hold no admin role (or only a limited set of roles). If step 5 fails, check that Delia Dennis holds no role assignment from an earlier lab.
+**Note:** A Helpdesk Administrator can only reset passwords of users who hold no admin role (or only a limited set of roles). If step 5 fails, check that Diego Siciliani holds no role assignment from an earlier lab.
 
 **Why "Restricted management" stays off here:** A restricted management AU also locks out tenant-wide admins – even a Global Administrator cannot change its members unless they hold a role scoped to that AU. Use it for objects that must not be touched by the general IT staff, such as executive accounts. Try it afterwards with a second AU if time permits, and see what the admin loses.
