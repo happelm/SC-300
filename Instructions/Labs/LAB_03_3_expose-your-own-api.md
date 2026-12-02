@@ -29,7 +29,7 @@ An API cannot sensibly decide by itself who may call it – every API would need
 
 The value is in the cut: not one blanket "access to the Employee API", but separate permissions for reading and writing – and for writing every record one that a user cannot grant themselves. Each client later gets exactly what it needs. Background: [Concepts, section 5](../Concepts.html).
 
-![Employee API with application ID URI, two delegated scopes and one app role; Employee Client gets a delegated token with scp, Employee Sync an app-only token with roles](media/expose-api.svg)
+![Analogy: Entra ID is the reception that issues badges, the Employee API is the HR department that only checks badges; a visitor app with Alex gets a delegated badge, a night supplier alone gets an app-only badge](media/expose-api.svg)
 
 1. **App registrations → + New registration** – name `Employee API`, single tenant, **no** redirect URI. An API validates tokens; it never receives a sign-in. Note the client ID.
 
