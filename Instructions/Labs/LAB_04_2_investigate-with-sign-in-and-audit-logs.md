@@ -79,7 +79,7 @@ A query without the matching permission fails with **403 Forbidden**.
 
 - [ ] You found at least one sign-in blocked by a policy you created this week
 - [ ] You found the device code sign-ins from Lab 2.2
-- [ ] You can name the actor of the admin consent from Lab 3.5 and the justification of the PIM activation from Lab 4.1
+- [ ] You can name the actor of the admin consent from Lab 3.5 and the justification of the PIM activation from Microsoft lab 26
 
 **Note:** Sign-in logs are kept for 30 days with P1/P2. For longer retention and for queries across sign-ins and audit events, send the logs to a Log Analytics workspace (**Diagnostic settings**) – Microsoft lab 27 shows the KQL side.
 

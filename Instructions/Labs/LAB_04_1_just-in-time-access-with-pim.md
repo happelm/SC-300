@@ -1,62 +1,95 @@
 ---
-title: 'Lab 4.1 – Just-in-time access with PIM and authentication context'
+title: 'Lab 4.1 – Just-in-time admin access with PIM for Groups'
 lab:
-    title: 'Lab 4.1 – Just-in-time access with PIM and authentication context'
+    title: 'Lab 4.1 – Just-in-time admin access with PIM for Groups'
     module: 'Day 4 – Governance and monitoring'
 ---
 
-# Lab 4.1 – Just-in-time access with PIM and authentication context
+# Lab 4.1 – Just-in-time admin access with PIM for Groups
 
 **Estimated time:** 40 minutes
 
 > **Draft:** This lab is new and has not been run in this environment yet. If a step behaves differently, tell the trainer.
 
-**Goal:** Bianca Pisani activates *User Administrator* only after a fresh passkey sign-in, and Alex Wilber gets the device code exception from Lab 2.2 for one hour – both just in time.
+**Goal:** Alex Wilber gets *User Administrator* only by activating his membership in a group – with a justification, your approval and an end time – and loses it again automatically.
 
-**Why:** Microsoft lab 26 configures PIM with *Require MFA on activation*. That setting accepts an MFA claim the session already has – a token stolen from a signed-in admin activates the role without any new proof. An authentication context on activation brings the full Conditional Access toolbox to that moment: authentication strength, sign-in frequency, device, location. Part B applies the same just-in-time idea to an exception group – the pattern from Lab 2.2 that keeps a risky exception closed by default.
+**Why:** Microsoft lab 26 makes a user eligible for a role directly. In larger tenants the role goes to a **group**, and PIM manages the **membership**: one place for the request, the approval and the review, no matter whether the group carries an Entra role, an Azure role or access to an app. You also see the difference between the two layers: the group holds the role permanently, the person holds the group only just in time.
 
-Requires Lab 2.2 and Lab 2.3. Run Microsoft lab 26 first if you have not used PIM before.
+Needs no earlier lab. Run Microsoft lab 26 first if you have not used PIM before.
 
-### Part A – Role activation with step-up
+```text
+Alex Wilber ──eligible──▶ SC300-UserAdmins-JIT ──active, permanent──▶ User Administrator
+            (PIM for Groups:                     (role assigned to the group)
+             justification, approval, 1 hour)
+```
 
-1. **ID Governance → Privileged Identity Management → Microsoft Entra roles → Settings → User Administrator → Edit**:
+### Part A – The group that carries the role
+
+1. **Entra ID → Groups → New group**:
 
    | Setting | Value |
    |---|---|
-   | Activation maximum duration | 2 hours |
-   | On activation, require | **Microsoft Entra Conditional Access authentication context** → `Phishing-resistant step-up` |
+   | Group type | Security |
+   | Group name | `SC300-UserAdmins-JIT` |
+   | Microsoft Entra roles can be assigned to the group | **Yes** |
+   | Members | none |
+
+   **Yes** is only possible when the group is created. A role-assignable group is protected: only Privileged Role Administrators and Global Administrators can change its members – otherwise any Groups Administrator could make themselves User Administrator.
+
+2. **Roles & admins → User Administrator → + Add assignments** – select the group `SC300-UserAdmins-JIT`, assignment type **Active**, **permanently assigned**. The group holds the role all the time; it is harmless as long as it has no members.
+
+3. Before the activation, test the starting point: in an **InPrivate window**, sign in as Alex Wilber at `https://entra.microsoft.com` → **Users → Diego Siciliani → Properties → Edit**. Alex Wilber cannot change the job title – same as the 403 in Lab 3.1.
+
+### Part B – Membership just in time
+
+4. **ID Governance → Privileged Identity Management → Groups → Discover groups** – select `SC300-UserAdmins-JIT` → **Manage groups**.
+
+5. Open the group in PIM → **Settings → Member → Edit**:
+
+   | Setting | Value |
+   |---|---|
+   | Activation maximum duration (hours) | **1** |
+   | On activation, require | **None** |
    | Require justification on activation | **Yes** |
+   | Require approval to activate | **Yes** – approver: your admin account |
 
-   **Update.**
+   **Update.** *On activation, require* stays on **None** only because the lab users have no MFA method on this VM. In production choose **Azure MFA** – or, better, an authentication context with a phishing-resistant strength (Lab 2.3).
 
-2. **Microsoft Entra roles → Assignments → + Add assignments** – role **User Administrator**, member Bianca Pisani, assignment type **Eligible**.
+6. **Assignments → + Add assignments** – role **Member**, select Alex Wilber, assignment type **Eligible**, end date after the course.
 
-3. As Bianca Pisani (**InPrivate window**): `https://myaccess.microsoft.com` or **ID Governance → Privileged Identity Management → My roles** → **User Administrator → Activate**. Enter a justification.
+### Part C – Request, approve, use
 
-4. Complete the step-up with the passkey. Wait until the role shows as **Active**, then sign out and in again.
+7. As Alex Wilber (**InPrivate window**): `https://myaccess.microsoft.com` → **Privileged Identity Management → My roles → Groups** (or **ID Governance → Privileged Identity Management → My roles → Groups** in the admin center). `SC300-UserAdmins-JIT` → **Activate** → justification `Reset job titles for reorg` → **Activate**. The request is **Pending approval**.
 
-5. As Bianca Pisani, change the job title of Alex Wilber in **Users**. This is the call that failed in Lab 3.1.
+8. As admin: **Privileged Identity Management → Approve requests → Groups** – open the request, read the justification, **Approve** with a comment.
 
-### Part B – An exception group just in time
+9. As Alex Wilber: **My roles → Groups → Active assignments** shows the membership with its end time. Sign out and in again – the new role comes with the next token.
 
-6. **Privileged Identity Management → Groups → Discover groups** – select `SC300-DeviceCode-Exception` → **Manage groups**.
+10. Repeat the test from step 3: **Diego Siciliani → Properties → Edit** → change the job title → **Save**. It works now.
 
-7. Open the group in PIM → **Settings → Member → Edit** – activation maximum duration **1 hour**, require justification **Yes** → **Update**.
+11. As admin: **Groups → SC300-UserAdmins-JIT → Members** – Alex Wilber is a member. **Users → Alex Wilber → Assigned roles** – *User Administrator*, through the group.
 
-8. **Assignments → + Add assignments** – role **Member**, Alex Wilber, **Eligible**.
+### Part D – The evidence
 
-9. As Alex Wilber: **My roles → Groups** → activate the membership with justification `Install Tunnel Gateway`.
+12. **Privileged Identity Management → Groups → SC300-UserAdmins-JIT → Audit** (or **My audit** as Alex Wilber) – request, approval with your comment, activation, and later the automatic end.
 
-10. Repeat the device code sign-in from Lab 2.2, Part B. It works.
+13. The same in Graph Explorer, method **GET** – needs `PrivilegedAssignmentSchedule.Read.AzureADGroup` (**Modify permissions → Consent**). The group's object ID is on **Groups → SC300-UserAdmins-JIT → Overview**:
 
-11. **Groups → SC300-DeviceCode-Exception → Members** – Alex Wilber is a member; the PIM assignment shows the end time.
+    ```text
+    https://graph.microsoft.com/v1.0/identityGovernance/privilegedAccess/group/assignmentScheduleRequests?$filter=groupId eq '{object ID of the group}'&$select=createdDateTime,principalId,action,status,justification
+    ```
+
+    `action` **selfActivate** is Alex Wilber's request, **adminAssign** your eligible assignment from step 6.
 
 ### Checkpoint
 
-- [ ] Activation of User Administrator required a fresh passkey sign-in, although Bianca Pisani was already signed in
-- [ ] Bianca Pisani, with the active role, could change `jobTitle` of Alex Wilber
-- [ ] Alex Wilber is a member of `SC300-DeviceCode-Exception` only while the activation runs
+- [ ] Before the activation Alex Wilber could not change a job title; after it, he could
+- [ ] The activation needed a justification and your approval
+- [ ] Alex Wilber is a member of `SC300-UserAdmins-JIT` only while the activation runs, and holds *User Administrator* through it
+- [ ] Audit and Graph show request, approval and justification
 
-**Note:** **PIM → Audit history** and **Entra ID → Audit logs** show activation, justification and the automatic removal at the end – the evidence an auditor wants for every exception.
+**Note:** After one hour the membership – and with it the role – ends without anyone doing anything. Sessions that already have a token keep it until it expires; for an emergency revoke, end the activation in PIM **and** select **Revoke sessions** on the user.
 
-**Why not leave the exception group permanent:** A member of the exception group may use device code flow for any app and any resource. A one-hour, justified, logged activation shrinks that window to the moment it is needed.
+**PIM for roles or PIM for Groups?** Eligible directly on the role (Microsoft lab 26) is fine for a few admins. A group scales: one approval flow for many people, the same group can also carry Azure roles (Microsoft lab 11) and app access, and an access review on the group covers everything it grants. The price is the extra layer – an admin who reads only **Assigned roles** must look at the group to understand where the role comes from.
+
+**The same pattern for exceptions:** If you did Lab 2.2, manage `SC300-DeviceCode-Exception` the same way – Discover, Member settings, Alex Wilber **Eligible**. The exception group is then empty by default and filled for one hour, with a justification, when someone really needs device code flow.

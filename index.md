@@ -75,7 +75,7 @@ Entitlement management, access reviews, terms of use, PIM for roles and groups, 
 | MS 25 | [Access reviews for internal and external users](https://microsoftlearning.github.io/SC-300-Identity-and-Access-Administrator/Instructions/Labs/Lab_25_CreatingAccessReviewsForUsers.html) (Microsoft) | 20 min |
 | MS 23 | [Terms of use and acceptance reporting](https://microsoftlearning.github.io/SC-300-Identity-and-Access-Administrator/Instructions/Labs/Lab_23_AddTermsOfUseAcceptanceReporting.html) (Microsoft) | 25 min |
 | MS 26 | [PIM for Microsoft Entra roles](https://microsoftlearning.github.io/SC-300-Identity-and-Access-Administrator/Instructions/Labs/Lab_26_ConfigurePrivilegedIdentityManagementForAADRoles.html) (Microsoft) | 30 min |
-| 4.1 | [Just-in-time access with PIM and authentication context](Instructions/Labs/LAB_04_1_just-in-time-access-with-pim.html) (draft) | 40 min |
+| 4.1 | [Just-in-time admin access with PIM for Groups](Instructions/Labs/LAB_04_1_just-in-time-access-with-pim.html) (draft) | 40 min |
 | MS 11 | [Assign Azure resource roles in PIM](https://microsoftlearning.github.io/SC-300-Identity-and-Access-Administrator/Instructions/Labs/Lab_11_AssignAzureResourceRolesInPrivilegedIdentityManagement.html) (Microsoft) | 20 min |
 | MS 24 | [Lifecycle of external users](https://microsoftlearning.github.io/SC-300-Identity-and-Access-Administrator/Instructions/Labs/Lab_24_ManageTheLifecycleOfExternalUsersInAADIdentityGovernanceSettings%20.html) (Microsoft), optional | 10 min |
 | 2.4 | [Trigger and remediate user risk](Instructions/Labs/LAB_02_4_trigger-and-remediate-user-risk.html) – if not done on Day 2 | 30 min |

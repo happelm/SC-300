@@ -29,8 +29,8 @@ lab:
 
    | User | Role in the own labs |
    |---|---|
-   | **Bianca Pisani** | Becomes passwordless (Lab 2.1) and later gets admin roles just in time (Lab 4.1) |
-   | **Alex Wilber** | Stays a standard user – the person policies and permissions are tested against |
+   | **Bianca Pisani** | Becomes passwordless (Lab 2.1) and gets a scoped admin role (Lab 1.1) |
+   | **Alex Wilber** | Standard user – the person policies and permissions are tested against; admin only just in time (Lab 4.1) |
 
    Use the user password provided by your lab environment.
 

@@ -15,20 +15,21 @@ title: 'Appendix – Conventions, objects, error codes'
 | Object | Type | Lab | Used again in |
 |---|---|---|---|
 | `AU-Sales` | Administrative unit | 1.1 | – |
-| `SC300-Passwordless` | Security group (Bianca Pisani) | 2.1 | 2.3, 2.4, 4.1 |
-| `SC300-DeviceCode-Exception` | Security group, empty by default | 2.2 | 3.4, 4.1 |
+| `SC300-Passwordless` | Security group (Bianca Pisani) | 2.1 | 2.3, 2.4 |
+| `SC300-DeviceCode-Exception` | Security group, empty by default | 2.2 | 3.4, 4.1 (optional) |
 | `LAB201 – Phishing-resistant MFA – SC300-Passwordless` | Conditional Access policy | 2.1 | 2.3 |
-| `LAB202 – Block device code flow` | Conditional Access policy | 2.2 | 3.4, 4.1 |
-| `LAB203 – Step-up c1 – phishing-resistant` | Conditional Access policy | 2.3 | 4.1 |
+| `LAB202 – Block device code flow` | Conditional Access policy | 2.2 | 3.4 |
+| `LAB203 – Step-up c1 – phishing-resistant` | Conditional Access policy | 2.3 | – |
 | `LAB204 – High user risk – require risk remediation` | Conditional Access policy | 2.4 | – |
 | `CA000`–`CA404` (31 policies), `… - Exclude` groups, `ALLOWED COUNTRIES` | Conditional Access baseline, report-only | 2.5 | 4.2 |
-| `Phishing-resistant step-up` (`c1`) | Authentication context | 2.3 | 4.1 |
+| `Phishing-resistant step-up` (`c1`) | Authentication context | 2.3 | – |
 | `SC300 SPA Demo` | App registration (SPA) | 3.2 | 3.7 |
 | `Employee API` | App registration (resource) | 3.3 | 3.4, 3.5, 3.6 |
 | `Employee Client` | App registration (public client) | 3.4 | – |
 | `Employee Sync` | App registration (daemon) – secret, certificate `CN=Employee Sync`, Graph `User.ReadWrite.All` | 3.5 | 3.6, 4.2 |
 | `App Credential Manager` | Custom role | 3.6 | – |
 | *Block password addition* for `Employee Sync` | Application management policy | 3.6 | – |
+| `SC300-UserAdmins-JIT` | Role-assignable security group, *User Administrator* active; Alex Wilber eligible member via PIM | 4.1 | – |
 | `Risk Tester` (`risk.tester`) | User without MFA | 4.3 | – |
 | `LAB205 – Medium and high sign-in risk – require MFA` | Conditional Access policy | 4.3 | – |
 
@@ -36,8 +37,8 @@ title: 'Appendix – Conventions, objects, error codes'
 
 - Lab 2.3 and 2.4 need the passkey of Bianca Pisani from Lab 2.1.
 - **Before the Microsoft terms of use lab (Day 4):** remove the protected actions from Lab 2.3. Creating a terms of use page counts as a Conditional Access change and fails otherwise.
-- Keep the baseline from Lab 2.5 in **report-only**. Switched on, `CA205` blocks every unmanaged lab VM and `CA004` blocks the device code flow of Labs 3.4 and 4.1.
-- If `LAB202` is on, device code flow for Alex Wilber needs the exception group (Lab 3.4) – or the just-in-time activation from Lab 4.1.
+- Keep the baseline from Lab 2.5 in **report-only**. Switched on, `CA205` blocks every unmanaged lab VM and `CA004` blocks the device code flow of Lab 3.4.
+- If `LAB202` is on, device code flow for Alex Wilber needs the exception group (Lab 3.4) – or, just in time, the PIM-managed group (Lab 4.1, last note).
 
 ## Error codes you will meet
 

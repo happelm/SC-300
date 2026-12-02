@@ -6,7 +6,7 @@ title: 'Trainer – Day 4'
 
 [← Day 3](Day3.html) · [Trainer playbook](Playbook.html)
 
-**Flow:** entitlement management → access reviews → terms of use → PIM (Microsoft 26) → PIM with authentication context and PIM for Groups (4.1) → external user lifecycle → ID Protection: user risk (2.4, if skipped on Day 2) and sign-in risk from Tor (4.3) → logs and Graph (4.2) → Secure Score.
+**Flow:** entitlement management → access reviews → terms of use → PIM (Microsoft 26) → PIM for Groups with approval (4.1) → external user lifecycle → ID Protection: user risk (2.4, if skipped on Day 2) and sign-in risk from Tor (4.3) → logs and Graph (4.2) → Secure Score.
 
 Monitoring is the lever for extra time on Day 4: 2.4 and 4.3 together are about 80 minutes, and 4.3 has a built-in wait of 10–15 minutes – start it before a break or run 4.2 in the gap.
 

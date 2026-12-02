@@ -85,7 +85,7 @@ Each participant gets a hosted Microsoft 365 E5 tenant (`WWLx…onmicrosoft.com`
 | 23 Terms of use | Keep | Remove protected actions first (see known issues) |
 | 24 External user lifecycle | Optional | Short |
 | 25 Access reviews | Keep | Good |
-| 26 PIM for roles | Keep, extend → 4.1 | Uses *Require MFA on activation*; authentication context is the better answer |
+| 26 PIM for roles | Keep, extend → 4.1 | Eligible directly on the role; 4.1 adds PIM for Groups with approval – the pattern for larger tenants. Authentication context on activation: trainer demo (Day 4) |
 | 27 Sentinel KQL | Keep | Azure subscription in GoDeploy; needs a Log Analytics workspace |
 | 28 Identity Secure Score | Keep | Short closing lab |
 
