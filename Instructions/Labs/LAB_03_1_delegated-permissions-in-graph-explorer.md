@@ -69,13 +69,18 @@ Use an **InPrivate window**, signed in as Alex Wilber.
 
    And even if an admin granted it, the `jobTitle` PATCH would still fail for Alex – see *Why the 403* below.
 
-8. Tab **Access token** → copy the token → open `https://jwt.ms` and paste it. Find `aud`, `appid`, `scp`.
+8. Tab **Access token** → copy the token → open `https://jwt.ms` and paste it. Look at three claims:
+
+   | Claim | Value | Meaning |
+   |---|---|---|
+   | `aud` | `https://graph.microsoft.com` or `00000003-0000-0000-c000-000000000000` | The API the token is for – Microsoft Graph. Graph rejects any token with another audience. |
+   | `appid` | `de8bc8b5-d9f9-48b1-a8ad-b748da725064` | The client that requested the token – Graph Explorer, an app registered in a Microsoft tenant, not in yours. |
+   | `scp` | e.g. `openid profile User.Read User.ReadWrite email` | The delegated scopes Alex consented to. `User.ReadWrite.All` is missing – no admin approved it. And even if it were there, the 403 would stay. |
 
 ### Checkpoint
 
 - [ ] `PATCH mobilePhone` returned **204**, `PATCH jobTitle` returned **403**
 - [ ] You saw **Need admin approval** for `User.ReadWrite.All` and can explain why a bigger scope would not fix the 403 for Alex Wilber anyway
-- [ ] In the token, `appid` is the Graph Explorer, not an app of your tenant
 
 **Why the 403:** With delegated permissions the app acts *as the user*. The effective right is the **intersection** of the app's scope and what the user may do in the directory. A standard user may edit `mobilePhone` on their own account, but not `jobTitle` – that is an organizational attribute. The scope can be as big as you like; the user side of the intersection stays empty. With an admin role such as User Administrator the same call succeeds. With application permissions (Lab 3.5) there is no user at all, so only the scope counts.
 
