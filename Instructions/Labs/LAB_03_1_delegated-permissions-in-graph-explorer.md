@@ -43,13 +43,13 @@ Use an **InPrivate window**, signed in as Alex Wilber.
 
 ### Part C – Write an allowed attribute
 
-3. Tab **Modify permissions** → find `User.ReadWrite` → **Consent**. Accept the consent page.
-
-4. Method **PATCH**, URL `https://graph.microsoft.com/v1.0/me`, **Request body**:
+3. Method **PATCH**, URL `https://graph.microsoft.com/v1.0/me`, **Request body**:
 
    ```json
    { "mobilePhone": "+43 660 1234567" }
    ```
+
+4. Before you run it: tab **Modify permissions**. If it says *Permissions for the query are missing on this tab*, select **Open the permissions panel**, search `User.ReadWrite` and select **Consent**. Accept the consent page. Then **Run query**.
 
    Expected: **204 No Content** – an empty response body is success.
 
@@ -65,7 +65,7 @@ Use an **InPrivate window**, signed in as Alex Wilber.
 
    Expected: **403**, `Authorization_RequestDenied`, *Insufficient privileges*.
 
-7. **Modify permissions** → consent to `User.ReadWrite.All` as well (if the consent page says admin approval is required, stop here – that is already part of the answer). Repeat step 5.
+7. Consent to `User.ReadWrite.All` as well – **Modify permissions** → **Open the permissions panel** → search `User.ReadWrite.All` → **Consent** (if the consent page says admin approval is required, stop here – that is already part of the answer). Run step 6 again.
 
 8. Tab **Access token** → copy the token → open `https://jwt.ms` and paste it. Find `aud`, `appid`, `scp`.
 

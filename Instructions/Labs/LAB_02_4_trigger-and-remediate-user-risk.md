@@ -55,7 +55,7 @@ Real detections such as anonymous IP or password spray appear only after minutes
    { "userIds": [ "<object ID of Bianca Pisani>" ] }
    ```
 
-   Before you select **Run query**: open the tab **Modify permissions**. It lists the permissions for the URL you entered – select **Consent** next to `IdentityRiskyUser.ReadWrite.All`. Then **Run query**.
+   Before you select **Run query**: open the tab **Modify permissions**. It lists the permissions for the URL you entered – select **Consent** next to `IdentityRiskyUser.ReadWrite.All`. Then **Run query**. If the tab says *Permissions for the query are missing on this tab*, select **Open the permissions panel** and search for the permission there.
 
    Expected response: **204 No Content**.
 
