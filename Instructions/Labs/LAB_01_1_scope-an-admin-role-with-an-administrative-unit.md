@@ -44,7 +44,7 @@ lab:
 
 6. Still as Bianca Pisani, open Alex Wilber and try **Reset password**.
 
-7. Back as admin, open Graph Explorer (`https://aka.ms/ge`) and sign in with your admin account. Graph Explorer has no permission to read role assignments yet: select **Modify permissions** (or the profile menu → **Consent to permissions**), search `RoleManagement.Read.Directory` and select **Consent**. Without it the query fails with **403 Forbidden**.
+7. Back as admin, open Graph Explorer (`https://aka.ms/ge`) and sign in with your admin account. Graph Explorer has no permission to read role assignments yet. Enter the URL first, then open the tab **Modify permissions** – it lists the permissions for exactly that URL – and select **Consent** next to `RoleManagement.Read.Directory`. Without it the query fails with **403 Forbidden**.
 
    Method **GET** – list the role assignments of Bianca Pisani (object ID from **Users →** Bianca Pisani **→ Overview**):
 

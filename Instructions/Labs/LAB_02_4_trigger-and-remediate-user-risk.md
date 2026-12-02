@@ -43,7 +43,7 @@ Real detections such as anonymous IP or password spray appear only after minutes
 
 3. Note the object ID of Bianca Pisani: **Users →** Bianca Pisani **→ Overview → Object ID**.
 
-   In Graph Explorer as admin, **Modify permissions** → consent to `IdentityRiskyUser.ReadWrite.All`. Method **POST**, URL:
+   In Graph Explorer as admin, set method **POST** and enter the URL:
 
    ```text
    https://graph.microsoft.com/v1.0/identityProtection/riskyUsers/confirmCompromised
@@ -54,6 +54,8 @@ Real detections such as anonymous IP or password spray appear only after minutes
    ```json
    { "userIds": [ "<object ID of Bianca Pisani>" ] }
    ```
+
+   Before you select **Run query**: open the tab **Modify permissions**. It lists the permissions for the URL you entered – select **Consent** next to `IdentityRiskyUser.ReadWrite.All`. Then **Run query**.
 
    Expected response: **204 No Content**.
 
