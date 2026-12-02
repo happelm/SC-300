@@ -33,7 +33,7 @@ The lab uses device code flow because it needs no redirect URI, no web server an
 
 4. Do **not** grant admin consent. Alex Wilber will consent personally.
 
-5. In PowerShell, in `C:\LabFiles`:
+5. Start PowerShell from the `C:\LabFiles` folder:
 
    ```powershell
    Set-Location C:\LabFiles

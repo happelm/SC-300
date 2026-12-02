@@ -21,7 +21,7 @@ You need a personal mailbox you can sign in to – an `outlook.com` account or a
 
 1. Check the starting point: **Entra ID → External Identities → External collaboration settings**. Note the values of **Guest invite settings** and **Collaboration restrictions**.
 
-2. In PowerShell, in `C:\LabFiles`:
+2. Start PowerShell from the `C:\LabFiles` folder:
 
    ```powershell
    Set-Location C:\LabFiles
