@@ -32,25 +32,7 @@ An application management policy works on a different axis: not *who* may change
    | Name | `App Credential Manager` |
    | Permissions | `microsoft.directory/applications/credentials/update` |
 
-2. Assign the role to Alex Wilber, scoped to `Employee Sync`. In the portal (**App registrations → Employee Sync → Roles and administrators →** select the role **name** **→ + Add assignments**) the PIM wizard can fail for a custom role on an app with *Expected exactly one role management policy assignment but 0 were found*. Use Graph Explorer instead – it is the same call the portal makes. Graph Explorer needs `RoleManagement.ReadWrite.Directory` (**Modify permissions → Consent**).
-
-   Method **GET** – the ID of the role:
-
-   ```text
-   https://graph.microsoft.com/v1.0/roleManagement/directory/roleDefinitions?$filter=displayName eq 'App Credential Manager'&$select=id
-   ```
-
-   Method **POST**, URL `https://graph.microsoft.com/v1.0/roleManagement/directory/roleAssignments`, **Request body**:
-
-   ```json
-   {
-     "principalId": "<object ID of Alex Wilber>",
-     "roleDefinitionId": "<id from the previous query>",
-     "directoryScopeId": "/<object ID of Employee Sync>"
-   }
-   ```
-
-   Expected: **201 Created**. `directoryScopeId` takes the **object ID** of the app registration (**Employee Sync → Overview**), not its client ID. The leading `/` plus one object ID is what scopes the role to this one object – `/` alone would be the whole directory. A direct assignment like this is permanent and active; PIM is not involved.
+2. **App registrations → Employee Sync → Roles and administrators → App Credential Manager → + Add assignments** – assign Alex Wilber, assignment type **Active**, permanently assigned (PIM defaults to **Eligible** – see Lab 1.1, step 3). Assigning here, inside the app, scopes the role to this one object.
 
 3. Test as Alex Wilber at `https://entra.microsoft.com` (wait a few minutes after the assignment):
 
