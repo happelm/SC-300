@@ -83,7 +83,7 @@ A secret is a password: whoever copies it is the app. With a certificate only th
 
     ```powershell
     # once per VM – Microsoft.Graph.Users brings Microsoft.Graph.Authentication along
-    Install-Module Microsoft.Graph.Users -Scope CurrentUser
+    Install-Module Microsoft.Graph.Users -Scope CurrentUser -Force
 
     Connect-MgGraph -ClientId <client-id of Employee Sync> -TenantId <tenant-id> `
         -CertificateThumbprint <thumbprint> -NoWelcome
@@ -95,8 +95,10 @@ A secret is a password: whoever copies it is the app. With a certificate only th
 12. Change the job title of Alex Wilber – the call that failed in Lab 3.1:
 
     ```powershell
-    Update-MgUser -UserId <UPN of Alex Wilber> -JobTitle "Chief Demo Officer"
-    Get-MgUser -UserId <UPN of Alex Wilber> -Property displayName,jobTitle | Select-Object DisplayName, JobTitle
+    $alex = Get-MgUser -Filter "displayName eq 'Alex Wilber'"
+    $alex.UserPrincipalName
+    Update-MgUser -UserId $alex.Id -JobTitle "Chief Demo Officer"
+    Get-MgUser -UserId $alex.Id -Property displayName,jobTitle | Select-Object DisplayName, JobTitle
     Disconnect-MgGraph
     ```
 

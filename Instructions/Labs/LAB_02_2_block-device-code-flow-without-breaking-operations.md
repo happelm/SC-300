@@ -27,7 +27,7 @@ lab:
 
    ```powershell
    # once per VM – only the module that contains Connect-MgGraph
-   Install-Module Microsoft.Graph.Authentication -Scope CurrentUser
+   Install-Module Microsoft.Graph.Authentication -Scope CurrentUser -Force
 
    Disconnect-MgGraph -ErrorAction SilentlyContinue
    Connect-MgGraph -UseDeviceCode -Scopes "User.Read" -NoWelcome
