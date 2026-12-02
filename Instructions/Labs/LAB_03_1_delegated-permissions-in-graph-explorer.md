@@ -80,6 +80,8 @@ Use an **InPrivate window**, signed in as Alex Wilber.
 - [ ] `PATCH mobilePhone` returned **204**, `PATCH jobTitle` returned **403**
 - [ ] You saw **Need admin approval** for `User.ReadWrite.All` and can explain why a bigger scope would not fix the 403 for Alex Wilber anyway
 
+![The same jobTitle PATCH three times: standard user 403, User Administrator 204, app-only 204](media/intersection.svg)
+
 **Why the 403:** With delegated permissions the app acts *as the user*. The effective right is the **intersection** of the app's scope and what the user may do in the directory. A standard user may edit `mobilePhone` on their own account, but not `jobTitle` – that is an organizational attribute. The scope can be as big as you like; the user side of the intersection stays empty. With an admin role such as User Administrator the same call succeeds. With application permissions (Lab 3.5) there is no user at all, so only the scope counts.
 
 **Note:** Do not test with `aboutMe`, `skills` or `interests`. These come from the SharePoint user profile, not from the directory, and often fail on `v1.0` for a completely different reason. A second, unrelated error in the same lab hides the lesson.
