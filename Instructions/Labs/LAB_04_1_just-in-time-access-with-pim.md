@@ -79,7 +79,7 @@ Do this part as admin in your normal browser window.
     https://graph.microsoft.com/v1.0/identityGovernance/privilegedAccess/group/assignmentScheduleRequests?$filter=groupId eq '{object ID of the group}'&$select=createdDateTime,principalId,action,status,justification
     ```
 
-    `action` **selfActivate** is Alex Wilber's request with his justification, `status` **Provisioned** means approved and active. Your eligible assignment from Part B is not here – PIM keeps eligibility in a separate list. To see it, replace `assignmentScheduleRequests` with `eligibilityScheduleRequests` in the URL (Graph Explorer then needs `PrivilegedEligibilitySchedule.Read.AzureADGroup`): one entry with `action` **adminAssign**.
+    `action` **selfActivate** is Alex Wilber's request with his justification, `status` **Provisioned** means approved and active. Your eligible assignment from Part B is not here – PIM keeps eligibility in a separate list. To see it, replace `assignmentScheduleRequests` with `eligibilityScheduleRequests` in the URL (Graph Explorer then needs `PrivilegedEligibilitySchedule.ReadWrite.AzureADGroup` – the Read permission is not enough for this list): one entry with `action` **adminAssign**.
 
 ### Checkpoint
 
