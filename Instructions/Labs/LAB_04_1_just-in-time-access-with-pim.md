@@ -65,7 +65,7 @@ As admin.
 
 8. As Alex Wilber: **My roles → Groups → Active assignments** shows the membership with its end time. Sign out and in again – the new role comes with the next token.
 
-9. Repeat the test from step 3: **Diego Siciliani → Properties → Edit** → change the job title → **Save**. It works now.
+9. Repeat the test from Part A: **Diego Siciliani → Properties → Edit** → change the job title → **Save**. It works now.
 
 10. As admin: **Groups → SC300-UserAdmins-JIT → Members** – Alex Wilber is a member. **Users → Alex Wilber → Assigned roles** – *User Administrator*, through the group.
 
