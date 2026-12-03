@@ -42,7 +42,7 @@ Alex Wilber ──eligible──▶ SC300-UserAdmins-JIT ──active, permanent
 
 ### Part B – Membership just in time
 
-As admin.
+Do this part as admin in your normal browser window.
 
 4. **ID Governance → Privileged Identity Management → Groups** – select `SC300-UserAdmins-JIT` in the list → **Settings → Member → Edit**:
 
