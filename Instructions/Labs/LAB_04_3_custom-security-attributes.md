@@ -80,7 +80,7 @@ Needs no earlier lab. Free with every Entra ID tenant.
 
 11. In an **InPrivate window**, sign in as Alex Wilber at `https://aka.ms/ge` (Graph Explorer), then at `https://myapplications.microsoft.com`.
 
-12. **Sign-in logs** → the two sign-ins of Alex Wilber → tab **Report-only**. `LAB206` applies to the Graph Explorer sign-in (*Report-only: Failure* or *would require MFA*) and is **not applied** to My Apps.
+12. **Sign-in logs** → the sign-ins of Alex Wilber → tab **Report-only**. `LAB206` applies to Graph Explorer (*Report-only: Failure* or *would require MFA*) and is **not applied** to My Apps. Graph Explorer often appears only under **User sign-ins (non-interactive)**: it is a single-page app that gets its tokens silently with the existing browser session – Conditional Access evaluates those sign-ins too.
 
 ### Part E – The separate audit log
 
