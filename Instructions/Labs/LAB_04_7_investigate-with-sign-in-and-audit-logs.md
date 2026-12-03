@@ -27,7 +27,7 @@ Use your admin account. For each question, enter the URL in Graph Explorer first
 
 A query without the matching permission fails with **403 Forbidden**.
 
-The log queries start with a date filter – set it to the second course day, when the first Conditional Access policies appeared (Day 2). Without it the log store searches 30 days and the request stays *pending* for minutes. Even with it, a query can take up to a minute – wait for the result.
+The log queries start with a date filter – change `2026-12-01` in each query to **yesterday's** date. Without it the log store searches 30 days and the request stays *pending* for minutes. Even with it, a query can take up to a minute – wait for the result.
 
 ### The questions
 
