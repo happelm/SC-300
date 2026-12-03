@@ -91,7 +91,7 @@ Graph Explorer, signed in as admin. For each query enter the URL first, then **M
 11. **Which of Risk Tester's sign-ins were risky?**
 
     ```text
-    https://graph.microsoft.com/v1.0/auditLogs/signIns?$filter=userPrincipalName eq 'risk.tester@{your domain}'&$select=createdDateTime,ipAddress,riskLevelDuringSignIn,riskState,riskEventTypes_v2&$top=10
+    https://graph.microsoft.com/v1.0/auditLogs/signIns?$filter=startswith(userPrincipalName,'risk.tester')&$select=createdDateTime,ipAddress,riskLevelDuringSignIn,riskState,riskEventTypes_v2&$top=10
     ```
 
     The baseline sign-in from step 2 has `riskLevelDuringSignIn` **none**, the Tor sign-in a risk level and `riskEventTypes_v2` **anonymizedIPAddress**.
@@ -113,7 +113,7 @@ Graph Explorer, signed in as admin. For each query enter the URL first, then **M
 15. Find the blocked sign-in in the **Sign-in logs** (**Status: Failure**, **Conditional Access** tab: `LAB205` **Failure**), or in Graph – the query from step 11 with `status` and `conditionalAccessStatus`:
 
     ```text
-    https://graph.microsoft.com/v1.0/auditLogs/signIns?$filter=userPrincipalName eq 'risk.tester@{your domain}'&$select=createdDateTime,ipAddress,status,riskLevelDuringSignIn,conditionalAccessStatus&$top=10
+    https://graph.microsoft.com/v1.0/auditLogs/signIns?$filter=startswith(userPrincipalName,'risk.tester')&$select=createdDateTime,ipAddress,status,riskLevelDuringSignIn,conditionalAccessStatus&$top=10
     ```
 
 16. Close the case: the sign-in was your own test. If Risk Tester is listed under **Risky users**, dismiss the risk in Graph – the same operation as the **Dismiss user risk** button. Method **POST**:
