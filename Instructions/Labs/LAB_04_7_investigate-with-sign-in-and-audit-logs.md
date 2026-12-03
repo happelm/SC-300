@@ -25,7 +25,7 @@ Use your admin account. For each question, enter the URL in Graph Explorer first
 | `PrivilegedAssignmentSchedule.ReadWrite.AzureADGroup` | 6 – already consented in Lab 4.1 |
 | `EntitlementManagement.Read.All` | 7 |
 
-A query without the matching permission fails with **403 Forbidden**. Replace `{start}` with the first course day, for example `2026-11-30`. Sign-in logs reach back 30 days.
+A query without the matching permission fails with **403 Forbidden**. Sign-in and audit logs reach back 30 days – the queries return the whole course week without a date filter.
 
 ### The questions
 
@@ -34,7 +34,7 @@ A query without the matching permission fails with **403 Forbidden**. Replace `{
    Graph, method **GET**:
 
    ```text
-   https://graph.microsoft.com/v1.0/auditLogs/signIns?$filter=conditionalAccessStatus eq 'failure' and createdDateTime ge {start}T00:00:00Z&$select=createdDateTime,userPrincipalName,appDisplayName,ipAddress,appliedConditionalAccessPolicies&$top=50
+   https://graph.microsoft.com/v1.0/auditLogs/signIns?$filter=conditionalAccessStatus eq 'failure'&$select=createdDateTime,userPrincipalName,appDisplayName,ipAddress,appliedConditionalAccessPolicies&$top=50
    ```
 
    In the result, look for `appliedConditionalAccessPolicies` entries with `result` **failure** – that is the policy that decided.
@@ -50,7 +50,7 @@ A query without the matching permission fails with **403 Forbidden**. Replace `{
    Admin center: **Audit logs → Activity: Consent to application**.
 
    ```text
-   https://graph.microsoft.com/v1.0/auditLogs/directoryAudits?$filter=activityDisplayName eq 'Consent to application' and activityDateTime ge {start}T00:00:00Z&$select=activityDateTime,initiatedBy,targetResources,result
+   https://graph.microsoft.com/v1.0/auditLogs/directoryAudits?$filter=activityDisplayName eq 'Consent to application'&$select=activityDateTime,initiatedBy,targetResources,result
    ```
 
    `initiatedBy` is the user who clicked; in `targetResources`, `modifiedProperties` shows whether it was an admin consent (`ConsentContext.IsAdminConsent` **True**) and which scopes. Find the `Mail.Read` approval for Graph Explorer from Lab 3.7.
@@ -73,7 +73,7 @@ A query without the matching permission fails with **403 Forbidden**. Replace `{
    Admin center: **Sign-in logs → Service principal sign-ins**.
 
    ```text
-   https://graph.microsoft.com/beta/auditLogs/signIns?$filter=signInEventTypes/any(t: t eq 'servicePrincipal') and createdDateTime ge {start}T00:00:00Z&$select=createdDateTime,appDisplayName,ipAddress,clientCredentialType,status&$top=50
+   https://graph.microsoft.com/beta/auditLogs/signIns?$filter=signInEventTypes/any(t: t eq 'servicePrincipal')&$select=createdDateTime,appDisplayName,ipAddress,clientCredentialType,status&$top=50
    ```
 
    Without the `signInEventTypes` filter Graph returns only interactive user sign-ins. `clientCredentialType` shows **clientSecret** for the first runs and **certificate** or **clientAssertion** after Part D of Lab 3.5 – exactly what you would check before you delete an old secret.
