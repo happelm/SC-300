@@ -35,7 +35,7 @@ title: 'Appendix – Conventions, objects, error codes'
 | Attribute sets `HR` (`CostCenter`, `Clearance`) and `AppSecurity` (`Sensitivity`) | Custom security attributes – cannot be deleted, only deactivated | 4.3 | – |
 | `LAB206 – Apps tagged High – require MFA` | Conditional Access policy, report-only | 4.3 | – |
 | Application permissions of *Unified Tenant Configuration Management*, snapshot `SC300 Day 4 baseline`, monitor `SC300 Entra baseline` | Tenant Configuration Management | 4.5 | – |
-| `C:\Toolbox`, scheduled task `Entra app credential report`, `Application.Read.All` on Employee Sync | Scripts and unattended run | 4.6 | – |
+| `C:\Toolbox` | Scripts | 4.6 | – |
 
 ## Order dependencies
 
