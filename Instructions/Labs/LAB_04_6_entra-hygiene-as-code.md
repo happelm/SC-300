@@ -1,11 +1,11 @@
 ---
-title: 'Lab 4.7 – Entra hygiene as code'
+title: 'Lab 4.6 – Entra hygiene as code'
 lab:
-    title: 'Lab 4.7 – Entra hygiene as code'
+    title: 'Lab 4.6 – Entra hygiene as code'
     module: 'Day 4 – Governance and monitoring'
 ---
 
-# Lab 4.7 – Entra hygiene as code
+# Lab 4.6 – Entra hygiene as code
 
 **Estimated time:** 45 minutes
 

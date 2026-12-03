@@ -106,7 +106,7 @@ Mention these where they fit – none of them breaks a lab.
 | Cloud Sync device sync for hybrid join; guided Connect Sync → Cloud Sync migration | GA | Day 1 hybrid demo |
 | Expanded PIM (more resources, PIM-only mode, bulk) | Preview | Day 4, outlook |
 | App management policy state `audit` – evaluate restrictions without enforcing | Preview (beta API) | Lab 3.6, Part B |
-| PIM *Iteration 2* beta APIs retired October 28, 2026 | Retired | Old scripts break; Lab 4.8 uses the current `roleAssignmentScheduleRequests` API |
+| PIM *Iteration 2* beta APIs retired October 28, 2026 | Retired | Old scripts break; Lab 4.7 uses the current `roleAssignmentScheduleRequests` API |
 | Agent ID, agent lifecycle policies, Conditional Access for agents | GA / Preview | Day 1 or 4 outlook; the baseline's CA5xx policies are skipped (Agent 365 licensing) |
 
 ## Exam traps worth one slide each
@@ -126,4 +126,4 @@ Mention these where they fit – none of them breaks a lab.
 - [ ] Every *draft* lab run once in a hosted tenant – remove the draft banner and "(draft)" in `index.md`/`README.md` for each lab that ran
 - [ ] Demo tenant with Entra Suite or Governance trial for Lifecycle Workflows and Global Secure Access, plus an Entra-joined Windows 11 VM with the GSA client
 - [ ] `Import-CABaseline.ps1` run once against a fresh hosted tenant (Lab 2.5) and against the demo tenant
-- [ ] Graph calls in Lab 4.8 (sign-in logs, audit logs, PIM requests) run once – they are checked against the documentation only
+- [ ] Graph calls in Lab 4.7 (sign-in logs, audit logs, PIM requests) run once – they are checked against the documentation only

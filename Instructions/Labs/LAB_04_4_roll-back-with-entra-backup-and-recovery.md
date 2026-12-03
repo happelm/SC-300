@@ -1,11 +1,11 @@
 ---
-title: 'Lab 4.5 – Roll back with Entra Backup and Recovery'
+title: 'Lab 4.4 – Roll back with Entra Backup and Recovery'
 lab:
-    title: 'Lab 4.5 – Roll back with Entra Backup and Recovery'
+    title: 'Lab 4.4 – Roll back with Entra Backup and Recovery'
     module: 'Day 4 – Governance and monitoring'
 ---
 
-# Lab 4.5 – Roll back with Entra Backup and Recovery
+# Lab 4.4 – Roll back with Entra Backup and Recovery
 
 **Estimated time:** 30 minutes
 
@@ -68,4 +68,4 @@ lab:
 
 **Note:** Backup and Recovery covers **selected properties** of the supported objects. It doesn't recover hard-deleted objects, authentication methods of users (passkeys, Authenticator), app secrets, or objects synchronized from on-premises Active Directory (those are recovered in AD). **Hard deletion protection** (preview, same blade) blocks permanent deletion for the first seven days after a soft delete – switch it on in production.
 
-**Backup, soft delete and export – which for what:** The recycle bin (**Deleted users**, **Deleted groups**, app registrations) restores a deleted object for 30 days, but not a wrong change. Backup and Recovery restores both, for seven days (30 with the Premium plan). An export of your policies as files (Lab 4.7) keeps any version for as long as you store it – and shows what changed between two of them.
+**Backup, soft delete and export – which for what:** The recycle bin (**Deleted users**, **Deleted groups**, app registrations) restores a deleted object for 30 days, but not a wrong change. Backup and Recovery restores both, for seven days (30 with the Premium plan). An export of your policies as files (Lab 4.6) keeps any version for as long as you store it – and shows what changed between two of them.

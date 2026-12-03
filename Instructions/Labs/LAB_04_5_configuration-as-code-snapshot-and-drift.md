@@ -1,11 +1,11 @@
 ---
-title: 'Lab 4.6 – Configuration as code: snapshot and drift'
+title: 'Lab 4.5 – Configuration as code: snapshot and drift'
 lab:
-    title: 'Lab 4.6 – Configuration as code: snapshot and drift'
+    title: 'Lab 4.5 – Configuration as code: snapshot and drift'
     module: 'Day 4 – Governance and monitoring'
 ---
 
-# Lab 4.6 – Configuration as code: snapshot and drift
+# Lab 4.5 – Configuration as code: snapshot and drift
 
 **Estimated time:** 15 minutes in the morning (Part A), 15 minutes in the afternoon (Part B)
 
@@ -13,7 +13,7 @@ lab:
 
 **Goal:** You capture your tenant's Conditional Access and authentication settings as JSON, turn the snapshot into a monitor, change a policy – and in the afternoon the monitor tells you exactly which property drifted from the baseline.
 
-**Why:** Backup and Recovery (Lab 4.5) rolls objects back after something went wrong. **Tenant Configuration Management** in Tenant Governance works the other way round: you describe how the tenant **should** look – a *baseline*, as JSON – and a monitor compares the real tenant with it every six hours and reports every difference as *drift*. The same baseline can describe Entra, Intune, Exchange, Teams, Defender and Purview settings. Entra ID P1 or P2 includes up to 30 monitors and 800 monitored resources per day.
+**Why:** Backup and Recovery (Lab 4.4) rolls objects back after something went wrong. **Tenant Configuration Management** in Tenant Governance works the other way round: you describe how the tenant **should** look – a *baseline*, as JSON – and a monitor compares the real tenant with it every six hours and reports every difference as *drift*. The same baseline can describe Entra, Intune, Exchange, Teams, Defender and Purview settings. Entra ID P1 or P2 includes up to 30 monitors and 800 monitored resources per day.
 
 **Do Part A first thing in the morning.** A monitor runs every **6 hours** – the interval is fixed. The drift shows up in the afternoon, not during the lab.
 
@@ -56,7 +56,7 @@ lab:
 
 6. **Tenant governance → Configuration management → Monitors** → `SC300 Entra baseline` → **Monitor results**: one entry per run, with status and the number of drifts.
 
-7. Tab **Drifts**: `LAB201`, property `State`, baseline value **enabled**, current value **enabledForReportingButNotEnforced**. Every other policy, including the ones that changed earlier this week, matches – they are in the baseline as they were this morning. If a run happened while `LAB202` was broken in Lab 4.5, you see that drift too – already marked **fixed** by the next run after the recovery.
+7. Tab **Drifts**: `LAB201`, property `State`, baseline value **enabled**, current value **enabledForReportingButNotEnforced**. Every other policy, including the ones that changed earlier this week, matches – they are in the baseline as they were this morning. If a run happened while `LAB202` was broken in Lab 4.4, you see that drift too – already marked **fixed** by the next run after the recovery.
 
 8. The same in Graph Explorer, method **GET** – needs `ConfigurationMonitoring.Read.All`:
 
@@ -77,4 +77,4 @@ lab:
 
 **Note:** *Drift remediation* (put the baseline value back from the drift view) and monitors in **applyOnce** mode (apply a baseline once, for example to a new tenant) are in preview and work only with delegated permissions of an administrator who holds the matching workload role. Deploying baselines to other tenants needs a governance relationship between the tenants.
 
-**Backup, drift, export – three questions:** *Can I undo it?* – Backup and Recovery (Lab 4.5). *Did anybody change it?* – a monitor (this lab). *What did it look like in March?* – your own exports in Git (Lab 4.7, `Export-EntraConditionalAccess.ps1`).
+**Backup, drift, export – three questions:** *Can I undo it?* – Backup and Recovery (Lab 4.4). *Did anybody change it?* – a monitor (this lab). *What did it look like in March?* – your own exports in Git (Lab 4.6, `Export-EntraConditionalAccess.ps1`).

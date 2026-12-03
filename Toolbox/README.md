@@ -1,6 +1,6 @@
 # Toolbox
 
-PowerShell scripts for the recurring Microsoft Entra tasks that are tedious in the admin center – reports for audits and reviews, and a few changes with a safety net. You use them in [Lab 4.7](../Instructions/Labs/LAB_04_7_entra-hygiene-as-code.md) and can take them home afterwards.
+PowerShell scripts for the recurring Microsoft Entra tasks that are tedious in the admin center – reports for audits and reviews, and a few changes with a safety net. You use them in [Lab 4.6](../Instructions/Labs/LAB_04_6_entra-hygiene-as-code.md) and can take them home afterwards.
 
 | Folder | What is in it |
 |---|---|
@@ -10,7 +10,7 @@ All scripts sign in interactively and use the tenant of the signed-in admin, or 
 
 ## Run a script
 
-1. Download the toolbox to `C:\Toolbox` (Lab 4.7, Part A), or open a script on GitHub and select **Download raw file**.
+1. Download the toolbox to `C:\Toolbox` (Lab 4.6, Part A), or open a script on GitHub and select **Download raw file**.
 2. Open Windows PowerShell (not elevated) in the script's folder and allow scripts for this window:
 
    ```powershell

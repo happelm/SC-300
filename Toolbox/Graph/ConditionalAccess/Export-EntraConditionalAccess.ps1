@@ -17,7 +17,7 @@
                              changed property, old and new value.
 
     Keep the folders: together they are the version history the portal doesn't have. Entra Backup and
-    Recovery (Lab 4.6) rolls objects back for seven days; Tenant Configuration Management (Lab 4.7)
+    Recovery (Lab 4.4) rolls objects back for seven days; Tenant Configuration Management (Lab 4.5)
     watches for drift. This export is the plain copy you can store, diff and keep for years.
 
     Every request is GET. Nothing is changed in the tenant.
