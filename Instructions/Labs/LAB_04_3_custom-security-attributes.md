@@ -21,7 +21,7 @@ Needs no earlier lab. Free with every Entra ID tenant.
 
 1. **Entra ID → Custom security attributes**. **+ Add attribute set** is greyed out – your Global Administrator role does not include it.
 
-2. **Roles & admins** – assign yourself these three roles, assignment type **Active**, permanently assigned (PIM defaults to **Eligible** – see Lab 1.1, step 3):
+2. **Users → MOD Administrator → Assigned roles → + Add assignments** – select these three roles at once, assignment type **Active**, permanently assigned (PIM defaults to **Eligible** – see Lab 1.1, step 3):
 
    | Role | Allows |
    |---|---|
@@ -29,7 +29,7 @@ Needs no earlier lab. Free with every Entra ID tenant.
    | Attribute Assignment Administrator | Assign and read values on users and apps |
    | Attribute Log Reader | Read the separate audit log for attribute changes |
 
-   Sign out and in again. The roles are separate on purpose: whoever defines the attributes does not automatically see the values, and whoever reads the logs cannot change anything.
+   Reload the page (**F5**). The roles are separate on purpose: whoever defines the attributes does not automatically see the values, and whoever reads the logs cannot change anything.
 
 ### Part B – Define
 
