@@ -21,21 +21,24 @@ title: 'Appendix – Conventions, objects, error codes'
 | `LAB202 – Block device code flow` | Conditional Access policy | 2.2 | 3.4 |
 | `LAB203 – Step-up c1 – phishing-resistant` | Conditional Access policy | 2.3 | – |
 | `LAB204 – High user risk – require risk remediation` | Conditional Access policy | 2.4 | – |
-| `CA000`–`CA404` (31 policies), `… - Exclude` groups, `ALLOWED COUNTRIES` | Conditional Access baseline, report-only | 2.5 | 4.5 |
+| `CA000`–`CA404` (31 policies), `… - Exclude` groups, `ALLOWED COUNTRIES` | Conditional Access baseline, report-only | 2.5 | 4.7, 4.8 |
 | `Phishing-resistant step-up` (`c1`) | Authentication context | 2.3 | – |
 | `SC300 SPA Demo` | App registration (SPA) | 3.2 | 3.7 |
 | `Employee API` | App registration (resource) | 3.3 | 3.4, 3.5, 3.6 |
 | `Employee Client` | App registration (public client) | 3.4 | – |
-| `Employee Sync` | App registration (daemon) – secret, certificate `CN=Employee Sync`, Graph `User.ReadWrite.All` | 3.5 | 3.6, 4.5 |
+| `Employee Sync` | App registration (daemon) – secret, certificate `CN=Employee Sync`, Graph `User.ReadWrite.All` | 3.5 | 3.6, 4.7, 4.8 |
 | `App Credential Manager` | Custom role | 3.6 | – |
 | *Block password addition* for `Employee Sync` | Application management policy | 3.6 | – |
 | `SC300-UserAdmins-JIT` | Role-assignable security group, *User Administrator* active; Alex Wilber eligible member via PIM | 4.1 | – |
 | `Risk Tester` (`risk.tester`) | User without MFA | 4.2 | – |
 | `LAB205 – Medium and high sign-in risk – require MFA` | Conditional Access policy | 4.2 | – |
-| Attribute sets `HR` (`CostCenter`, `Clearance`) and `AppSecurity` (`Sensitivity`) | Custom security attributes – cannot be deleted, only deactivated | 4.3 | 4.5 |
+| Attribute sets `HR` (`CostCenter`, `Clearance`) and `AppSecurity` (`Sensitivity`) | Custom security attributes – cannot be deleted, only deactivated | 4.3 | – |
 | `LAB206 – Apps tagged High – require MFA` | Conditional Access policy, report-only | 4.3 | – |
+| `SC300-Delete-Me` (only if `SC300-Partner-Project` doesn't exist) | Security group, deleted and recovered | 4.5 | – |
+| Application permissions of *Unified Tenant Configuration Management*, snapshot `SC300 Day 4 baseline`, monitor `SC300 Entra baseline` | Tenant Configuration Management | 4.6 | – |
+| `C:\Toolbox`, scheduled task `Entra app credential report`, `Application.Read.All` on Employee Sync | Scripts and unattended run | 4.7 | – |
 | `Partner – <neighbour>` | Connected organization | 4.4 | – |
-| `Partner collaboration` / `Partner project` / `SC300-Partner-Project` | Catalog, access package, security group | 4.4 | 4.5 |
+| `Partner collaboration` / `Partner project` / `SC300-Partner-Project` | Catalog, access package, security group | 4.4 | 4.5, 4.8 |
 
 ## Order dependencies
 

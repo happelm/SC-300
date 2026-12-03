@@ -62,10 +62,11 @@ Delegated and application permissions, consent, app registrations, exposing an A
 
 ## Day 4 – Governance and monitoring
 
-Entitlement management, access reviews, terms of use, PIM for roles and groups, lifecycle of external users and connected organizations, ID Protection, custom security attributes, logs and Secure Score.
+Entitlement management, access reviews, terms of use, PIM for roles and groups, lifecycle of external users and connected organizations, ID Protection, custom security attributes, backup and recovery, configuration as code, scripting, logs and Secure Score.
 
 | Lab | Title | Time |
 |---|---|---|
+| 4.6 A | [Configuration as code: snapshot and drift](Instructions/Labs/LAB_04_6_configuration-as-code-snapshot-and-drift.md) (draft) – Part A first thing in the morning | 15 min |
 | MS 22 | [Entitlement management catalog and access package](https://microsoftlearning.github.io/SC-300-Identity-and-Access-Administrator/Instructions/Labs/Lab_22_CreateAndManageACatalogOfResourcesInAADEntitlementManagement.html) (Microsoft) | 30 min |
 | MS 25 | [Access reviews for internal and external users](https://microsoftlearning.github.io/SC-300-Identity-and-Access-Administrator/Instructions/Labs/Lab_25_CreatingAccessReviewsForUsers.html) (Microsoft) | 20 min |
 | MS 23 | [Terms of use and acceptance reporting](https://microsoftlearning.github.io/SC-300-Identity-and-Access-Administrator/Instructions/Labs/Lab_23_AddTermsOfUseAcceptanceReporting.html) (Microsoft) | 25 min |
@@ -77,8 +78,11 @@ Entitlement management, access reviews, terms of use, PIM for roles and groups, 
 | 4.2 | [Sign-in risk from Tor and the Graph investigation](Instructions/Labs/LAB_04_2_sign-in-risk-from-tor-and-the-graph-investigation.md) (draft) | 50 min |
 | 4.3 | [Custom security attributes](Instructions/Labs/LAB_04_3_custom-security-attributes.md) (draft) | 35 min |
 | 4.4 | [Partner access with connected organizations](Instructions/Labs/LAB_04_4_connected-organizations.md) (draft) – in pairs | 40 min |
+| 4.5 | [Roll back with Entra Backup and Recovery](Instructions/Labs/LAB_04_5_roll-back-with-entra-backup-and-recovery.md) (draft) | 30 min |
+| 4.7 | [Entra hygiene as code](Instructions/Labs/LAB_04_7_entra-hygiene-as-code.md) (draft) – scripts from the [Toolbox](Toolbox/README.md) | 45 min |
+| 4.6 B | [Configuration as code: snapshot and drift](Instructions/Labs/LAB_04_6_configuration-as-code-snapshot-and-drift.md) – Part B, at least 6 hours after Part A | 15 min |
 | MS 10 | [Microsoft Entra ID authentication for Windows and Linux VMs](https://microsoftlearning.github.io/SC-300-Identity-and-Access-Administrator/Instructions/Labs/Lab_10_AzureADAuthenticationForWindowsAndLinuxVM.html) (Microsoft), if time permits – VM deployment takes a while | 30 min |
-| 4.5 | [Investigate the whole course in the logs](Instructions/Labs/LAB_04_5_investigate-with-sign-in-and-audit-logs.md) (draft) | 25 min |
+| 4.8 | [Investigate the whole course in the logs](Instructions/Labs/LAB_04_8_investigate-with-sign-in-and-audit-logs.md) (draft) | 25 min |
 | MS 27 | [Microsoft Sentinel KQL for Entra data](https://microsoftlearning.github.io/SC-300-Identity-and-Access-Administrator/Instructions/Labs/Lab_27_MicrosoftSentinelKustoQueries.html) (Microsoft) | 30 min |
 | MS 28 | [Identity Secure Score](https://microsoftlearning.github.io/SC-300-Identity-and-Access-Administrator/Instructions/Labs/Lab_28_MonitorIdentitySecureScore.html) (Microsoft) | 15 min |
 

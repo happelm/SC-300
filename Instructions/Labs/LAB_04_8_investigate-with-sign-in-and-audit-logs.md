@@ -1,11 +1,11 @@
 ---
-title: 'Lab 4.5 – Investigate the whole course in the logs'
+title: 'Lab 4.8 – Investigate the whole course in the logs'
 lab:
-    title: 'Lab 4.5 – Investigate the whole course in the logs'
+    title: 'Lab 4.8 – Investigate the whole course in the logs'
     module: 'Day 4 – Governance and monitoring'
 ---
 
-# Lab 4.5 – Investigate the whole course in the logs
+# Lab 4.8 – Investigate the whole course in the logs
 
 **Estimated time:** 35 minutes
 
