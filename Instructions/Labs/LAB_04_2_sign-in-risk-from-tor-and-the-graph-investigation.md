@@ -128,13 +128,7 @@ Graph Explorer, signed in as admin. For each query enter the URL first, then **M
 
     Expected: **204 No Content**. Run step 12 again – `riskState` is **dismissed**.
 
-17. **Who else reacted?** Dismiss changes the risk, not the account. Check **Users → Risk Tester → Account enabled** – in many tenants it is **No** now, although nobody disabled it by hand. Find out who did:
-
-    - **Monitoring & health → Audit logs** – filter **Target: Risk Tester**. Activity *Disable account*, **Initiated by (actor)**: a Microsoft Defender service, not a person.
-    - Defender portal `https://security.microsoft.com` → **Incidents & alerts → Incidents** – the incident for Risk Tester carries the tag **Attack disruption**. Open it: the alerts (sign-in from an anonymous IP address), the user, and the action *Disable user*.
-    - **Actions & submissions → Action center → History** – the *Disable user* action with its time. Select it → **Undo**. Then **Account enabled** is **Yes** again.
-
-    This is **automatic attack disruption** in Microsoft Defender XDR: Defender correlates the signals of several products and contains an account it considers compromised – without an admin, within minutes. ID Protection and Conditional Access never disable an account; they only decide about a sign-in. If **Account enabled** is still **Yes** in your tenant, Defender did not act – read the incident anyway if there is one.
+17. **Who else reacted?** Check **Users → Risk Tester → Account enabled** – in many tenants it is **No** now, although nobody disabled it by hand. Open the Defender portal `https://security.microsoft.com` → **Cases** (at the top of the menu) and open the case for Risk Tester: Microsoft Defender XDR saw the sign-in from an anonymous IP address and disabled the account by itself – **automatic attack disruption**. ID Protection and Conditional Access only decide about a sign-in; they never disable an account. Set **Account enabled** back to **Yes**.
 
 ### Part F – A report without Log Analytics (optional)
 
