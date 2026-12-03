@@ -25,7 +25,8 @@ lab:
 
    | Permission | Needed for |
    |---|---|
-   | `Policy.Read.All` | Conditional Access, named locations, authentication methods, authorization policy |
+   | `Policy.Read.All` | Conditional Access, named locations, authorization policy |
+| `Policy.Read.AuthenticationMethod` | Authentication method policy – `Policy.Read.All` does not cover it |
    | `Application.Read.All`, `Group.Read.All`, `User.Read.All` | Names of the apps, groups and users a policy targets |
    | `RoleManagement.Read.Directory` | Roles a policy targets |
    | `Agreement.Read.All`, `CustomSecAttributeDefinition.Read.All` | Terms of use and app filters in policies (Labs 4.3, Microsoft lab 23) |
