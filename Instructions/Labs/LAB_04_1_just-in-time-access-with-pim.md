@@ -53,7 +53,7 @@ Do this part as admin in your normal browser window.
    | Require justification on activation | **Yes** |
    | Require approval to activate | **Yes** – approver: your admin account |
 
-   **Update.** *On activation, require* stays on **None** only because the lab users have no MFA method on this VM. In production choose **Azure MFA** – or, better, an authentication context with a phishing-resistant strength (Lab 2.3).
+   **Update.** In production choose **Azure MFA** for *On activation, require* – or, better, an authentication context with a phishing-resistant strength (Lab 2.3).
 
 5. **Assignments → + Add assignments** – role **Member**, select Alex Wilber, assignment type **Eligible**, end date after the course.
 
