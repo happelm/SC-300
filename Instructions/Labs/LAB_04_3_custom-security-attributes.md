@@ -74,7 +74,7 @@ Needs no earlier lab. Free with every Entra ID tenant.
     |---|---|
     | Name | `LAB206 – Apps tagged High – require MFA` |
     | Users | Include **Alex Wilber** |
-    | Target resources | **Select resources → Edit filter → Configure: Yes** → attribute `Sensitivity`, operator **Equals**, value `High` |
+    | Target resources | **Select resources → Select resources based on attributes: None → Edit filter → Configure: Yes** → attribute `Sensitivity`, operator **Equals**, value `High` |
     | Grant | **Require multifactor authentication** |
     | Enable policy | **Report-only** |
 
