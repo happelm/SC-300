@@ -9,8 +9,6 @@ lab:
 
 **Estimated time:** 35 minutes
 
-> **Draft:** This lab is new and has not been run in this environment yet. If a step behaves differently, tell the trainer.
-
 **Goal:** You define attributes that even a Global Administrator cannot see by default, assign them to users and to an app, find users by attribute in Graph, and let a Conditional Access policy target apps by attribute instead of by name.
 
 **Why:** Directory attributes such as `department` or `jobTitle` can be read by every user in the tenant and changed by many admins. Custom security attributes are the opposite: only holders of four dedicated roles can define, assign or read them – **not even the Global Administrator** by default. That makes them the place for sensitive business data (clearance, cost center for billing, project codes) and for tags that drive security decisions. No Microsoft lab covers them.

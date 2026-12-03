@@ -9,8 +9,6 @@ lab:
 
 **Estimated time:** 40 minutes
 
-> **Draft:** This lab is new and has not been run in this environment yet. If a step behaves differently, tell the trainer.
-
 **Goal:** Alex Wilber gets *User Administrator* only by activating his membership in a group – with a justification, your approval and an end time – and loses it again automatically.
 
 **Why:** Microsoft lab 26 makes a user eligible for a role directly. In larger tenants the role goes to a **group**, and PIM manages the **membership**: one place for the request, the approval and the review, no matter whether the group carries an Entra role, an Azure role or access to an app. You also see the difference between the two layers: the group holds the role permanently, the person holds the group only just in time.

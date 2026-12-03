@@ -71,12 +71,12 @@ Entitlement management, access reviews, terms of use, PIM for roles and groups, 
 | MS 25 | [Access reviews for internal and external users](https://microsoftlearning.github.io/SC-300-Identity-and-Access-Administrator/Instructions/Labs/Lab_25_CreatingAccessReviewsForUsers.html) (Microsoft) | 20 min |
 | MS 23 | [Terms of use and acceptance reporting](https://microsoftlearning.github.io/SC-300-Identity-and-Access-Administrator/Instructions/Labs/Lab_23_AddTermsOfUseAcceptanceReporting.html) (Microsoft) | 25 min |
 | MS 26 | [PIM for Microsoft Entra roles](https://microsoftlearning.github.io/SC-300-Identity-and-Access-Administrator/Instructions/Labs/Lab_26_ConfigurePrivilegedIdentityManagementForAADRoles.html) (Microsoft) | 30 min |
-| 4.1 | [Just-in-time admin access with PIM for Groups](Instructions/Labs/LAB_04_1_just-in-time-access-with-pim.md) (draft) | 40 min |
+| 4.1 | [Just-in-time admin access with PIM for Groups](Instructions/Labs/LAB_04_1_just-in-time-access-with-pim.md) | 40 min |
 | MS 11 | [Assign Azure resource roles in PIM](https://microsoftlearning.github.io/SC-300-Identity-and-Access-Administrator/Instructions/Labs/Lab_11_AssignAzureResourceRolesInPrivilegedIdentityManagement.html) (Microsoft) | 20 min |
 | MS 24 | [Lifecycle of external users](https://microsoftlearning.github.io/SC-300-Identity-and-Access-Administrator/Instructions/Labs/Lab_24_ManageTheLifecycleOfExternalUsersInAADIdentityGovernanceSettings%20.html) (Microsoft), optional | 10 min |
 | 2.4 | [Trigger and remediate user risk](Instructions/Labs/LAB_02_4_trigger-and-remediate-user-risk.md) – if not done on Day 2 | 30 min |
-| 4.2 | [Sign-in risk from Tor and the Graph investigation](Instructions/Labs/LAB_04_2_sign-in-risk-from-tor-and-the-graph-investigation.md) (draft) | 50 min |
-| 4.3 | [Custom security attributes](Instructions/Labs/LAB_04_3_custom-security-attributes.md) (draft) | 35 min |
+| 4.2 | [Sign-in risk from Tor and the Graph investigation](Instructions/Labs/LAB_04_2_sign-in-risk-from-tor-and-the-graph-investigation.md) | 50 min |
+| 4.3 | [Custom security attributes](Instructions/Labs/LAB_04_3_custom-security-attributes.md) | 35 min |
 | 4.4 | [Roll back with Entra Backup and Recovery](Instructions/Labs/LAB_04_4_roll-back-with-entra-backup-and-recovery.md) (draft) | 30 min |
 | 4.6 | [Entra hygiene as code](Instructions/Labs/LAB_04_6_entra-hygiene-as-code.md) (draft) – scripts from the [Toolbox](Toolbox/README.md) | 45 min |
 | 4.5 B | [Configuration as code: snapshot and drift](Instructions/Labs/LAB_04_5_configuration-as-code-snapshot-and-drift.md) – Part B, at least 6 hours after Part A | 15 min |

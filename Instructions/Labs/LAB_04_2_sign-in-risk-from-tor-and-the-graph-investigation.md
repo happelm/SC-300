@@ -9,8 +9,6 @@ lab:
 
 **Estimated time:** 50 minutes
 
-> **Draft:** This lab is new and has not been run in this environment yet. If a step behaves differently, tell the trainer.
-
 **Goal:** A real risk detection – a sign-in through the Tor network – runs into a sign-in risk policy, first in report-only, then enforced. You follow it through the admin center and answer the same questions with Graph, ending with a CSV report from PowerShell.
 
 **Why:** Lab 2.4 sets user risk by hand (*admin confirmed compromised*). Here ID Protection finds the risk itself: Tor exit nodes are known anonymizers, and *Anonymous IP address* is a real-time detection – it is evaluated **during** the sign-in, so a sign-in risk policy can act on it at once. The lab tenant has no Log Analytics workspace, so everything you see comes from the built-in reports and from Graph – the way you work in any tenant before someone builds a SIEM.
