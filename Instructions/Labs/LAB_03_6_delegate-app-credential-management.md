@@ -9,8 +9,6 @@ lab:
 
 **Estimated time:** 40 minutes
 
-> **Draft:** This lab is new and has not been run in this environment yet. If a step behaves differently, tell the trainer.
-
 **Goal:** Alex Wilber can renew the credentials of **Employee Sync** – and nothing else: no permissions, no other app. Then an application management policy makes sure that renewal can only be a certificate.
 
 **Why:** The secret from Lab 3.5 expires. The person who renews it is usually the app owner, not the identity team. The common shortcuts are both bad: the business waits for an admin every time, or someone gets *Application Administrator*, which manages **every** app in the tenant. A custom role assigned on one app registration solves both. Microsoft lab 19 creates a custom role but never assigns or tests it – and picks permissions for password SSO and provisioning secrets, not for app credentials.

@@ -37,4 +37,4 @@ Every script has help with all parameters: `Get-Help .\<script>.ps1 -Full`. CSV 
 | `Authentication/Get-EntraMfaRegistrationReport.ps1` | Registered methods per user and the strongest one: phishing-resistant, MFA, none. Flags admins without a phishing-resistant method and users with phone methods only. | No | `.\Get-EntraMfaRegistrationReport.ps1` |
 | `ConditionalAccess/Export-EntraConditionalAccess.ps1` | All Conditional Access policies as JSON, a summary with names instead of IDs, an inventory of all exclusions – and with `-CompareTo` every property that changed since an earlier export. | No | `.\Export-EntraConditionalAccess.ps1 -CompareTo .\CA-Export-20261203-0815` |
 
-Status: **draft** – written against the Microsoft Graph documentation and checked against a demo tenant for property names; run each script once in a lab tenant before you use it in production.
+Status: tested in a Microsoft hosted lab tenant (SC-300, December 2026). Run each script once in a test tenant before you use it in production – start with `-WhatIf` for every mode that changes something.

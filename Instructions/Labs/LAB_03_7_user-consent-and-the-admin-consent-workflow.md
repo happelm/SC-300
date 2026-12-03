@@ -9,8 +9,6 @@ lab:
 
 **Estimated time:** 25 minutes
 
-> **Draft:** This lab is new and has not been run in this environment yet. If a step behaves differently, tell the trainer.
-
 **Goal:** Alex Wilber asks for a permission he is not allowed to consent to, requests approval instead of getting stuck, and you approve the request and find the resulting grant.
 
 **Why:** Consent phishing ("illicit consent grant") does not steal a password: the victim approves a malicious app, and its grant survives every password reset. That is why Microsoft keeps the most attractive permissions – mail, files, calendar, chat – out of user consent. Out of reach is not the same as safe: `Mail.Send` (internal phishing from a real colleague's mailbox), `Files.ReadWrite` (the victim's own OneDrive) and `User.ReadBasic.All` (a target list of every user) are still user-consentable, and `offline_access` keeps the access alive. Without the admin consent workflow a user who hits that wall sees *Need admin approval* and nothing else – and starts looking for workarounds. The workflow turns the wall into a request. Microsoft lab 21 only shows the admin side of consent; this lab shows the whole loop.

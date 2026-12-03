@@ -9,8 +9,6 @@ lab:
 
 **Estimated time:** 35 minutes
 
-> **Draft:** This lab is new and has not been run in this environment yet. If a step behaves differently, tell the trainer.
-
 **Goal:** Answer seven questions about the four course days from the logs – first in the admin center, then with one Graph call each.
 
 **Why:** Every lab of this course left traces: blocked sign-ins, device codes, consents, a daemon with two kinds of credentials, just-in-time admins, access packages. Reading them back is the skill you need on the first day of a real incident: who did what, which policy decided, which app got which permission. The admin center answers one question at a time; Graph answers it in a form you can save, filter and turn into a report. Risk detections and risky users are covered in Lab 4.2 and not repeated here.

@@ -9,8 +9,6 @@ lab:
 
 **Estimated time:** 30 minutes
 
-> **Draft:** This lab is new and has not been run in this environment yet. If a step behaves differently, tell the trainer.
-
 **Goal:** You see everything this course changed in your tenant since Monday, break a Conditional Access policy and delete a group on purpose, and put both back with one recovery job – object IDs, memberships and settings included.
 
 **Why:** A wrong click in a Conditional Access policy, a script that deleted the wrong groups, an attacker who changed the authentication methods policy: until recently the answer was "do you have an export?". Microsoft Entra Backup and Recovery takes a backup of the critical directory objects **every day, automatically** – users, groups, apps, service principals, Conditional Access policies, named locations, the authentication methods policy, authentication strengths, the authorization policy. With Entra ID P1 or P2 (Standard plan) the last **seven days** are kept; nobody can switch it off, change or delete a backup, not even a Global Administrator. Your lab tenant has P2 and has existed since the first course day – so there are backups of the whole week.

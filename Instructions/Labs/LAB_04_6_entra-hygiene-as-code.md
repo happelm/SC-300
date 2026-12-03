@@ -9,8 +9,6 @@ lab:
 
 **Estimated time:** 45 minutes
 
-> **Draft:** This lab is new and has not been run in this environment yet. If a step behaves differently, tell the trainer.
-
 **Goal:** Six scripts answer the questions every Entra tenant needs answered once a month – who is admin, which secrets expire, who consented to what, which guests are dead, who can't do MFA, what changed in Conditional Access. Two of them also fix what they find, with a preview, a log and an undo. At the end you see how the same reports run unattended in Azure Automation.
 
 **Why:** Each of these questions takes an afternoon of clicking in the admin center – one role, one app, one user at a time – so in practice nobody asks them until an auditor or an incident does. As scripts they take a minute, produce the same CSV every month and can run on a schedule. The scripts follow one pattern you can reuse: read everything, flag what matters, change only after a preview, log every change, undo from the log.

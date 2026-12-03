@@ -9,8 +9,6 @@ lab:
 
 **Estimated time:** 15 minutes in the morning (Part A), 15 minutes in the afternoon (Part B)
 
-> **Draft:** This lab is new and has not been run in this environment yet. If a step behaves differently, tell the trainer.
-
 **Goal:** You capture your tenant's Conditional Access and authentication settings as JSON, turn the snapshot into a monitor, change a policy – and in the afternoon the monitor tells you exactly which property drifted from the baseline.
 
 **Why:** Backup and Recovery (Lab 4.4) rolls objects back after something went wrong. **Tenant Configuration Management** in Tenant Governance works the other way round: you describe how the tenant **should** look – a *baseline*, as JSON – and a monitor compares the real tenant with it every six hours and reports every difference as *drift*. The same baseline can describe Entra, Intune, Exchange, Teams, Defender and Purview settings. Entra ID P1 or P2 includes up to 30 monitors and 800 monitored resources per day.
