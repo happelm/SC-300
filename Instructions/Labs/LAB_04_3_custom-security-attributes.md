@@ -53,7 +53,7 @@ Needs no earlier lab. Free with every Entra ID tenant.
 7. Open **Users → Alex Wilber → Properties**. The custom security attributes are not listed there – they live in their own blade, and the normal user list and profile card do not show them.
 
 8. Graph Explorer, method **GET**. Two extras this time:
-   - **Modify permissions → Consent** for `CustomSecAttributeAssignment.Read.All`.
+   - Permission `CustomSecAttributeAssignment.Read.All`. **Modify permissions** lists only the permissions Graph Explorer associates with the URL, and this one is not among them: select your profile picture (top right) → **Consent to permissions**, search for `CustomSecAttribute` → **Consent** next to `CustomSecAttributeAssignment.Read.All`.
    - Tab **Request headers**: key `ConsistencyLevel`, value `eventual` – filtering on custom security attributes is an *advanced query*.
 
    ```text
