@@ -13,7 +13,7 @@ lab:
 
 **Goal:** Answer seven questions about the four course days from the logs – first in the admin center, then with one Graph call each.
 
-**Why:** Every lab of this course left traces: blocked sign-ins, device codes, consents, a daemon with two kinds of credentials, just-in-time admins, partner guests. Reading them back is the skill you need on the first day of a real incident: who did what, which policy decided, which app got which permission. The admin center answers one question at a time; Graph answers it in a form you can save, filter and turn into a report. Risk detections and risky users are covered in Lab 4.2 and not repeated here.
+**Why:** Every lab of this course left traces: blocked sign-ins, device codes, consents, a daemon with two kinds of credentials, just-in-time admins, access packages. Reading them back is the skill you need on the first day of a real incident: who did what, which policy decided, which app got which permission. The admin center answers one question at a time; Graph answers it in a form you can save, filter and turn into a report. Risk detections and risky users are covered in Lab 4.2 and not repeated here.
 
 Use your admin account. For each question, enter the URL in Graph Explorer first, then open the tab **Modify permissions** – it lists the permissions for exactly that URL – and select **Consent** for the one in the table. You consent once per permission:
 
@@ -23,7 +23,7 @@ Use your admin account. For each question, enter the URL in Graph Explorer first
 | `Application.Read.All` | 4 |
 | `RoleManagement.Read.Directory` | 6 – already consented in Lab 1.1 |
 | `PrivilegedAssignmentSchedule.ReadWrite.AzureADGroup` | 6 – already consented in Lab 4.1 |
-| `EntitlementManagement.Read.All` | 7 – already consented in Lab 4.4 |
+| `EntitlementManagement.Read.All` | 7 |
 
 A query without the matching permission fails with **403 Forbidden**. Replace `{start}` with the first course day, for example `2026-11-30`. Sign-in logs reach back 30 days.
 
@@ -92,14 +92,14 @@ A query without the matching permission fails with **403 Forbidden**. Replace `{
    https://graph.microsoft.com/v1.0/identityGovernance/privilegedAccess/group/assignmentScheduleRequests?$filter=groupId eq '{object ID of the group}'&$select=createdDateTime,principalId,action,status,justification
    ```
 
-7. **Which partner users got access through an access package, and is it still active?** (Lab 4.4)
-   Admin center: **Entitlement management → Access packages → Partner project → Assignments** (select **Status: All**).
+7. **Who got access through an access package, and is it still active?** (Microsoft lab 22)
+   Admin center: **Entitlement management → Access packages →** your access package **→ Assignments** (select **Status: All**).
 
    ```text
    https://graph.microsoft.com/v1.0/identityGovernance/entitlementManagement/assignments?$expand=target,accessPackage($select=displayName)&$select=state,status,schedule
    ```
 
-   `target` names the guest (display name and email), `state` shows **delivered** or – after you removed it – **expired**.
+   `target` names the user (display name and email), `state` shows **delivered** or – after it was removed – **expired**.
 
 ### Checkpoint
 
@@ -108,7 +108,7 @@ A query without the matching permission fails with **403 Forbidden**. Replace `{
 - [ ] You can name the actor of the `Mail.Read` admin consent from Lab 3.7
 - [ ] You saw `Employee Sync` sign in with both a secret and a certificate
 - [ ] You found the justification of a PIM activation – for a role or for the group
-- [ ] You found the partner's access package assignment from Lab 4.4
+- [ ] You found an access package assignment from Microsoft lab 22
 
 **Note:** Sign-in logs are kept for 30 days with P1/P2, audit logs as well. For longer retention and for queries that join sign-ins and audit events, send the logs to a Log Analytics workspace (**Diagnostic settings**) – Microsoft lab 27 shows the KQL side. Custom security attribute changes from Lab 4.3 are in a separate audit log on purpose; reading them needs the Attribute Log Reader role.
 

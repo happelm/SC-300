@@ -77,7 +77,6 @@ Entitlement management, access reviews, terms of use, PIM for roles and groups, 
 | 2.4 | [Trigger and remediate user risk](Instructions/Labs/LAB_02_4_trigger-and-remediate-user-risk.md) – if not done on Day 2 | 30 min |
 | 4.2 | [Sign-in risk from Tor and the Graph investigation](Instructions/Labs/LAB_04_2_sign-in-risk-from-tor-and-the-graph-investigation.md) (draft) | 50 min |
 | 4.3 | [Custom security attributes](Instructions/Labs/LAB_04_3_custom-security-attributes.md) (draft) | 35 min |
-| 4.4 | [Partner access with connected organizations](Instructions/Labs/LAB_04_4_connected-organizations.md) (draft) – in pairs | 40 min |
 | 4.5 | [Roll back with Entra Backup and Recovery](Instructions/Labs/LAB_04_5_roll-back-with-entra-backup-and-recovery.md) (draft) | 30 min |
 | 4.7 | [Entra hygiene as code](Instructions/Labs/LAB_04_7_entra-hygiene-as-code.md) (draft) – scripts from the [Toolbox](Toolbox/README.md) | 45 min |
 | 4.6 B | [Configuration as code: snapshot and drift](Instructions/Labs/LAB_04_6_configuration-as-code-snapshot-and-drift.md) – Part B, at least 6 hours after Part A | 15 min |

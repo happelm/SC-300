@@ -15,7 +15,7 @@ title: 'Appendix – Conventions, objects, error codes'
 | Object | Type | Lab | Used again in |
 |---|---|---|---|
 | `AU-Sales` | Administrative unit | 1.1 | – |
-| `SC300-Passwordless` | Security group (Bianca Pisani) | 2.1 | 2.3, 2.4 |
+| `SC300-Passwordless` | Security group (Bianca Pisani) | 2.1 | 2.3, 2.4, 4.5 (deleted and recovered) |
 | `SC300-DeviceCode-Exception` | Security group, empty by default | 2.2 | 3.4, 4.1 (optional) |
 | `LAB201 – Phishing-resistant MFA – SC300-Passwordless` | Conditional Access policy | 2.1 | 2.3 |
 | `LAB202 – Block device code flow` | Conditional Access policy | 2.2 | 3.4 |
@@ -34,11 +34,8 @@ title: 'Appendix – Conventions, objects, error codes'
 | `LAB205 – Medium and high sign-in risk – require MFA` | Conditional Access policy | 4.2 | – |
 | Attribute sets `HR` (`CostCenter`, `Clearance`) and `AppSecurity` (`Sensitivity`) | Custom security attributes – cannot be deleted, only deactivated | 4.3 | – |
 | `LAB206 – Apps tagged High – require MFA` | Conditional Access policy, report-only | 4.3 | – |
-| `SC300-Delete-Me` (only if `SC300-Partner-Project` doesn't exist) | Security group, deleted and recovered | 4.5 | – |
 | Application permissions of *Unified Tenant Configuration Management*, snapshot `SC300 Day 4 baseline`, monitor `SC300 Entra baseline` | Tenant Configuration Management | 4.6 | – |
 | `C:\Toolbox`, scheduled task `Entra app credential report`, `Application.Read.All` on Employee Sync | Scripts and unattended run | 4.7 | – |
-| `Partner – <neighbour>` | Connected organization | 4.4 | – |
-| `Partner collaboration` / `Partner project` / `SC300-Partner-Project` | Catalog, access package, security group | 4.4 | 4.5, 4.8 |
 
 ## Order dependencies
 
@@ -70,7 +67,6 @@ title: 'Appendix – Conventions, objects, error codes'
 
 1. Turn off or delete `LAB201`–`LAB206` and delete the user Risk Tester.
 1. Custom security attributes (Lab 4.3): remove the values, deactivate the attributes, remove your three Attribute roles.
-1. Entitlement management (Lab 4.4): remove the assignments, delete the access package, the catalog and the connected organization.
 1. Remove the baseline from Lab 2.5 with the cleanup commands at the end of that lab.
 1. **Enterprise apps → Application policies** – turn **Block password addition** off or remove `Employee Sync` from it.
 1. Remove the Graph application permission `User.ReadWrite.All` from `Employee Sync` (**Enterprise apps → Employee Sync → Permissions → Revoke**) and delete the certificate from `Cert:\CurrentUser\My`.

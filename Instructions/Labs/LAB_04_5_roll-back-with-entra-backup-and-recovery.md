@@ -37,7 +37,7 @@ lab:
 
 6. **Conditional Access → Policies →** `LAB202 – Block device code flow` (Lab 2.2; if you don't have it, take any `LAB` policy). Rename it to `LAB202 – BROKEN`, set **Enable policy** to **Off** → **Save**. Copy its **Policy ID** from the URL or the policy overview.
 
-7. **Groups →** `SC300-Partner-Project` (Lab 4.4; otherwise create a security group `SC300-Delete-Me` with Alex Wilber as member). Note its **Object ID** and the members → **Delete**.
+7. **Groups →** `SC300-Passwordless` (Lab 2.1 – Bianca Pisani is its member, and `LAB201` targets it; if you don't have it, take `SC300-DeviceCode-Exception` from Lab 2.2). It must be older than the newest backup – a group created today is not in any backup yet. Note its **Object ID** and the members → **Delete**.
 
    The group is now **soft-deleted** (**Groups → Deleted groups**). Don't select **Permanently delete** – a hard-deleted object can't be recovered by anything.
 
@@ -56,7 +56,7 @@ lab:
 
 10. **Recover** → confirm. **Recovery History** shows the job until it is **Completed**.
 
-11. Check the result: `LAB202` has its old name and is **On** again. The group is back under **All groups** with the **same Object ID** and its members – a group created again by hand would have a new ID, and every policy or access package that pointed to the old one would be broken.
+11. Check the result: `LAB202` has its old name and is **On** again. The group is back under **All groups** with the **same Object ID** and its members – a group created again by hand would have a new ID, and every policy or access package that pointed to the old one would be broken. Open `LAB201`: it targets the recovered group again without any change.
 
 12. **Monitoring & health → Audit logs** – filter **Service: Backup and Recovery** (or search the activity for *recovery*): the recovery job and every object it changed.
 
