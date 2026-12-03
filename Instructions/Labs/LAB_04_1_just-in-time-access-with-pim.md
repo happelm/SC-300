@@ -42,9 +42,9 @@ Alex Wilber ──eligible──▶ SC300-UserAdmins-JIT ──active, permanent
 
 ### Part B – Membership just in time
 
-4. **ID Governance → Privileged Identity Management → Groups → Discover groups** – select `SC300-UserAdmins-JIT` → **Manage groups**.
+As admin.
 
-5. Open the group in PIM → **Settings → Member → Edit**:
+4. **ID Governance → Privileged Identity Management → Groups** – select `SC300-UserAdmins-JIT` in the list → **Settings → Member → Edit**:
 
    | Setting | Value |
    |---|---|
@@ -55,31 +55,31 @@ Alex Wilber ──eligible──▶ SC300-UserAdmins-JIT ──active, permanent
 
    **Update.** *On activation, require* stays on **None** only because the lab users have no MFA method on this VM. In production choose **Azure MFA** – or, better, an authentication context with a phishing-resistant strength (Lab 2.3).
 
-6. **Assignments → + Add assignments** – role **Member**, select Alex Wilber, assignment type **Eligible**, end date after the course.
+5. **Assignments → + Add assignments** – role **Member**, select Alex Wilber, assignment type **Eligible**, end date after the course.
 
 ### Part C – Request, approve, use
 
-7. As Alex Wilber (**InPrivate window**): `https://myaccess.microsoft.com` → **Privileged Identity Management → My roles → Groups** (or **ID Governance → Privileged Identity Management → My roles → Groups** in the admin center). `SC300-UserAdmins-JIT` → **Activate** → justification `Reset job titles for reorg` → **Activate**. The request is **Pending approval**.
+6. As Alex Wilber (**InPrivate window**): `https://myaccess.microsoft.com` → **Privileged Identity Management → My roles → Groups** (or **ID Governance → Privileged Identity Management → My roles → Groups** in the admin center). `SC300-UserAdmins-JIT` → **Activate** → justification `Reset job titles for reorg` → **Activate**. The request is **Pending approval**.
 
-8. As admin: **Privileged Identity Management → Approve requests → Groups** – open the request, read the justification, **Approve** with a comment.
+7. As admin: **Privileged Identity Management → Approve requests → Groups** – open the request, read the justification, **Approve** with a comment.
 
-9. As Alex Wilber: **My roles → Groups → Active assignments** shows the membership with its end time. Sign out and in again – the new role comes with the next token.
+8. As Alex Wilber: **My roles → Groups → Active assignments** shows the membership with its end time. Sign out and in again – the new role comes with the next token.
 
-10. Repeat the test from step 3: **Diego Siciliani → Properties → Edit** → change the job title → **Save**. It works now.
+9. Repeat the test from step 3: **Diego Siciliani → Properties → Edit** → change the job title → **Save**. It works now.
 
-11. As admin: **Groups → SC300-UserAdmins-JIT → Members** – Alex Wilber is a member. **Users → Alex Wilber → Assigned roles** – *User Administrator*, through the group.
+10. As admin: **Groups → SC300-UserAdmins-JIT → Members** – Alex Wilber is a member. **Users → Alex Wilber → Assigned roles** – *User Administrator*, through the group.
 
 ### Part D – The evidence
 
-12. **Privileged Identity Management → Groups → SC300-UserAdmins-JIT → Audit** (or **My audit** as Alex Wilber) – request, approval with your comment, activation, and later the automatic end.
+11. **Privileged Identity Management → Groups → SC300-UserAdmins-JIT → Audit** (or **My audit** as Alex Wilber) – request, approval with your comment, activation, and later the automatic end.
 
-13. The same in Graph Explorer, method **GET** – needs `PrivilegedAssignmentSchedule.Read.AzureADGroup` (**Modify permissions → Consent**). The group's object ID is on **Groups → SC300-UserAdmins-JIT → Overview**:
+12. The same in Graph Explorer, method **GET** – needs `PrivilegedAssignmentSchedule.Read.AzureADGroup` (**Modify permissions → Consent**). The group's object ID is on **Groups → SC300-UserAdmins-JIT → Overview**:
 
     ```text
     https://graph.microsoft.com/v1.0/identityGovernance/privilegedAccess/group/assignmentScheduleRequests?$filter=groupId eq '{object ID of the group}'&$select=createdDateTime,principalId,action,status,justification
     ```
 
-    `action` **selfActivate** is Alex Wilber's request, **adminAssign** your eligible assignment from step 6.
+    `action` **selfActivate** is Alex Wilber's request, **adminAssign** your eligible assignment from Part B.
 
 ### Checkpoint
 
@@ -92,4 +92,4 @@ Alex Wilber ──eligible──▶ SC300-UserAdmins-JIT ──active, permanent
 
 **PIM for roles or PIM for Groups?** Eligible directly on the role (Microsoft lab 26) is fine for a few admins. A group scales: one approval flow for many people, the same group can also carry Azure roles (Microsoft lab 11) and app access, and an access review on the group covers everything it grants. The price is the extra layer – an admin who reads only **Assigned roles** must look at the group to understand where the role comes from.
 
-**The same pattern for exceptions:** If you did Lab 2.2, manage `SC300-DeviceCode-Exception` the same way – Discover, Member settings, Alex Wilber **Eligible**. The exception group is then empty by default and filled for one hour, with a justification, when someone really needs device code flow.
+**The same pattern for exceptions:** If you did Lab 2.2, manage `SC300-DeviceCode-Exception` the same way – select it under **Privileged Identity Management → Groups**, Member settings, Alex Wilber **Eligible**. The exception group is then empty by default and filled for one hour, with a justification, when someone really needs device code flow.
