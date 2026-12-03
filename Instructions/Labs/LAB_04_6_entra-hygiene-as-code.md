@@ -29,13 +29,18 @@ The scripts live in the [Toolbox](https://github.com/happelm/SC-300/tree/main/To
    Get-ChildItem C:\Toolbox -Recurse -Filter *.ps1 | Select-Object Directory, Name
    ```
 
-2. Allow scripts for this window and keep using **this one window** for the whole lab – the Graph sign-in stays valid between scripts:
+2. Allow scripts for this window, then sign in to Graph once with every permission the scripts of Parts B and C need. Sign in with your admin account and select **Consent on behalf of your organization** → **Accept**. Keep using **this one window** for the whole lab – the scripts then reuse the sign-in without asking again:
 
    ```powershell
    Set-ExecutionPolicy -Scope Process Bypass -Force
+   Connect-MgGraph -NoWelcome -Scopes @(
+       'RoleManagement.Read.Directory', 'Directory.Read.All', 'PrivilegedEligibilitySchedule.ReadWrite.AzureADGroup'  # Roles
+       'Application.Read.All'                                                                                          # Apps
+       'DelegatedPermissionGrant.ReadWrite.All', 'User.Read.All'                                                       # Consent (incl. revoke)
+       'User.ReadWrite.All', 'AuditLog.Read.All'                                                                       # Accounts (incl. disable), MFA
+       'Policy.Read.All'                                                                                               # Conditional Access
+   )
    ```
-
-   Every script asks for consent to its own permissions on the first run. Sign in with your admin account.
 
 ### Part B – Five reports
 
