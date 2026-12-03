@@ -80,13 +80,15 @@ Graph Explorer, signed in as admin. For each query enter the URL first, then **M
 | `IdentityRiskyUser.ReadWrite.All` | Risky users and dismiss – consented in Lab 2.4 if you did it |
 | `AuditLog.Read.All` | Sign-in logs |
 
-10. **Which anonymous-IP detections exist?** Method **GET**:
+10. **Which risk detections exist?** Method **GET**:
 
     ```text
-    https://graph.microsoft.com/v1.0/identityProtection/riskDetections?$filter=riskEventType eq 'anonymizedIPAddress'&$select=userPrincipalName,ipAddress,location,riskLevel,riskState,detectionTimingType,activityDateTime,requestId
+    https://graph.microsoft.com/v1.0/identityProtection/riskDetections?$select=riskEventType,userPrincipalName,ipAddress,location,riskLevel,riskState,detectionTimingType,activityDateTime,requestId
     ```
 
-    `ipAddress` is the Tor exit node. Copy the `requestId`.
+    Find the entry with `riskEventType` **anonymizedIPAddress** for Risk Tester – `ipAddress` is the Tor exit node. Copy its `requestId`.
+
+    In a large tenant you would add `$filter=riskEventType eq 'anonymizedIPAddress'`. Some tenants answer that filter with *Unsupported Query* – then leave it out, as here.
 
 11. **Which sign-in belongs to it?** The `requestId` of a detection is the `id` of the sign-in. This query uses **beta**: on v1.0 the report-only results are returned as `unknownFutureValue` unless you add the request header `Prefer: include-unknown-enum-members`.
 
