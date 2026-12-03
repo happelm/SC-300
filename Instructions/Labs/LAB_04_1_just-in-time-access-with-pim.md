@@ -63,7 +63,7 @@ Do this part as admin in your normal browser window.
 
 7. As admin: **Privileged Identity Management → Approve requests → Groups** – open the request, read the justification, **Approve** with a comment.
 
-8. As Alex Wilber: **My roles → Groups → Active assignments** shows the membership with its end time. Sign out and in again – the new role comes with the next token.
+8. As Alex Wilber: **My roles → Groups → Active assignments** shows the membership with its end time. Reload the browser page (**F5**).
 
 9. Repeat the test from Part A: **Diego Siciliani → Properties → Edit** → change the job title → **Save**. It works now.
 
