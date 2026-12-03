@@ -99,8 +99,10 @@ Graph Explorer, signed in as admin. For each query enter the URL first, then **M
 12. **Which sign-ins of the last days were risky – for all users?**
 
     ```text
-    https://graph.microsoft.com/v1.0/auditLogs/signIns?$filter=riskState eq 'atRisk'&$select=createdDateTime,userPrincipalName,ipAddress,riskLevelDuringSignIn,riskEventTypes_v2&$top=50
+    https://graph.microsoft.com/v1.0/auditLogs/signIns?$filter=riskLevelDuringSignIn ne 'none'&$select=createdDateTime,userPrincipalName,ipAddress,riskLevelDuringSignIn,riskState,riskEventTypes_v2&$top=50
     ```
+
+    The sign-in logs don't accept a filter on `riskState` (*Unsupported Query*) – filter on `riskLevelDuringSignIn` instead.
 
 13. **Which users are risky right now?**
 
@@ -147,8 +149,8 @@ Graph Explorer, signed in as admin. For each query enter the URL first, then **M
             @{n='Country';e={$_.Location.CountryOrRegion}} |
         Export-Csv C:\LabFiles\risk-detections.csv -NoTypeInformation -Encoding UTF8
 
-    Get-MgAuditLogSignIn -Filter "riskState eq 'atRisk'" -All |
-        Select-Object CreatedDateTime, UserPrincipalName, IpAddress, RiskLevelDuringSignIn,
+    Get-MgAuditLogSignIn -Filter "riskLevelDuringSignIn ne 'none'" -All |
+        Select-Object CreatedDateTime, UserPrincipalName, IpAddress, RiskLevelDuringSignIn, RiskState,
             @{n='RiskEventTypes';e={$_.RiskEventTypesV2 -join ', '}} |
         Export-Csv C:\LabFiles\risky-sign-ins.csv -NoTypeInformation -Encoding UTF8
 
