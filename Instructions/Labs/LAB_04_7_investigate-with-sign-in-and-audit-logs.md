@@ -81,12 +81,14 @@ The log queries start with a date filter – change `2026-12-01` in each query t
    Without the `signInEventTypes` filter Graph returns only interactive user sign-ins. `clientCredentialType` shows **clientSecret** for the first runs and **certificate** or **clientAssertion** after Part D of Lab 3.5 – exactly what you would check before you delete an old secret.
 
 6. **Who got admin rights just in time, and why?**
-   Admin center: **Privileged Identity Management → Microsoft Entra roles → Resource audit**, and **Groups → SC300-UserAdmins-JIT → Audit**.
+   Admin center: **Privileged Identity Management → Microsoft Entra roles → Resource audit**, and **Groups → SC300-UserAdmins-JIT → My audit**.
    Role activations (Microsoft lab 26):
 
    ```text
-   https://graph.microsoft.com/v1.0/roleManagement/directory/roleAssignmentScheduleRequests?$filter=action eq 'selfActivate'&$select=createdDateTime,principalId,roleDefinitionId,justification,status
+   https://graph.microsoft.com/v1.0/roleManagement/directory/roleAssignmentScheduleRequests?$select=createdDateTime,principalId,roleDefinitionId,action,justification,status
    ```
+
+   The endpoint doesn't accept a filter on `action` – look for the entries with `action` **selfActivate**: those are the activations with their justification. **adminAssign** entries are the eligible assignments an admin created.
 
    Group activations (Lab 4.1) – object ID of `SC300-UserAdmins-JIT` from **Groups**:
 
