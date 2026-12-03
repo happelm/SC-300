@@ -128,6 +128,8 @@ Graph Explorer, signed in as admin. For each query enter the URL first, then **M
 
     Expected: **204 No Content**. Run step 12 again – `riskState` is **dismissed**.
 
+    Dismiss changes the risk, not the account. If **Users → Risk Tester** shows **Account enabled: No**, Microsoft Defender XDR disabled the account by itself – *automatic attack disruption*, triggered by a sign-in from an anonymous IP address. **Audit logs**, target Risk Tester, shows the Defender service as the actor of *Disable account*. In the Defender portal (`https://security.microsoft.com`) the incident carries the tag **Attack disruption**; undo the action in **Action center → History** – select the *Disable user* action → **Undo**.
+
 ### Part F – A report without Log Analytics (optional)
 
 17. In PowerShell on the lab VM:
