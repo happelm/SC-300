@@ -88,7 +88,7 @@ Needs no earlier lab. Free with every Entra ID tenant.
 
 13. **Monitoring & health → Audit logs → Custom Security** – every definition and every value assignment from this lab, with actor and old/new value. The normal **Directory** tab does not show them.
 
-14. The same in Graph – needs `CustomSecAttributeAuditLogs.Read.All`:
+14. The same in Graph – needs `CustomSecAttributeAuditLogs.Read.All`, again through **Consent to permissions** (profile picture, top right):
 
     ```text
     https://graph.microsoft.com/beta/auditLogs/customSecurityAttributeAudits?$top=20
