@@ -88,13 +88,13 @@ Graph Explorer, signed in as admin. For each query enter the URL first, then **M
 
     Find the entry with `riskEventType` **anonymizedIPAddress** for Risk Tester – `ipAddress` is the Tor exit node.
 
-11. **Which sign-ins of the last days were risky – for all users?**
+11. **Which of Risk Tester's sign-ins were risky?**
 
     ```text
-    https://graph.microsoft.com/v1.0/auditLogs/signIns?$filter=riskLevelDuringSignIn ne 'none'&$select=createdDateTime,userPrincipalName,ipAddress,riskLevelDuringSignIn,riskState,riskEventTypes_v2&$top=50
+    https://graph.microsoft.com/v1.0/auditLogs/signIns?$filter=userPrincipalName eq 'risk.tester@{your domain}'&$select=createdDateTime,ipAddress,riskLevelDuringSignIn,riskState,riskEventTypes_v2&$top=10
     ```
 
-    The sign-in logs don't accept a filter on `riskState` (*Unsupported Query*) – filter on `riskLevelDuringSignIn` instead.
+    The baseline sign-in from step 2 has `riskLevelDuringSignIn` **none**, the Tor sign-in a risk level and `riskEventTypes_v2` **anonymizedIPAddress**.
 
 12. **Which users are risky right now?**
 
@@ -110,7 +110,7 @@ Graph Explorer, signed in as admin. For each query enter the URL first, then **M
 
 14. Repeat the Tor sign-in as Risk Tester (Part B, new Tor Browser session). This time Conditional Access requires MFA – and Risk Tester has no method. Depending on the tenant, Entra blocks the sign-in or asks to register a method first: **do not register**, cancel. Either way the sign-in does not get through.
 
-15. Find the blocked sign-in in the **Sign-in logs** (**Status: Failure**, **Conditional Access** tab: `LAB205` **Failure**), or in Graph with the query from step 11 plus `status`:
+15. Find the blocked sign-in in the **Sign-in logs** (**Status: Failure**, **Conditional Access** tab: `LAB205` **Failure**), or in Graph – the query from step 11 with `status` and `conditionalAccessStatus`:
 
     ```text
     https://graph.microsoft.com/v1.0/auditLogs/signIns?$filter=userPrincipalName eq 'risk.tester@{your domain}'&$select=createdDateTime,ipAddress,status,riskLevelDuringSignIn,conditionalAccessStatus&$top=10
