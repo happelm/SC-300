@@ -128,11 +128,17 @@ Graph Explorer, signed in as admin. For each query enter the URL first, then **M
 
     Expected: **204 No Content**. Run step 12 again – `riskState` is **dismissed**.
 
-    Dismiss changes the risk, not the account. If **Users → Risk Tester** shows **Account enabled: No**, Microsoft Defender XDR disabled the account by itself – *automatic attack disruption*, triggered by a sign-in from an anonymous IP address. **Audit logs**, target Risk Tester, shows the Defender service as the actor of *Disable account*. In the Defender portal (`https://security.microsoft.com`) the incident carries the tag **Attack disruption**; undo the action in **Action center → History** – select the *Disable user* action → **Undo**.
+17. **Who else reacted?** Dismiss changes the risk, not the account. Check **Users → Risk Tester → Account enabled** – in many tenants it is **No** now, although nobody disabled it by hand. Find out who did:
+
+    - **Monitoring & health → Audit logs** – filter **Target: Risk Tester**. Activity *Disable account*, **Initiated by (actor)**: a Microsoft Defender service, not a person.
+    - Defender portal `https://security.microsoft.com` → **Incidents & alerts → Incidents** – the incident for Risk Tester carries the tag **Attack disruption**. Open it: the alerts (sign-in from an anonymous IP address), the user, and the action *Disable user*.
+    - **Actions & submissions → Action center → History** – the *Disable user* action with its time. Select it → **Undo**. Then **Account enabled** is **Yes** again.
+
+    This is **automatic attack disruption** in Microsoft Defender XDR: Defender correlates the signals of several products and contains an account it considers compromised – without an admin, within minutes. ID Protection and Conditional Access never disable an account; they only decide about a sign-in. If **Account enabled** is still **Yes** in your tenant, Defender did not act – read the incident anyway if there is one.
 
 ### Part F – A report without Log Analytics (optional)
 
-17. In PowerShell on the lab VM:
+18. In PowerShell on the lab VM:
 
     ```powershell
     Install-Module Microsoft.Graph.Identity.SignIns, Microsoft.Graph.Reports -Scope CurrentUser -Force
@@ -160,6 +166,7 @@ Graph Explorer, signed in as admin. For each query enter the URL first, then **M
 - [ ] You found the same detection and the risky sign-in in Graph
 - [ ] With `LAB205` on, the second Tor sign-in failed on Conditional Access
 - [ ] Risk Tester's risk is **dismissed**
+- [ ] You found out who disabled Risk Tester – or confirmed that nobody did – and enabled the account again
 
 **Note:** Clean up – set `LAB205` to **Off**, delete Risk Tester, uninstall the Tor Browser. Tor is used here because it is the one detection Microsoft documents as easy to simulate; many organizations block Tor exit nodes outright with a named location and a Conditional Access block.
 
