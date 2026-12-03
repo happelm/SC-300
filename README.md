@@ -37,7 +37,7 @@ Authentication methods and strengths, Temporary Access Pass and passkeys, SSPR, 
 | MS 09 | [Configure self-service password reset](https://microsoftlearning.github.io/SC-300-Identity-and-Access-Administrator/Instructions/Labs/Lab_09_ConfigureAndDeploySelfServicePasswordReset.html) (Microsoft) | 25 min |
 | MS 13 | [Implement and test a Conditional Access policy](https://microsoftlearning.github.io/SC-300-Identity-and-Access-Administrator/Instructions/Labs/Lab_13_ImplementAndTestAConditionalAccessPolicy.html) (Microsoft) | 30 min |
 | 2.2 | [Block device code flow without breaking operations](Instructions/Labs/LAB_02_2_block-device-code-flow-without-breaking-operations.md) | 35 min |
-| 2.3 | [Authentication context and protected actions](Instructions/Labs/LAB_02_3_authentication-context-and-protected-actions.md) | 40 min |
+| 2.3 | [Authentication context and protected actions](Instructions/Labs/LAB_02_3_authentication-context-and-protected-actions.md) | 35 min |
 | 2.4 | [Trigger and remediate user risk](Instructions/Labs/LAB_02_4_trigger-and-remediate-user-risk.md) | 30 min |
 | 2.5 | [Deploy a Conditional Access baseline in report-only](Instructions/Labs/LAB_02_5_deploy-a-conditional-access-baseline.md) | 50 min |
 | MS 12 | [Manage smart lockout values](https://microsoftlearning.github.io/SC-300-Identity-and-Access-Administrator/Instructions/Labs/Lab_12_ManageAzureADSmartLockoutValues.html) (Microsoft), if time permits | 10 min |
@@ -51,7 +51,7 @@ Delegated and application permissions, consent, app registrations, exposing an A
 | 3.1 | [Delegated permissions in Graph Explorer](Instructions/Labs/LAB_03_1_delegated-permissions-in-graph-explorer.md) | 30 min |
 | 3.2 | [Your own single-page app](Instructions/Labs/LAB_03_2_your-own-single-page-app.md) | 40 min |
 | 3.3 | [Expose your own API](Instructions/Labs/LAB_03_3_expose-your-own-api.md) | 25 min |
-| 3.4 | [Client app with delegated access to your API](Instructions/Labs/LAB_03_4_client-app-with-delegated-access.md) | 25 min |
+| 3.4 | [Client app with delegated access to your API](Instructions/Labs/LAB_03_4_client-app-with-delegated-access.md) | 30 min |
 | 3.5 | [Daemon access with an app role](Instructions/Labs/LAB_03_5_daemon-access-with-an-app-role.md) | 55 min |
 | MS 16 | [Azure Key Vault and managed identities](https://microsoftlearning.github.io/SC-300-Identity-and-Access-Administrator/Instructions/Labs/Lab_16_UsingAzureKeyVaultForManagedIdentities.html) (Microsoft) – the top of the credential order after 3.5 | 25 min |
 | 3.6 | [Delegate app credential management with a custom role](Instructions/Labs/LAB_03_6_delegate-app-credential-management.md) | 40 min |
@@ -81,7 +81,7 @@ Entitlement management, access reviews, terms of use, PIM for roles and groups, 
 | 4.6 | [Entra hygiene as code](Instructions/Labs/LAB_04_6_entra-hygiene-as-code.md) – scripts from the [Toolbox](Toolbox/README.md) | 45 min |
 | 4.5 B | [Configuration as code: snapshot and drift](Instructions/Labs/LAB_04_5_configuration-as-code-snapshot-and-drift.md) – Part B, at least 6 hours after Part A | 15 min |
 | MS 10 | [Microsoft Entra ID authentication for Windows and Linux VMs](https://microsoftlearning.github.io/SC-300-Identity-and-Access-Administrator/Instructions/Labs/Lab_10_AzureADAuthenticationForWindowsAndLinuxVM.html) (Microsoft), if time permits – VM deployment takes a while | 30 min |
-| 4.7 | [Investigate the whole course in the logs](Instructions/Labs/LAB_04_7_investigate-with-sign-in-and-audit-logs.md) | 25 min |
+| 4.7 | [Investigate the whole course in the logs](Instructions/Labs/LAB_04_7_investigate-with-sign-in-and-audit-logs.md) | 35 min |
 | MS 27 | [Microsoft Sentinel KQL for Entra data](https://microsoftlearning.github.io/SC-300-Identity-and-Access-Administrator/Instructions/Labs/Lab_27_MicrosoftSentinelKustoQueries.html) (Microsoft) | 30 min |
 | MS 28 | [Identity Secure Score](https://microsoftlearning.github.io/SC-300-Identity-and-Access-Administrator/Instructions/Labs/Lab_28_MonitorIdentitySecureScore.html) (Microsoft) | 15 min |
 

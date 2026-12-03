@@ -126,4 +126,4 @@ Mention these where they fit – none of them breaks a lab.
 - [ ] Every *draft* lab run once in a hosted tenant – remove the draft banner and "(draft)" in `index.md`/`README.md` for each lab that ran
 - [ ] Demo tenant with Entra Suite or Governance trial for Lifecycle Workflows and Global Secure Access, plus an Entra-joined Windows 11 VM with the GSA client
 - [ ] `Import-CABaseline.ps1` run once against a fresh hosted tenant (Lab 2.5) and against the demo tenant
-- [ ] Graph calls in Lab 4.7 (sign-in logs, audit logs, PIM requests) run once – they are checked against the documentation only
+- [ ] Date filter in Lab 4.7 still needed – without it the log queries stayed *pending* in December 2026

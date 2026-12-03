@@ -8,7 +8,7 @@ title: 'Trainer – Day 3'
 
 This is the day where most uncertainty sits. The labs form one chain – keep the order.
 
-**Flow:** application object vs. service principal → delegated permissions in Graph Explorer (3.1) → own SPA (3.2) → own API (3.3) → delegated client (3.4) → daemon with app role, secret then certificate (3.5) → credential delegation and application management policy (3.6) → workload identity federation (demo) → consent (3.7) → Defender for Cloud Apps.
+**Flow:** application object vs. service principal → delegated permissions in Graph Explorer (3.1) → own SPA (3.2) → own API (3.3) → delegated client (3.4) → daemon with app role, secret then certificate (3.5) → managed identities and Key Vault (Microsoft 16) → credential delegation and application management policy (3.6) → workload identity federation (demo) → consent (3.7) → Defender for Cloud Apps.
 
 The reference for participants is [Concepts](../Instructions/Concepts.html) – point to its sections instead of repeating slides.
 
