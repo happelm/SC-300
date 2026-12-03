@@ -71,7 +71,7 @@ Do this part as admin in your normal browser window.
 
 ### Part D – The evidence
 
-11. **Privileged Identity Management → Groups → SC300-UserAdmins-JIT → Audit** (or **My audit** as Alex Wilber) – request, approval with your comment, activation, and later the automatic end.
+11. As admin: **Privileged Identity Management → Groups → SC300-UserAdmins-JIT → My audit** – request, approval with your comment, activation, and later the automatic end.
 
 12. The same in Graph Explorer, method **GET** – needs `PrivilegedAssignmentSchedule.Read.AzureADGroup` (**Modify permissions → Consent**). The group's object ID is on **Groups → SC300-UserAdmins-JIT → Overview**:
 
