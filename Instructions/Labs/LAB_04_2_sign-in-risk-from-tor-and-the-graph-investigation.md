@@ -48,7 +48,7 @@ Lab 2.4 (user risk) is a good warm-up but not required.
 
 ### Part B – Sign in through Tor
 
-5. In the Tor Browser, open `https://check.torproject.org` – it confirms that you use Tor and shows the exit IP address. Note it.
+5. In the Tor Browser, open `https://check.torproject.org` – it confirms that you use Tor.
 
 6. In the same Tor window, open `https://myapps.microsoft.com` and sign in as Risk Tester with the password. You get in – the policy is only in report-only.
 
@@ -86,7 +86,7 @@ Graph Explorer, signed in as admin. For each query enter the URL first, then **M
     https://graph.microsoft.com/v1.0/identityProtection/riskDetections?$filter=riskEventType eq 'anonymizedIPAddress'&$select=userPrincipalName,ipAddress,location,riskLevel,riskState,detectionTimingType,activityDateTime,requestId
     ```
 
-    Compare `ipAddress` with the exit IP from step 5. Copy the `requestId`.
+    `ipAddress` is the Tor exit node. Copy the `requestId`.
 
 11. **Which sign-in belongs to it?** The `requestId` of a detection is the `id` of the sign-in. This query uses **beta**: on v1.0 the report-only results are returned as `unknownFutureValue` unless you add the request header `Prefer: include-unknown-enum-members`.
 
@@ -159,7 +159,7 @@ Graph Explorer, signed in as admin. For each query enter the URL first, then **M
 
 ### Checkpoint
 
-- [ ] The Tor sign-in shows the exit IP, a sign-in risk and the detection **Anonymous IP address** (real-time)
+- [ ] The Tor sign-in shows the IP address of the Tor exit node, a sign-in risk and the detection **Anonymous IP address** (real-time)
 - [ ] `LAB205` in report-only recorded *would require MFA* without blocking
 - [ ] You found the same detection in Graph and followed its `requestId` to the sign-in
 - [ ] With `LAB205` on, the second Tor sign-in failed on Conditional Access
