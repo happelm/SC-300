@@ -73,13 +73,13 @@ Do this part as admin in your normal browser window.
 
 11. As admin: **Privileged Identity Management → Groups → SC300-UserAdmins-JIT → My audit** – request, approval with your comment, activation, and later the automatic end.
 
-12. The same in Graph Explorer, method **GET** – needs `PrivilegedAssignmentSchedule.Read.AzureADGroup` (**Modify permissions → Consent**). The group's object ID is on **Groups → SC300-UserAdmins-JIT → Overview**:
+12. The same in Graph Explorer, method **GET** – needs `PrivilegedAssignmentSchedule.ReadWrite.AzureADGroup` (**Modify permissions → Consent**). The group's object ID is on **Groups → SC300-UserAdmins-JIT → Overview**:
 
     ```text
     https://graph.microsoft.com/v1.0/identityGovernance/privilegedAccess/group/assignmentScheduleRequests?$filter=groupId eq '{object ID of the group}'&$select=createdDateTime,principalId,action,status,justification
     ```
 
-    `action` **selfActivate** is Alex Wilber's request with his justification, `status` **Provisioned** means approved and active. Your eligible assignment from Part B is not here – PIM keeps eligibility in a separate list. To see it, replace `assignmentScheduleRequests` with `eligibilityScheduleRequests` in the URL (Graph Explorer then needs `PrivilegedEligibilitySchedule.ReadWrite.AzureADGroup` – the Read permission is not enough for this list): one entry with `action` **adminAssign**.
+    `action` **selfActivate** is Alex Wilber's request with his justification, `status` **Provisioned** means approved and active. Your eligible assignment from Part B is not here – PIM keeps eligibility in a separate list. To see it, replace `assignmentScheduleRequests` with `eligibilityScheduleRequests` in the URL (Graph Explorer then needs `PrivilegedEligibilitySchedule.ReadWrite.AzureADGroup`): one entry with `action` **adminAssign**.
 
 ### Checkpoint
 

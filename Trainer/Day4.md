@@ -37,6 +37,7 @@ Not licensed in the hosted tenant – run it in your demo tenant.
 - **Lab 4.8 is the closing lab:** it reads the traces of 2.2, 3.x, 4.1, 4.2 and 4.4. Questions whose lab was skipped simply return nothing – say so up front.
 - **Lab 4.2 – report-only results in Graph:** on v1.0 `reportOnlyFailure` and the other report-only values come back as `unknownFutureValue` without the header `Prefer: include-unknown-enum-members` – the lab uses beta for that query.
 - Creating a terms of use page counts as a Conditional Access change – it fails while the protected actions from Lab 2.3 exist. Remove them before Microsoft lab 23.
+- **PIM for Groups in Graph Explorer:** `assignmentScheduleRequests` and `eligibilityScheduleRequests` returned 403 with the documented `…Read.AzureADGroup` permissions – Graph Explorer needs `PrivilegedAssignmentSchedule.ReadWrite.AzureADGroup` and `PrivilegedEligibilitySchedule.ReadWrite.AzureADGroup` (tested 2026-12-03). Labs 4.1 and 4.8 say so.
 - PIM activations apply right away in our tests – a browser reload (F5) is enough. Many docs still say to sign out and in.
 
 [← Day 3](Day3.html) · [Trainer playbook](Playbook.html)

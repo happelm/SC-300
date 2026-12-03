@@ -56,7 +56,8 @@
     Version : 1.0 (2026-12-03)
     Requires: Microsoft.Graph.Authentication 2.x, Windows PowerShell 5.1 or PowerShell 7
     Scopes  : RoleManagement.Read.Directory, Directory.Read.All,
-              PrivilegedEligibilitySchedule.Read.AzureADGroup
+              PrivilegedEligibilitySchedule.ReadWrite.AzureADGroup (the script only reads; in tests the PIM for
+              Groups endpoints returned 403 with the documented Read permission)
     Role    : Global Reader or Privileged Role Administrator
     Graph   : v1.0 - roleAssignmentScheduleInstances, roleEligibilityScheduleInstances, groups/transitiveMembers,
               identityGovernance/privilegedAccess/group/eligibilityScheduleInstances
@@ -71,7 +72,7 @@ param(
 )
 
 $ErrorActionPreference = 'Stop'
-$scopes = 'RoleManagement.Read.Directory', 'Directory.Read.All', 'PrivilegedEligibilitySchedule.Read.AzureADGroup'
+$scopes = 'RoleManagement.Read.Directory', 'Directory.Read.All', 'PrivilegedEligibilitySchedule.ReadWrite.AzureADGroup'
 
 if (-not (Get-Module -ListAvailable -Name Microsoft.Graph.Authentication)) {
     Install-Module Microsoft.Graph.Authentication -Scope CurrentUser -Force

@@ -22,7 +22,7 @@ Use your admin account. For each question, enter the URL in Graph Explorer first
 | `AuditLog.Read.All` | 1, 2, 3, 5 |
 | `Application.Read.All` | 4 |
 | `RoleManagement.Read.Directory` | 6 – already consented in Lab 1.1 |
-| `PrivilegedAssignmentSchedule.Read.AzureADGroup` | 6 – already consented in Lab 4.1 |
+| `PrivilegedAssignmentSchedule.ReadWrite.AzureADGroup` | 6 – already consented in Lab 4.1 |
 | `EntitlementManagement.Read.All` | 7 – already consented in Lab 4.4 |
 
 A query without the matching permission fails with **403 Forbidden**. Replace `{start}` with the first course day, for example `2026-11-30`. Sign-in logs reach back 30 days.
