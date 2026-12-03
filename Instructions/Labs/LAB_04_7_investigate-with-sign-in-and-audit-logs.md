@@ -100,10 +100,10 @@ The log queries start with a date filter – change `2026-12-01` in each query t
    Admin center: **Entitlement management → Access packages →** your access package **→ Assignments** (select **Status: All**).
 
    ```text
-   https://graph.microsoft.com/v1.0/identityGovernance/entitlementManagement/assignments?$expand=target,accessPackage($select=displayName)&$select=state,status,schedule
+   https://graph.microsoft.com/v1.0/identityGovernance/entitlementManagement/assignments?$expand=target,accessPackage
    ```
 
-   `target` names the user (display name and email), `state` shows **delivered** or – after it was removed – **expired**.
+   `target` names the user (display name and email), `accessPackage` the package, `state` shows **delivered** or – after it was removed – **expired**.
 
 ### Checkpoint
 
