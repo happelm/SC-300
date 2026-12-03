@@ -38,7 +38,7 @@ Alex Wilber ──eligible──▶ SC300-UserAdmins-JIT ──active, permanent
 
 2. **Roles & admins → User Administrator → + Add assignments** – select the group `SC300-UserAdmins-JIT`, assignment type **Active**, **permanently assigned**. The group holds the role all the time; it is harmless as long as it has no members.
 
-3. Before the activation, test the starting point: in an **InPrivate window**, sign in as Alex Wilber at `https://entra.microsoft.com` → **Users → Diego Siciliani → Properties → Edit**. Alex Wilber cannot change the job title – same as the 403 in Lab 3.1.
+3. Before the activation, test the starting point: in an **InPrivate window**, sign in as Alex Wilber at `https://entra.microsoft.com`. Microsoft requires MFA for **every** account that signs in to the Entra admin center (mandatory MFA, not a Conditional Access policy of yours) – if Alex Wilber has no method yet, register Microsoft Authenticator once when asked. Then go to **Users → Diego Siciliani → Properties → Edit**. Alex Wilber cannot change the job title – same as the 403 in Lab 3.1.
 
 ### Part B – Membership just in time
 
