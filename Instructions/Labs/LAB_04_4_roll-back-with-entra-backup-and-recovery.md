@@ -23,7 +23,7 @@ lab:
 
    Your Global Administrator role includes **Microsoft Entra Backup Administrator**. In production give the operators **Microsoft Entra Backup Reader** (look, compare) or **Backup Administrator** (compare and recover) instead.
 
-3. **Hard deletion protection (preview)** – **look only, don't turn it on.** Read what it does: for the first **seven days** after a soft delete, nobody can permanently delete a protected object – not even a Global Administrator, not even an attacker with that role. Once enabled, it **cannot be turned off** again. That is the point: a protection an attacker could switch off first would be worth nothing. In a lab tenant you don't want a setting you can never undo.
+3. **Hard deletion protection (preview)** – **look only, don't turn it on.** Read what it does: for the first **seven days** after a soft delete, nobody can permanently delete a protected object – not even a Global Administrator, not even an attacker with that role. The page warns: *Protection is permanent – once enabled, hard deletion protection cannot be removed or undone for protected objects.* That is the point: a protection an attacker could switch off first would be worth nothing. In a lab tenant you don't want a setting you can never undo.
 
    Hard deletion is the one gap of Backup and Recovery: it restores soft-deleted and changed objects, never hard-deleted ones.
 
