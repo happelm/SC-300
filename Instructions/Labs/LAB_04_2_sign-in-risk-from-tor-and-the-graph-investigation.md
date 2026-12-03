@@ -83,22 +83,12 @@ Graph Explorer, signed in as admin. For each query enter the URL first, then **M
 10. **Which risk detections exist?** Method **GET**:
 
     ```text
-    https://graph.microsoft.com/v1.0/identityProtection/riskDetections?$select=riskEventType,userPrincipalName,ipAddress,location,riskLevel,riskState,detectionTimingType,activityDateTime,requestId
+    https://graph.microsoft.com/v1.0/identityProtection/riskDetections?$select=riskEventType,userPrincipalName,ipAddress,location,riskLevel,riskState,detectionTimingType,activityDateTime
     ```
 
-    Find the entry with `riskEventType` **anonymizedIPAddress** for Risk Tester – `ipAddress` is the Tor exit node. Copy its `requestId`.
+    Find the entry with `riskEventType` **anonymizedIPAddress** for Risk Tester – `ipAddress` is the Tor exit node.
 
-    In a large tenant you would add `$filter=riskEventType eq 'anonymizedIPAddress'`. Some tenants answer that filter with *Unsupported Query* – then leave it out, as here.
-
-11. **Which sign-in belongs to it?** The `requestId` of a detection is the `id` of the sign-in. This query uses **beta**: on v1.0 the report-only results are returned as `unknownFutureValue` unless you add the request header `Prefer: include-unknown-enum-members`.
-
-    ```text
-    https://graph.microsoft.com/beta/auditLogs/signIns/{requestId}?$select=createdDateTime,userPrincipalName,ipAddress,location,riskLevelDuringSignIn,riskState,riskEventTypes_v2,appliedConditionalAccessPolicies
-    ```
-
-    In `appliedConditionalAccessPolicies`, `LAB205` shows `result` **reportOnlyFailure**.
-
-12. **Which sign-ins of the last days were risky – for all users?**
+11. **Which sign-ins of the last days were risky – for all users?**
 
     ```text
     https://graph.microsoft.com/v1.0/auditLogs/signIns?$filter=riskLevelDuringSignIn ne 'none'&$select=createdDateTime,userPrincipalName,ipAddress,riskLevelDuringSignIn,riskState,riskEventTypes_v2&$top=50
@@ -106,7 +96,7 @@ Graph Explorer, signed in as admin. For each query enter the URL first, then **M
 
     The sign-in logs don't accept a filter on `riskState` (*Unsupported Query*) – filter on `riskLevelDuringSignIn` instead.
 
-13. **Which users are risky right now?**
+12. **Which users are risky right now?**
 
     ```text
     https://graph.microsoft.com/v1.0/identityProtection/riskyUsers?$select=id,userPrincipalName,riskLevel,riskState,riskDetail,riskLastUpdatedDateTime
@@ -116,31 +106,31 @@ Graph Explorer, signed in as admin. For each query enter the URL first, then **M
 
 ### Part E – Enforce
 
-14. Set `LAB205` to **On**.
+13. Set `LAB205` to **On**.
 
-15. Repeat the Tor sign-in as Risk Tester (Part B, new Tor Browser session). This time Conditional Access requires MFA – and Risk Tester has no method. Depending on the tenant, Entra blocks the sign-in or asks to register a method first: **do not register**, cancel. Either way the sign-in does not get through.
+14. Repeat the Tor sign-in as Risk Tester (Part B, new Tor Browser session). This time Conditional Access requires MFA – and Risk Tester has no method. Depending on the tenant, Entra blocks the sign-in or asks to register a method first: **do not register**, cancel. Either way the sign-in does not get through.
 
-16. Find the blocked sign-in in the **Sign-in logs** (**Status: Failure**, **Conditional Access** tab: `LAB205` **Failure**), or in Graph with the query from step 12 plus `status`:
+15. Find the blocked sign-in in the **Sign-in logs** (**Status: Failure**, **Conditional Access** tab: `LAB205` **Failure**), or in Graph with the query from step 11 plus `status`:
 
     ```text
     https://graph.microsoft.com/v1.0/auditLogs/signIns?$filter=userPrincipalName eq 'risk.tester@{your domain}'&$select=createdDateTime,ipAddress,status,riskLevelDuringSignIn,conditionalAccessStatus&$top=10
     ```
 
-17. Close the case: the sign-in was your own test. If Risk Tester is listed under **Risky users**, dismiss the risk in Graph – the same operation as the **Dismiss user risk** button. Method **POST**:
+16. Close the case: the sign-in was your own test. If Risk Tester is listed under **Risky users**, dismiss the risk in Graph – the same operation as the **Dismiss user risk** button. Method **POST**:
 
     ```text
     https://graph.microsoft.com/v1.0/identityProtection/riskyUsers/dismiss
     ```
 
     ```json
-    { "userIds": [ "<id of Risk Tester from step 13>" ] }
+    { "userIds": [ "<id of Risk Tester from step 12>" ] }
     ```
 
-    Expected: **204 No Content**. Run step 13 again – `riskState` is **dismissed**.
+    Expected: **204 No Content**. Run step 12 again – `riskState` is **dismissed**.
 
 ### Part F – A report without Log Analytics (optional)
 
-18. In PowerShell on the lab VM:
+17. In PowerShell on the lab VM:
 
     ```powershell
     Install-Module Microsoft.Graph.Identity.SignIns, Microsoft.Graph.Reports -Scope CurrentUser -Force
@@ -165,7 +155,7 @@ Graph Explorer, signed in as admin. For each query enter the URL first, then **M
 
 - [ ] The Tor sign-in shows the IP address of the Tor exit node, a sign-in risk and the detection **Anonymous IP address** (real-time)
 - [ ] `LAB205` in report-only recorded *would require MFA* without blocking
-- [ ] You found the same detection in Graph and followed its `requestId` to the sign-in
+- [ ] You found the same detection and the risky sign-in in Graph
 - [ ] With `LAB205` on, the second Tor sign-in failed on Conditional Access
 - [ ] Risk Tester's risk is **dismissed**
 
