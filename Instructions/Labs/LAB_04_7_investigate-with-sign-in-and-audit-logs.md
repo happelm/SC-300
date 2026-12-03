@@ -25,7 +25,9 @@ Use your admin account. For each question, enter the URL in Graph Explorer first
 | `PrivilegedAssignmentSchedule.ReadWrite.AzureADGroup` | 6 – already consented in Lab 4.1 |
 | `EntitlementManagement.Read.All` | 7 |
 
-A query without the matching permission fails with **403 Forbidden**. Sign-in and audit logs reach back 30 days – the queries return the whole course week without a date filter.
+A query without the matching permission fails with **403 Forbidden**.
+
+The log queries start with a date filter – set it to the second course day, when the first Conditional Access policies appeared (Day 2). Without it the log store searches 30 days and the request stays *pending* for minutes. Even with it, a query can take up to a minute – wait for the result.
 
 ### The questions
 
@@ -34,23 +36,23 @@ A query without the matching permission fails with **403 Forbidden**. Sign-in an
    Graph, method **GET**:
 
    ```text
-   https://graph.microsoft.com/v1.0/auditLogs/signIns?$filter=conditionalAccessStatus eq 'failure'&$select=createdDateTime,userPrincipalName,appDisplayName,ipAddress,appliedConditionalAccessPolicies&$top=50
+   https://graph.microsoft.com/v1.0/auditLogs/signIns?$filter=createdDateTime ge 2026-12-01T00:00:00Z and conditionalAccessStatus eq 'failure'&$select=createdDateTime,userPrincipalName,appDisplayName,ipAddress,id&$top=10
    ```
 
-   In the result, look for `appliedConditionalAccessPolicies` entries with `result` **failure** – that is the policy that decided.
+   Which policy decided: add `/{id}` of one entry to `.../auditLogs/signIns` and look for the `appliedConditionalAccessPolicies` entry with `result` **failure**. Over the whole list this property is too large – every sign-in carries all policies of the tenant.
 
 2. **Who used device code flow?** (Labs 2.2 and 3.4)
    Admin center: **Sign-in logs → Add filters → Authentication protocol → Device code**.
 
    ```text
-   https://graph.microsoft.com/beta/auditLogs/signIns?$filter=authenticationProtocol eq 'deviceCode'&$select=createdDateTime,userPrincipalName,appDisplayName,status
+   https://graph.microsoft.com/beta/auditLogs/signIns?$filter=createdDateTime ge 2026-12-01T00:00:00Z and authenticationProtocol eq 'deviceCode'&$select=createdDateTime,userPrincipalName,appDisplayName,status&$top=10
    ```
 
 3. **Which apps received consent, and from whom?** (Labs 3.2, 3.4, 3.5, 3.7)
    Admin center: **Audit logs → Activity: Consent to application**.
 
    ```text
-   https://graph.microsoft.com/v1.0/auditLogs/directoryAudits?$filter=activityDisplayName eq 'Consent to application'&$select=activityDateTime,initiatedBy,targetResources,result
+   https://graph.microsoft.com/v1.0/auditLogs/directoryAudits?$filter=activityDateTime ge 2026-12-01T00:00:00Z and activityDisplayName eq 'Consent to application'&$select=activityDateTime,initiatedBy,targetResources,result&$top=10
    ```
 
    `initiatedBy` is the user who clicked; in `targetResources`, `modifiedProperties` shows whether it was an admin consent (`ConsentContext.IsAdminConsent` **True**) and which scopes. Find the `Mail.Read` approval for Graph Explorer from Lab 3.7.
@@ -73,7 +75,7 @@ A query without the matching permission fails with **403 Forbidden**. Sign-in an
    Admin center: **Sign-in logs → Service principal sign-ins**.
 
    ```text
-   https://graph.microsoft.com/beta/auditLogs/signIns?$filter=signInEventTypes/any(t: t eq 'servicePrincipal')&$select=createdDateTime,appDisplayName,ipAddress,clientCredentialType,status&$top=50
+   https://graph.microsoft.com/beta/auditLogs/signIns?$filter=createdDateTime ge 2026-12-01T00:00:00Z and signInEventTypes/any(t: t eq 'servicePrincipal')&$select=createdDateTime,appDisplayName,ipAddress,clientCredentialType,status&$top=10
    ```
 
    Without the `signInEventTypes` filter Graph returns only interactive user sign-ins. `clientCredentialType` shows **clientSecret** for the first runs and **certificate** or **clientAssertion** after Part D of Lab 3.5 – exactly what you would check before you delete an old secret.
