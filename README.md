@@ -1,4 +1,4 @@
-# SC-300+ – Microsoft Identity and Access Administrator
+# SC-300+ Microsoft Identity and Access Administrator
 
 Lab instructions for the four-day SC-300 course. The labs combine the official Microsoft labs (marked *Microsoft*) with own labs that replace weak ones and cover topics the official set leaves out. Use the copy button on every code block.
 
